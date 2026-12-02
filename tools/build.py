@@ -1,0 +1,442 @@
+#!/usr/bin/env python3
+"""Builds the site: python3 tools/build.py
+
+Pages come from src/pages/*.html (a head of "key: value" lines, a line "---", then the body) and src/legal/*.html.
+The start page is written here. Output goes to the repo root, which is what GitHub Pages serves.
+Facts shared by all pages are in tools/config.py; tools/check.py reads the result.
+"""
+import html, json, re, shutil, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import config as C
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "src"
+BUILT = []          # (path, title, description, in sitemap)
+
+
+def esc(s): return html.escape(s, quote=True)
+
+
+# ---------- store links
+
+def store_url(position):
+    """App Store link with its campaign code: App Store Connect → Acquisition → Campaigns shows web_<position>."""
+    return f"https://apps.apple.com/de/app/id{C.APP_ID}?pt={C.PROVIDER}&ct=web_{position}&mt=8"
+
+
+def play_url(position):
+    ref = f"utm_source%3D{C.DOMAIN}%26utm_medium%3Dweb%26utm_campaign%3Dweb_{position}"
+    return f"https://play.google.com/store/apps/details?id={C.PLAY_PACKAGE}&hl=de&referrer={ref}"
+
+
+APPLE = ('<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.7 2.2-4 2.3-4.06-1.25-1.83-3.2-2.08-3.9-2.11-1.66-.17-3.24.98-4.08.98-.84 0-2.14-.96-3.52-.93-1.81.03-3.48 1.05-4.41 2.67-1.88 3.26-.48 8.09 1.35 10.74.9 1.3 1.96 2.75 3.36 2.7 1.35-.05 1.86-.87 3.49-.87 1.63 0 2.09.87 3.52.84 1.45-.03 2.37-1.32 3.26-2.62 1.03-1.5 1.45-2.96 1.48-3.03-.03-.02-2.84-1.09-2.87-4.33zM14.36 4.6c.74-.9 1.24-2.15 1.1-3.4-1.07.04-2.36.71-3.13 1.61-.69.8-1.29 2.07-1.13 3.3 1.19.09 2.41-.61 3.16-1.51z"/></svg>')
+PLAY = ('<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.3-.6-.7-.6-1.3V3.100c0-.6.2-1 .6-1.300z"/><path fill="#fbbc04" d="m17 8.500 3.600 2.100c1 .6 1 2.200 0 2.800L17 15.500 13.500 12z"/><path fill="#ea4335" d="M13.500 12 17 15.500 5.300 22.300c-.6.300-1.200.300-1.700-.100z"/><path fill="#4285f4" d="M3.600 1.800c.5-.4 1.100-.4 1.700-.1L17 8.500 13.500 12z"/></svg>')
+
+
+def stores(position, small=False):
+    """The store buttons of one place on a page: App Store, and Google Play once the Android app is public."""
+    cls = "store-btn small" if small else "store-btn"
+    out = [f'<a class="{cls}" href="{esc(store_url(position))}" data-position="{position}">{APPLE}'
+           f'<span class="sb-text"><span class="sb-small">Laden im</span><span class="sb-big">App Store</span></span></a>']
+    if C.PLAY_RELEASED:
+        out.append(f'<a class="{cls}" href="{esc(play_url(position))}" data-position="{position}_play">{PLAY}'
+                   f'<span class="sb-text"><span class="sb-small">Jetzt bei</span><span class="sb-big">Google Play</span></span></a>')
+    return f'<div class="stores">{"".join(out)}</div>'
+
+
+def header_button():
+    """"App laden" in the header: the App Store, and on an Android phone Google Play (assets/site.js swaps the link)."""
+    play = f' data-play="{esc(play_url("header"))}"' if C.PLAY_RELEASED else ""
+    return f'<a class="get-app" href="{esc(store_url("header"))}" data-position="header"{play}>App laden</a>'
+
+
+def note():
+    platforms = "iPhone, iPad und Android" if C.PLAY_RELEASED else "iPhone und iPad"
+    return f'<p class="hero-note">Für {platforms}. E-Rechnungen prüfen Sie ohne Grenze, die ersten {words(C.FREE_INVOICES)} Rechnungen schreiben Sie kostenlos.</p>'
+
+
+def words(n): return {1: "eine", 2: "zwei", 3: "drei", 4: "vier", 5: "fünf"}.get(n, str(n))
+
+
+def cta(position, title="Schreiben Sie Ihre erste E-Rechnung heute", text=None):
+    text = text or "Kunde, Positionen, fertig: Die App prüft die Pflichtangaben und erstellt ZUGFeRD oder XRechnung nach EN 16931."
+    return (f'<aside class="cta"><h2>{title}</h2><p>{text}</p>{stores(position)}{note()}</aside>')
+
+
+# ---------- pages
+
+def read_page(path):
+    head, body = path.read_text(encoding="utf-8").split("\n---\n", 1)
+    meta, faq, key = {}, [], None
+    for line in head.splitlines():
+        if line.startswith("Q: "): faq.append([line[3:].strip(), ""])
+        elif line.startswith("A: "): faq[-1][1] = line[3:].strip()
+        elif ": " in line:
+            key, value = line.split(": ", 1)
+            meta[key.strip()] = value.strip()
+    meta["faq"] = faq
+    meta["body"] = body
+    return meta
+
+
+PAGES = [read_page(p) for p in sorted((SRC / "pages").glob("*.html"))]
+PAGES.sort(key=lambda p: int(p.get("order", 99)))
+BY_SLUG = {p["slug"]: p for p in PAGES}
+NAV = [p for p in PAGES if p.get("nav")]
+
+SOURCES = {
+    "bmf": f'Bundesministerium der Finanzen: <a href="{C.BMF_FAQ}" rel="noopener">Fragen und Antworten zur Einführung der obligatorischen E-Rechnung</a>, Stand {C.BMF_FAQ_DATE}',
+    "ustg": '§ 14 und § 27 Abs. 38 Umsatzsteuergesetz, § 33 und § 34a Umsatzsteuer-Durchführungsverordnung: <a href="https://www.gesetze-im-internet.de/ustg_1980/__14.html" rel="noopener">gesetze-im-internet.de</a>',
+    "bund": f'E-Rechnung an die Bundesverwaltung: <a href="{C.E_RECHNUNG_BUND}" rel="noopener">e-rechnung-bund.de</a>',
+    "kosit": f'Standard XRechnung der Koordinierungsstelle für IT-Standards (KoSIT): <a href="{C.XEINKAUF}" rel="noopener">xeinkauf.de</a>',
+    "ferd": 'ZUGFeRD des Forums elektronische Rechnung Deutschland: <a href="https://www.ferd-net.de/" rel="noopener">ferd-net.de</a>',
+}
+
+
+def fill(text, slug):
+    """{{name}} in a page body: store buttons, the call to action, a screenshot, values from config."""
+    def one(m):
+        name, _, arg = m.group(1).partition(":")
+        if name == "cta": return cta(f"{slug}_{arg or 'mid'}")
+        if name == "stores": return stores(f"{slug}_{arg or 'top'}")
+        if name == "shot":
+            n, _, alt = arg.partition("|")
+            return (f'<img class="shot-inline" src="/assets/shots/{n}-s.webp" srcset="/assets/shots/{n}-s.webp 330w, /assets/shots/{n}.webp 660w" '
+                    f'sizes="250px" width="330" height="717" loading="lazy" alt="{esc(alt)}">')
+        if name == "link":
+            p = BY_SLUG[arg]
+            return f'<a href="/{arg}/">{p["short"]}</a>'
+        if name == "free": return words(C.FREE_INVOICES)
+        value = getattr(C, name.upper(), None)
+        if value is None: raise SystemExit(f"{slug}: unknown placeholder {{{{{m.group(1)}}}}}")
+        return str(value)
+    return re.sub(r"\{\{([^}]+)\}\}", one, text)
+
+
+def faq_block(faq):
+    items = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
+    return f'<div class="faq">{items}</div>'
+
+
+def faq_jsonld(faq):
+    text = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s))
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(a)}} for q, a in faq]}
+
+
+def app_jsonld():
+    systems = "iOS, iPadOS, Android" if C.PLAY_RELEASED else "iOS, iPadOS"
+    return {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": C.APP_NAME,
+            "operatingSystem": systems, "applicationCategory": "BusinessApplication", "inLanguage": "de",
+            "description": "E-Rechnungen als ZUGFeRD oder XRechnung nach EN 16931 schreiben und empfangene E-Rechnungen prüfen, direkt am iPhone und iPad. Ohne Konto.",
+            "url": C.SITE + "/", "image": C.SITE + "/assets/icon-512.png",
+            "installUrl": f"https://apps.apple.com/de/app/id{C.APP_ID}",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+            "author": {"@type": "Person", "name": C.OWNER}}
+
+
+def layout(path, title, desc, main, jsonld=(), current=None, noindex=False):
+    url = C.SITE + path
+    nav = "".join(f'<a href="/{p["slug"]}/"{" aria-current=\"page\"" if p["slug"] == current else ""}>{p["nav"]}</a>' for p in NAV)
+    guides = "".join(f'<li><a href="/{p["slug"]}/">{p["short"]}</a></li>' for p in PAGES)
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>\n' for j in jsonld)
+    robots = '<meta name="robots" content="noindex">\n' if noindex else ""
+    return f"""<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+{robots}<link rel="canonical" href="{url}">
+<meta name="apple-itunes-app" content="app-id={C.APP_ID}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="{C.NAME}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{C.SITE}/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#22306e">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/noto-serif-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+{ld}</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="/"><img src="/assets/icon-96.png" width="34" height="34" alt=""><span>{C.NAME}</span></a>
+<nav class="nav" aria-label="Seiten">{nav}</nav>
+{header_button()}
+</div></header>
+<main id="inhalt">
+{main}
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><div class="foot-brand"><img src="/assets/icon-96.png" width="34" height="34" alt="">{C.NAME}</div>
+<p class="muted">E-Rechnungen schreiben und prüfen, direkt am iPhone und iPad. ZUGFeRD und XRechnung nach EN 16931.</p>
+{stores("footer", small=True)}</div>
+<div><h3>Ratgeber</h3><ul>{guides}</ul></div>
+<div><h3>E-Rechnung</h3><ul>
+<li><a href="/hilfe/">Hilfe und Kontakt</a></li>
+<li><a href="/datenschutz/">Datenschutz</a></li>
+<li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
+<li><a href="/impressum/">Impressum</a></li>
+</ul></div>
+</div>
+<p class="copy">© 2026 {C.OWNER}. Gemacht in Schweden.</p>
+</div></footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+"""
+
+
+def glue(text):
+    """Non-breaking spaces where a line must not break: "§ 14", "19 %", "39,99 €", "Abs. 1", "1. Januar"."""
+    text = re.sub(r"§ (?=\d)", "§\u00a0", text)
+    text = re.sub(r"(?<=\d) (?=[%€])", "\u00a0", text)
+    text = text.replace("EN 16931", "EN\u00a016931")
+    text = re.sub(r"(Abs\.|Nr\.) (?=\d)", "\\1\u00a0", text)
+    return re.sub(r"(?<=\b\d\.) (?=(?:Januar|Juni|Dezember|November) )", "\u00a0", text)
+
+
+def write(path, text, title="", desc="", sitemap=True):
+    out = ROOT / path.strip("/") / "index.html" if path != "/404.html" else ROOT / "404.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(glue(text), encoding="utf-8")
+    BUILT.append((path, title, desc, sitemap))
+
+
+CHECK = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500l4 4 8-9"/></svg>'
+
+
+def dates_block():
+    return f"""<ul class="dates">
+<li><span class="date-d">Seit 1. Januar 2025</span><span class="date-t">Jedes Unternehmen in Deutschland muss E-Rechnungen empfangen können.</span></li>
+<li class="now"><span class="stamp">In wenigen Wochen</span><span class="date-d">Ab 1. Januar 2027</span><span class="date-t">Unternehmen mit mehr als 800.000 € Vorjahresumsatz stellen ihre Rechnungen an andere Unternehmen als E-Rechnung aus.</span></li>
+<li><span class="date-d">Ab 1. Januar 2028</span><span class="date-t">Alle Unternehmen stellen ihre Rechnungen an andere Unternehmen als E-Rechnung aus.</span></li>
+</ul>"""
+
+
+HOME_FAQ = [
+    ("Welche Formate schreibt die App?",
+     "ZUGFeRD 2.2 (ein PDF mit den Rechnungsdaten als XML darin) und XRechnung 3.0, als CII oder UBL, nach der europäischen Norm EN 16931. Das Format wählen Sie in jeder Rechnung; für Rechnungen an Behörden tragen Sie die Leitweg-ID des Empfängers ein."),
+    ("Brauche ich ein Konto?",
+     "Nein. Es gibt kein Konto und keine Anmeldung. Rechnungen, Kunden und Belege bleiben auf Ihrem Gerät; mit iCloud-Sync liegen sie zusätzlich in Ihrer eigenen iCloud."),
+    ("Was kostet die App?",
+     f"Empfangene E-Rechnungen öffnen und prüfen Sie ohne Grenze, und die ersten {words(C.FREE_INVOICES)} Rechnungen schreiben Sie kostenlos. E-Rechnung Pro für Rechnungen ohne Limit kostet {C.PRICE_MONTH} im Monat, {C.PRICE_YEAR} im Jahr oder einmalig {C.PRICE_ONCE}."),
+    ("Wie öffne ich eine E-Rechnung, die ich bekommen habe?",
+     "Tippen Sie in Mail oder Dateien auf die PDF- oder XML-Datei und wählen Sie E-Rechnung. Die App zeigt die Rechnung lesbar an, prüft sie und übernimmt sie mit einem Tipp als Ausgabe."),
+    ("Wie bekommt meine Steuerberatung die Rechnungen?",
+     "Unter Mehr › Steuerberater &amp; DATEV teilen Sie für ein Jahr das Steuerberater-Paket mit allen festgeschriebenen Rechnungen als PDF und XML und den DATEV-Buchungsstapel für SKR03 oder SKR04."),
+    ("Bin ich als Kleinunternehmer von der E-Rechnung betroffen?",
+     "Empfangen müssen Sie E-Rechnungen seit dem 1. Januar 2025 können. Ausstellen müssen Kleinunternehmer sie nicht; mit der App schreiben Sie Ihre Rechnungen mit dem Hinweis nach § 19 UStG und öffnen die E-Rechnungen Ihrer Lieferanten."),
+]
+
+
+def build_home():
+    features = [
+        ("Rechnung schreiben", ["Kunde, Positionen, fertig: Summen und Umsatzsteuer rechnet die App",
+                                "Die App zeigt beim Schreiben, welche Pflichtangabe nach § 14 UStG noch fehlt",
+                                "19 %, 7 %, Kleinunternehmer nach § 19 UStG, Reverse-Charge nach § 13b UStG",
+                                "Angebote, Quittungen, Serienrechnungen, Rabatt und Skonto"]),
+        ("Bezahlt werden", ["GiroCode auf der Rechnung: Ihr Kunde scannt ihn in der Banking-App",
+                            "Offene und überfällige Rechnungen auf einen Blick",
+                            "Zahlungserinnerung und Mahnung als fertiges PDF, mit Verzugszinsen und der 40-€-Pauschale"]),
+        ("Empfangen und prüfen", ["ZUGFeRD, XRechnung, CII und UBL öffnen, direkt aus Mail oder Dateien",
+                                  "Die App zeigt die Rechnung lesbar an und prüft sie",
+                                  "Mit einem Tipp als Ausgabe übernommen"]),
+        ("Belege", ["Beleg fotografieren: Betrag, Datum, Steuersatz und Lieferant liest die App auf dem Gerät",
+                    "Einnahmen und Ausgaben an einem Ort"]),
+        ("Für Ihre Buchhaltung", ["Fertige Rechnungen werden festgeschrieben, Korrekturen laufen über die Stornorechnung",
+                                  "Monate und Quartale abschließen, jede Änderung im Protokoll mit Prüfsumme",
+                                  "DATEV-Buchungsstapel (SKR03 oder SKR04) und ein Paket für Ihre Steuerberatung"]),
+        ("Ihre Daten gehören Ihnen", ["Kein Konto, keine Anmeldung",
+                                      "Rechnungen, Kunden und Belege bleiben auf Ihrem Gerät",
+                                      "iCloud-Sync in Ihrer eigenen iCloud, verschlüsselte Sicherung, App-Sperre mit Face ID"]),
+    ]
+    cards = "".join(f'<li class="card"><h3>{t}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></li>' for t, items in features)
+    alts = ["E-Rechnung schreiben am iPhone: Kunde und Positionen, die Prüfung zeigt „Alle Pflichtangaben erfüllt“",
+            "Die fertige Rechnung als ZUGFeRD-PDF nach EN 16931", "Übersicht: offene, überfällige und bezahlte Rechnungen",
+            "Eine empfangene E-Rechnung, geöffnet und geprüft", "Zahlungserinnerung und Mahnung mit einem Tipp",
+            "Beleg fotografieren, die App liest Betrag und Datum", "Kein Konto: Ihre Daten bleiben bei Ihnen"]
+    gallery = "".join(f'<img src="/assets/shots/{n}-s.webp" srcset="/assets/shots/{n}-s.webp 330w, /assets/shots/{n}.webp 660w" sizes="250px" '
+                      f'width="330" height="717" loading="lazy" alt="{esc(a)}">' for n, a in enumerate(alts, 1))
+    guides = "".join(f'<li class="card link-card"><a href="/{p["slug"]}/"><h3>{p["short"]}</h3><p>{p["teaser"]}</p><span class="go">Lesen →</span></a></li>' for p in PAGES)
+    trust = "".join(f"<li>{CHECK}<span>{t}</span></li>" for t in
+                    ["ZUGFeRD 2.2 und XRechnung 3.0", "Prüfung nach EN 16931 und § 14 UStG", "Kein Konto, keine Anmeldung", "Ihre Daten bleiben auf Ihrem Gerät"])
+    main = f"""<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<h1>E-Rechnungen schreiben und prüfen. Direkt am iPhone.</h1>
+<span class="rule"></span>
+<p class="lede">ZUGFeRD und XRechnung nach EN 16931: ein PDF, das Ihr Kunde lesen kann, mit den Rechnungsdaten als XML darin. Gemacht für die E-Rechnungspflicht in Deutschland.</p>
+{stores("hero")}
+{note()}
+<ul class="trust">{trust}</ul>
+</div>
+<div class="hero-shot"><img src="/assets/hero-s.webp" srcset="/assets/hero-s.webp 400w, /assets/hero.webp 720w" sizes="(min-width: 900px) 360px, 74vw" width="400" height="851" alt="Die App E-Rechnung auf dem iPhone: eine neue Rechnung, die Prüfung nach EN 16931 und § 14 UStG zeigt „Alle Pflichtangaben erfüllt“" fetchpriority="high"></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<h2>Die E-Rechnungspflicht: drei Termine</h2>
+<p class="section-intro">Eine E-Rechnung ist eine Rechnung in einem strukturierten Format nach EN 16931, zum Beispiel ZUGFeRD oder XRechnung. Ein PDF per E-Mail ist keine E-Rechnung.</p>
+{dates_block()}
+<p><a class="more" href="/e-rechnungspflicht/">Wer muss ab wann E-Rechnungen ausstellen? →</a></p>
+</div></section>
+
+<section class="section alt"><div class="wrap">
+<h2>Alles für Ihre Rechnungen, in einer App</h2>
+<p class="section-intro">Für Selbständige, Freiberufler, Handwerker und Kleinunternehmer, die ihre Rechnungen selbst schreiben.</p>
+<ul class="cards">{cards}</ul>
+</div></section>
+
+<section class="section"><div class="wrap center">
+<h2>So sieht es aus</h2>
+<div class="gallery">{gallery}</div>
+{stores("gallery")}
+</div></section>
+
+<section class="section alt"><div class="wrap">
+<h2>Kostenlos beginnen, Pro, wenn Sie mehr schreiben</h2>
+<ul class="plans">
+<li class="plan"><h3>Kostenlos</h3><ul>
+<li>Empfangene E-Rechnungen öffnen und prüfen, ohne Grenze</li>
+<li>Die ersten {words(C.FREE_INVOICES)} Rechnungen schreiben</li>
+<li>Kein Konto, keine Anmeldung</li></ul></li>
+<li class="plan pro"><h3>E-Rechnung Pro</h3>
+<div class="prices">
+<div class="price"><b>{C.PRICE_YEAR}</b><span>im Jahr, 7 Tage kostenlos testen</span></div>
+<div class="price"><b>{C.PRICE_MONTH}</b><span>im Monat</span></div>
+<div class="price"><b>{C.PRICE_ONCE}</b><span>einmalig, für immer</span></div>
+</div>
+<ul><li>Rechnungen, Angebote und Mahnungen ohne Limit</li>
+<li>Ein Kauf für iPhone und iPad</li></ul></li>
+</ul>
+</div></section>
+
+<section class="section"><div class="wrap">
+<h2>Ratgeber zur E-Rechnung</h2>
+<p class="section-intro">Kurze Antworten auf die Fragen, die sich vor der ersten E-Rechnung stellen.</p>
+<ul class="cards">{guides}</ul>
+</div></section>
+
+<section class="section alt"><div class="wrap narrow">
+<h2>Häufige Fragen</h2>
+{faq_block(HOME_FAQ)}
+</div></section>
+
+<section class="end"><div class="wrap">
+<h2>Schreiben Sie Ihre erste E-Rechnung heute</h2>
+<p>Laden Sie die App, richten Sie Ihr Unternehmen einmal ein, und die erste Rechnung ist in wenigen Minuten beim Kunden.</p>
+{stores("end")}
+{note()}
+</div></section>"""
+    title = "E-Rechnung App: ZUGFeRD und XRechnung schreiben und prüfen am iPhone"
+    desc = "E-Rechnungen als ZUGFeRD oder XRechnung nach EN 16931 schreiben und empfangene E-Rechnungen prüfen, direkt am iPhone und iPad. Ohne Konto, ohne Anmeldung."
+    write("/", layout("/", title, desc, main, jsonld=[app_jsonld(), faq_jsonld(HOME_FAQ)]), title, desc)
+
+
+def build_pages():
+    for p in PAGES:
+        slug = p["slug"]
+        body = fill(p["body"], slug)
+        faq = [(q, fill(a, slug)) for q, a in p["faq"]]
+        related = "".join(f'<li><a href="/{q["slug"]}/">{q["short"]}</a></li>' for q in PAGES if q is not p)
+        sources = "".join(f"<li>{SOURCES[k.strip()]}</li>" for k in p.get("sources", "").split(",") if k.strip())
+        main = f"""<article class="article"><div class="wrap narrow">
+<p class="crumbs"><a href="/">E-Rechnung</a> › Ratgeber</p>
+<h1>{p["h1"]}</h1>
+<span class="rule"></span>
+<p class="updated">Stand: {C.UPDATED_DE}</p>
+{body}
+{f'<h2>Häufige Fragen</h2>{faq_block(faq)}' if faq else ''}
+{cta(slug + "_end", "E-Rechnung: die App für Ihre Rechnungen", "ZUGFeRD und XRechnung schreiben, empfangene E-Rechnungen prüfen, GiroCode, Mahnung und DATEV-Export. Ohne Konto, ohne Anmeldung.")}
+{f'<div class="sources"><strong>Quellen</strong><ul>{sources}</ul></div>' if sources else ''}
+<h2>Weiterlesen</h2>
+<ul class="related">{related}</ul>
+</div></article>"""
+        ld = [{"@context": "https://schema.org", "@type": "Article", "headline": html.unescape(p["h1"]), "inLanguage": "de",
+               "datePublished": p.get("published", C.UPDATED), "dateModified": C.UPDATED,
+               "author": {"@type": "Person", "name": C.OWNER}, "publisher": {"@type": "Organization", "name": C.NAME},
+               "mainEntityOfPage": f"{C.SITE}/{slug}/", "image": C.SITE + "/assets/og.png"},
+              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                  {"@type": "ListItem", "position": 1, "name": C.NAME, "item": C.SITE + "/"},
+                  {"@type": "ListItem", "position": 2, "name": html.unescape(p["short"]), "item": f"{C.SITE}/{slug}/"}]}]
+        if faq: ld.append(faq_jsonld(faq))
+        write(f"/{slug}/", layout(f"/{slug}/", p["title"], p["desc"], main, jsonld=ld, current=slug), p["title"], p["desc"])
+
+
+def build_legal():
+    for path in sorted((SRC / "legal").glob("*.html")):
+        p = read_page(path)
+        slug = p["slug"]
+        if slug == "impressum":
+            address = "<br>".join(x for x in [C.OWNER, C.OWNER_FORM, C.STREET, C.CITY, C.COUNTRY] if x)
+            vat = f"<p>Umsatzsteuer-Identifikationsnummer: {C.VAT_ID}</p>" if C.VAT_ID else ""
+            p["body"] = p["body"].replace("{{address}}", address).replace("{{vat}}", vat)
+        body = fill(p["body"], slug)
+        main = f"""<article class="article legal"><div class="wrap narrow">
+<p class="crumbs"><a href="/">E-Rechnung</a></p>
+<h1>{p["h1"]}</h1>
+<span class="rule"></span>
+{body}
+{faq_block(p["faq"]) if p["faq"] else ''}
+</div></article>"""
+        ld = [faq_jsonld(p["faq"])] if p["faq"] else []
+        write(f"/{slug}/", layout(f"/{slug}/", p["title"], p["desc"], main, jsonld=ld), p["title"], p["desc"])
+
+
+def build_rest():
+    main = """<article class="article"><div class="wrap narrow center">
+<h1>Diese Seite gibt es nicht</h1><span class="rule"></span>
+<p>Zur <a href="/">Startseite</a> oder zum Ratgeber <a href="/e-rechnungspflicht/">E-Rechnungspflicht: ab wann, für wen?</a></p>
+</div></article>"""
+    write("/404.html", layout("/404.html", "Seite nicht gefunden – E-Rechnung", "Diese Seite gibt es nicht.", main, noindex=True), sitemap=False)
+    (ROOT / "CNAME").write_text(C.DOMAIN + "\n")
+    (ROOT / ".nojekyll").write_text("")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {C.SITE}/sitemap.xml\n")
+    urls = "".join(f"<url><loc>{C.SITE}{path}</loc><lastmod>{C.UPDATED}</lastmod></url>\n" for path, _, _, sm in BUILT if sm)
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    (ROOT / "site.webmanifest").write_text(json.dumps({
+        "name": C.APP_NAME, "short_name": C.NAME, "lang": "de", "start_url": "/", "display": "browser",
+        "background_color": "#f1f2f6", "theme_color": "#22306e",
+        "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False, indent=1))
+    # llms.txt: what the site and the app are, for the assistants that read it
+    platforms = "iPhone und iPad (App Store) und Android (Google Play)" if C.PLAY_RELEASED else "iPhone und iPad (App Store)"
+    lines = [f"# {C.NAME}", "",
+             f"> E-Rechnung ist eine App für {platforms}, mit der Selbständige, Freiberufler, Handwerker und Kleinunternehmer in Deutschland "
+             "E-Rechnungen als ZUGFeRD 2.2 oder XRechnung 3.0 nach EN 16931 schreiben und empfangene E-Rechnungen öffnen und prüfen. "
+             "Ohne Konto; die Daten bleiben auf dem Gerät.", "",
+             "## Die App", "",
+             f"- App Store: https://apps.apple.com/de/app/id{C.APP_ID}",
+             *([f"- Google Play: https://play.google.com/store/apps/details?id={C.PLAY_PACKAGE}"] if C.PLAY_RELEASED else []),
+             f"- Kostenlos: empfangene E-Rechnungen ohne Grenze prüfen, die ersten {words(C.FREE_INVOICES)} Rechnungen schreiben",
+             f"- E-Rechnung Pro: {C.PRICE_MONTH} im Monat, {C.PRICE_YEAR} im Jahr (7 Tage kostenlos testen) oder {C.PRICE_ONCE} einmalig",
+             "- Formate: ZUGFeRD 2.2 / Factur-X 1.0 (PDF/A-3 mit XML), XRechnung 3.0 als CII oder UBL",
+             "- GiroCode, Mahnung mit Verzugszinsen, Angebot, Quittung, Leitweg-ID, DATEV-Buchungsstapel (SKR03, SKR04), Belegfoto",
+             f"- Kontakt: {C.SUPPORT}", "",
+             "## Ratgeber", ""]
+    lines += [f"- [{html.unescape(p['short'])}]({C.SITE}/{p['slug']}/): {html.unescape(p['desc'])}" for p in PAGES]
+    lines += ["", f"Stand: {C.UPDATED_DE}", ""]
+    (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+
+
+def main():
+    for old in list(ROOT.iterdir()):
+        if old.is_dir() and (old / "index.html").exists() and old.name not in ("src", "tools", "assets"):
+            shutil.rmtree(old)
+    build_home(); build_pages(); build_legal(); build_rest()
+    print(f"{len(BUILT)} pages for {C.SITE}; Google Play {'on' if C.PLAY_RELEASED else 'off'}")
+
+
+if __name__ == "__main__":
+    main()

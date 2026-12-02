@@ -1,0 +1,23 @@
+# E-Rechnung: the website
+
+German site for the app E-Rechnung (iPhone and iPad; Android when it is public). Static pages, served by GitHub
+Pages from the repo root.
+
+- `python3 tools/build.py` writes every page from `src/` and `tools/config.py`.
+- `python3 tools/check.py` reads the result: links, titles, campaign codes, words the public texts must not carry.
+  `--live` also wants the Impressum's postal address. Run it before the site goes public.
+- `python3 tools/images.py` makes the pictures from the store frames in `~/repo/ERechnung/docs/store/de-DE/iphone`.
+
+`tools/config.py` holds what all pages share: the domain, the prices, the date of the texts ("Stand"), the
+Impressum address, and `PLAY_RELEASED`. Set that to `True` when the Android app is public: every page then shows
+the Google Play button beside the App Store button, and "App laden" in the header goes to Google Play on an
+Android phone.
+
+Every App Store link carries a campaign code `web_<page>_<place>`; App Store Connect → Acquisition → Campaigns
+shows the downloads of each.
+
+The dates and rules on the guide pages come from the Federal Ministry of Finance's FAQ on the e-invoice (the link
+and its date are in `tools/config.py`). When that page changes, read it again and move `UPDATED`.
+
+The privacy and terms pages carry the text of `korklar-legal/erechnung/` (the pages the app links to). Change both
+together.

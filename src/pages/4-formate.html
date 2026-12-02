@@ -1,0 +1,49 @@
+slug: zugferd-oder-xrechnung
+order: 4
+nav: ZUGFeRD oder XRechnung
+short: ZUGFeRD oder XRechnung: Was ist der Unterschied?
+teaser: Das eine ist ein lesbares PDF mit Daten darin, das andere reines XML. Welches Ihr Kunde braucht.
+title: ZUGFeRD oder XRechnung: Unterschied und welches Format Sie brauchen
+desc: ZUGFeRD ist ein lesbares PDF mit den Rechnungsdaten als XML darin, XRechnung eine reine XML-Datei für Behörden. Beide erfüllen EN 16931. Welches Ihr Kunde braucht.
+h1: ZUGFeRD oder XRechnung: Was ist der Unterschied?
+sources: bmf, ferd, kosit
+Q: Ist ZUGFeRD eine E-Rechnung?
+A: Ja. ZUGFeRD ab Version 2.0.1 erfüllt die Anforderungen an eine E-Rechnung, ausgenommen die Profile MINIMUM und BASIC-WL. Die App E-Rechnung schreibt ZUGFeRD 2.2 im Profil EN 16931.
+Q: Kann mein Kunde ein ZUGFeRD-PDF ohne besonderes Programm lesen?
+A: Ja. Ein ZUGFeRD-PDF öffnet sich in jedem PDF-Programm wie eine gewöhnliche Rechnung. Die XML-Daten darin liest das Buchhaltungsprogramm Ihres Kunden.
+Q: Was ist Factur-X?
+A: Factur-X ist der französische Name desselben Formats: ZUGFeRD 2.2 und Factur-X 1.0 sind technisch gleich.
+Q: Was sind CII und UBL?
+A: Zwei Schreibweisen für die XML-Daten einer E-Rechnung, beide nach EN 16931. ZUGFeRD verwendet CII; eine XRechnung gibt es als CII und als UBL. Die App schreibt beide.
+---
+<div class="answer">
+<p><strong>Kurz gesagt:</strong> <strong>ZUGFeRD</strong> ist ein PDF, das jeder lesen kann, mit den Rechnungsdaten als XML darin. <strong>XRechnung</strong> ist eine reine XML-Datei, der Standard für Rechnungen an Behörden. Beide erfüllen die Norm EN 16931 und damit die E-Rechnungspflicht.</p>
+</div>
+
+<h2>Die beiden Formate im Vergleich</h2>
+<div class="table"><table>
+<tr><th></th><th>ZUGFeRD</th><th>XRechnung</th></tr>
+<tr><td><strong>Was es ist</strong></td><td>PDF/A-3 mit eingebetteter XML-Datei</td><td>Reine XML-Datei</td></tr>
+<tr><td><strong>Für Menschen lesbar</strong></td><td>Ja, in jedem PDF-Programm</td><td>Mit einem Programm, das die XML anzeigt</td></tr>
+<tr><td><strong>Für Programme lesbar</strong></td><td>Ja</td><td>Ja</td></tr>
+<tr><td><strong>Üblich für</strong></td><td>Rechnungen zwischen Unternehmen</td><td>Rechnungen an Behörden, große Unternehmen</td></tr>
+<tr><td><strong>Leitweg-ID</strong></td><td>Nicht nötig</td><td>Bei Rechnungen an Behörden Pflicht</td></tr>
+<tr><td><strong>In der App</strong></td><td>ZUGFeRD 2.2 (EN 16931)</td><td>XRechnung 3.0, als CII oder UBL</td></tr>
+</table></div>
+
+<h2>Welches Format für welchen Kunden?</h2>
+<ul>
+<li><strong>Unternehmen, Handwerk, Handel:</strong> ZUGFeRD. Ihr Kunde liest die Rechnung als PDF, sein Programm liest die Daten. Sie müssen nicht wissen, womit er arbeitet.</li>
+<li><strong>Behörden von Bund, Ländern und Kommunen:</strong> XRechnung mit der Leitweg-ID der Behörde. Mehr unter {{link:xrechnung-leitweg-id}}.</li>
+<li><strong>Kunden, die es ausdrücklich verlangen:</strong> Manche Konzerne nehmen nur XRechnung an. Das steht dann in der Bestellung oder in den Lieferantenbedingungen.</li>
+</ul>
+
+{{cta:mid}}
+
+<h2>Bei ZUGFeRD zählt die XML</h2>
+<p>In einem ZUGFeRD-PDF stehen die Rechnungsangaben zweimal: sichtbar auf der Seite und als Daten in der XML. Weichen beide voneinander ab, gelten die Daten der XML. Deshalb entsteht beides in der App aus derselben Eingabe: Was Sie auf dem PDF sehen, steht auch in der XML.</p>
+
+<h2>So wählen Sie das Format in der App</h2>
+{{shot:2|Die fertige Rechnung als ZUGFeRD-PDF nach EN 16931}}
+<p>In jeder Rechnung steht das Feld <em>Format</em>. Sie wählen <em>ZUGFeRD 2.2 (EN 16931)</em>, <em>XRechnung 3.0 (Behörden &amp; B2B)</em> oder <em>XRechnung 3.0 (UBL)</em>. Die Prüfung der Pflichtangaben gilt für das gewählte Format; bei XRechnung zeigt die App das Feld <em>Leitweg-ID</em>.</p>
+<p>Bekommen Sie selbst eine Rechnung in einem der beiden Formate, öffnet die App sie: {{link:e-rechnung-oeffnen-pruefen}}.</p>
