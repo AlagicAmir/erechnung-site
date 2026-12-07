@@ -5,7 +5,7 @@ Pages come from src/pages/*.html (a head of "key: value" lines, a line "---", th
 The start page is written here. Output goes to the repo root, which is what GitHub Pages serves.
 Facts shared by all pages are in tools/config.py; tools/check.py reads the result.
 """
-import html, json, re, shutil, sys
+import hashlib, html, json, re, shutil, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -13,6 +13,11 @@ import config as C
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
+
+
+def ver(asset):
+    """A short hash of an asset, added to its link so a changed file is fetched again and not taken from a cache."""
+    return hashlib.sha256((ROOT / "assets" / asset).read_bytes()).hexdigest()[:10]
 BUILT = []          # (path, title, description, in sitemap)
 
 
@@ -58,6 +63,21 @@ def note():
 
 
 def words(n): return {1: "eine", 2: "zwei", 3: "drei", 4: "vier", 5: "fünf"}.get(n, str(n))
+
+
+# How the pages name the devices, before and after the Android release.
+DEVICES = "iPhone, iPad und Android-Handy" if C.PLAY_RELEASED else "iPhone und iPad"
+PHONES = "iPhone und Android" if C.PLAY_RELEASED else "iPhone"
+
+
+def android_note():
+    """Under the feature cards: the cards describe the iPhone app; say plainly what Android has today."""
+    if not C.PLAY_RELEASED:
+        return ""
+    return ('<p class="platform-note"><strong>Auf Android:</strong> Rechnungen und Angebote schreiben, '
+            'empfangene E-Rechnungen öffnen und prüfen, GiroCode, Zahlungserinnerung und Mahnung, '
+            'Stornorechnung und DATEV-Export. Einige Funktionen gibt es bisher nur am iPhone und iPad, '
+            'darunter Belegfotos, Serienrechnungen, Skonto, iCloud-Sync und die verschlüsselte Sicherung.</p>')
 
 
 def cta(position, title="Schreiben Sie Ihre erste E-Rechnung heute", text=None):
@@ -130,9 +150,10 @@ def app_jsonld():
     systems = "iOS, iPadOS, Android" if C.PLAY_RELEASED else "iOS, iPadOS"
     return {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": C.APP_NAME,
             "operatingSystem": systems, "applicationCategory": "BusinessApplication", "inLanguage": "de",
-            "description": "E-Rechnungen als ZUGFeRD oder XRechnung nach EN 16931 schreiben und empfangene E-Rechnungen prüfen, direkt am iPhone und iPad. Ohne Konto.",
+            "description": f"E-Rechnungen als ZUGFeRD oder XRechnung nach EN 16931 schreiben und empfangene E-Rechnungen prüfen, direkt am {DEVICES}. Ohne Konto.",
             "url": C.SITE + "/", "image": C.SITE + "/assets/icon-512.png",
             "installUrl": f"https://apps.apple.com/de/app/id{C.APP_ID}",
+            **({"sameAs": [f"https://apps.apple.com/de/app/id{C.APP_ID}", f"https://play.google.com/store/apps/details?id={C.PLAY_PACKAGE}"]} if C.PLAY_RELEASED else {}),
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
             "author": {"@type": "Person", "name": C.OWNER}}
 
@@ -166,7 +187,7 @@ def layout(path, title, desc, main, jsonld=(), current=None, noindex=False):
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/noto-serif-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={ver("site.css")}">
 {ld}</head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -181,7 +202,7 @@ def layout(path, title, desc, main, jsonld=(), current=None, noindex=False):
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div><div class="foot-brand"><img src="/assets/icon-96.png" width="34" height="34" alt="">{C.NAME}</div>
-<p class="muted">E-Rechnungen schreiben und prüfen, direkt am iPhone und iPad. ZUGFeRD und XRechnung nach EN 16931.</p>
+<p class="muted">E-Rechnungen schreiben und prüfen, direkt am {DEVICES}. ZUGFeRD und XRechnung nach EN 16931.</p>
 {stores("footer", small=True)}</div>
 <div><h3>Ratgeber</h3><ul>{guides}</ul></div>
 <div><h3>E-Rechnung</h3><ul>
@@ -193,7 +214,7 @@ def layout(path, title, desc, main, jsonld=(), current=None, noindex=False):
 </div>
 <p class="copy">© 2026 {C.OWNER}. Gemacht in Schweden.</p>
 </div></footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={ver("site.js")}" defer></script>
 </body>
 </html>
 """
@@ -230,7 +251,7 @@ HOME_FAQ = [
     ("Welche Formate schreibt die App?",
      "ZUGFeRD 2.2 (ein PDF mit den Rechnungsdaten als XML darin) und XRechnung 3.0, als CII oder UBL, nach der europäischen Norm EN 16931. Das Format wählen Sie in jeder Rechnung; für Rechnungen an Behörden tragen Sie die Leitweg-ID des Empfängers ein."),
     ("Brauche ich ein Konto?",
-     "Nein. Es gibt kein Konto und keine Anmeldung. Rechnungen, Kunden und Belege bleiben auf Ihrem Gerät; mit iCloud-Sync liegen sie zusätzlich in Ihrer eigenen iCloud."),
+     "Nein. Es gibt kein Konto und keine Anmeldung. Rechnungen, Kunden und Belege bleiben auf Ihrem Gerät; am iPhone und iPad liegen sie mit iCloud-Sync zusätzlich in Ihrer eigenen iCloud."),
     ("Was kostet die App?",
      f"Empfangene E-Rechnungen öffnen und prüfen Sie ohne Grenze, und die ersten {words(C.FREE_INVOICES)} Rechnungen schreiben Sie kostenlos. E-Rechnung Pro für Rechnungen ohne Limit kostet {C.PRICE_MONTH} im Monat, {C.PRICE_YEAR} im Jahr oder einmalig {C.PRICE_ONCE}."),
     ("Wie öffne ich eine E-Rechnung, die ich bekommen habe?",
@@ -261,7 +282,8 @@ def build_home():
                                   "DATEV-Buchungsstapel (SKR03 oder SKR04) und ein Paket für Ihre Steuerberatung"]),
         ("Ihre Daten gehören Ihnen", ["Kein Konto, keine Anmeldung",
                                       "Rechnungen, Kunden und Belege bleiben auf Ihrem Gerät",
-                                      "iCloud-Sync in Ihrer eigenen iCloud, verschlüsselte Sicherung, App-Sperre mit Face ID"]),
+                                      "App-Sperre mit Face ID oder Fingerabdruck",
+                                      "Am iPhone und iPad: iCloud-Sync in Ihrer eigenen iCloud und verschlüsselte Sicherung"]),
     ]
     cards = "".join(f'<li class="card"><h3>{t}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></li>' for t, items in features)
     alts = ["E-Rechnung schreiben am iPhone: Kunde und Positionen, die Prüfung zeigt „Alle Pflichtangaben erfüllt“",
@@ -275,7 +297,7 @@ def build_home():
                     ["ZUGFeRD 2.2 und XRechnung 3.0", "Prüfung nach EN 16931 und § 14 UStG", "Kein Konto, keine Anmeldung", "Ihre Daten bleiben auf Ihrem Gerät"])
     main = f"""<section class="hero"><div class="wrap hero-grid">
 <div class="hero-copy">
-<h1>E-Rechnungen schreiben und prüfen. Direkt am iPhone.</h1>
+<h1>E-Rechnungen schreiben und prüfen. Direkt am {"Handy" if C.PLAY_RELEASED else "iPhone"}.</h1>
 <span class="rule"></span>
 <p class="lede">ZUGFeRD und XRechnung nach EN 16931: ein PDF, das Ihr Kunde lesen kann, mit den Rechnungsdaten als XML darin. Gemacht für die E-Rechnungspflicht in Deutschland.</p>
 {stores("hero")}
@@ -296,6 +318,7 @@ def build_home():
 <h2>Alles für Ihre Rechnungen, in einer App</h2>
 <p class="section-intro">Für Selbständige, Freiberufler, Handwerker und Kleinunternehmer, die ihre Rechnungen selbst schreiben.</p>
 <ul class="cards">{cards}</ul>
+{android_note()}
 </div></section>
 
 <section class="section"><div class="wrap center">
@@ -313,12 +336,12 @@ def build_home():
 <li>Kein Konto, keine Anmeldung</li></ul></li>
 <li class="plan pro"><h3>E-Rechnung Pro</h3>
 <div class="prices">
-<div class="price"><b>{C.PRICE_YEAR}</b><span>im Jahr, 7 Tage kostenlos testen</span></div>
+<div class="price"><b>{C.PRICE_YEAR}</b><span>im Jahr, im App Store 7 Tage kostenlos testen</span></div>
 <div class="price"><b>{C.PRICE_MONTH}</b><span>im Monat</span></div>
 <div class="price"><b>{C.PRICE_ONCE}</b><span>einmalig, für immer</span></div>
 </div>
 <ul><li>Rechnungen, Angebote und Mahnungen ohne Limit</li>
-<li>Ein Kauf für iPhone und iPad</li></ul></li>
+<li>{"Gleiche Preise im App Store und bei Google Play; ein Kauf gilt im Store, in dem Sie ihn tätigen" if C.PLAY_RELEASED else "Ein Kauf für iPhone und iPad"}</li></ul></li>
 </ul>
 </div></section>
 
@@ -339,8 +362,8 @@ def build_home():
 {stores("end")}
 {note()}
 </div></section>"""
-    title = "E-Rechnung App: ZUGFeRD und XRechnung schreiben und prüfen am iPhone"
-    desc = "E-Rechnungen als ZUGFeRD oder XRechnung nach EN 16931 schreiben und empfangene E-Rechnungen prüfen, direkt am iPhone und iPad. Ohne Konto, ohne Anmeldung."
+    title = f"E-Rechnung App: ZUGFeRD und XRechnung am {PHONES}"
+    desc = f"E-Rechnungen als ZUGFeRD oder XRechnung nach EN 16931 schreiben, empfangene E-Rechnungen öffnen und prüfen: am {PHONES}. Ohne Konto."
     write("/", layout("/", title, desc, main, jsonld=[app_jsonld(), faq_jsonld(HOME_FAQ)]), title, desc)
 
 

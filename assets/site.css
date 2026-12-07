@@ -44,7 +44,9 @@ h3{font-size:20px;margin:0 0 .35em}
 .get-app{flex:none;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:9px 16px;border-radius:999px;white-space:nowrap}
 .get-app:hover{background:var(--ink-deep)}
 @media (prefers-color-scheme:dark){.get-app{background:#fff;color:var(--ink-deep)}.get-app:hover{background:#e7eaf7}}
-@media (max-width:980px){.nav{display:none}.get-app{margin-left:auto}}
+@media (max-width:1180px){.nav{display:none}.get-app{margin-left:auto}}
+.platform-note{margin:22px 0 0;padding:16px 20px;border-left:4px solid var(--line);background:var(--card);border-radius:0 var(--r) var(--r) 0;color:var(--muted);font-size:15px;line-height:1.55}
+.platform-note strong{color:var(--text)}
 
 /* store buttons */
 .stores{display:flex;flex-wrap:wrap;gap:12px;align-items:center}

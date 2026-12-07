@@ -7,7 +7,7 @@ APP_NAME = "E-Rechnung: ZUGFeRD XRechnung"
 APP_ID = "6841010857"                   # App Store
 PROVIDER = "127865703"                  # pt= of the campaign links (App Store Connect → Acquisition → Campaigns)
 PLAY_PACKAGE = "se.mobix.erechnung"
-PLAY_RELEASED = False                   # True once the Android app is public on Google Play: badges and the
+PLAY_RELEASED = True                    # True once the Android app is public on Google Play: badges and the
                                         # Android switch of the "App laden" button appear on every page
 SUPPORT = "support@korlogg.com"
 UPDATED = "2026-12-02"                  # "Stand" on the answer pages
