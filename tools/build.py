@@ -239,6 +239,21 @@ def write(path, text, title="", desc="", sitemap=True):
 CHECK = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500l4 4 8-9"/></svg>'
 
 
+def icon(paths):
+    return f'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths}</svg>'
+
+
+# One line icon per feature card, in the order of build_home's features.
+ICONS = [
+    icon('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>'),
+    icon('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.6a4 4 0 1 0 0 6.8"/><path d="M7.5 11h6M7.5 13.5h6"/>'),
+    icon('<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 6h13L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"/>'),
+    icon('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),
+    icon('<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>'),
+    icon('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+]
+
+
 def dates_block():
     return f"""<ul class="dates">
 <li><span class="date-d">Seit 1. Januar 2025</span><span class="date-t">Jedes Unternehmen in Deutschland muss E-Rechnungen empfangen können.</span></li>
@@ -285,7 +300,8 @@ def build_home():
                                       "App-Sperre mit Face ID oder Fingerabdruck",
                                       "Am iPhone und iPad: iCloud-Sync in Ihrer eigenen iCloud und verschlüsselte Sicherung"]),
     ]
-    cards = "".join(f'<li class="card"><h3>{t}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></li>' for t, items in features)
+    cards = "".join(f'<li class="card feature"><span class="icon">{ICONS[i]}</span><h3>{t}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></li>'
+                    for i, (t, items) in enumerate(features))
     alts = ["E-Rechnung schreiben am iPhone: Kunde und Positionen, die Prüfung zeigt „Alle Pflichtangaben erfüllt“",
             "Die fertige Rechnung als ZUGFeRD-PDF nach EN 16931", "Übersicht: offene, überfällige und bezahlte Rechnungen",
             "Eine empfangene E-Rechnung, geöffnet und geprüft", "Zahlungserinnerung und Mahnung mit einem Tipp",
@@ -295,19 +311,27 @@ def build_home():
     guides = "".join(f'<li class="card link-card"><a href="/{p["slug"]}/"><h3>{p["short"]}</h3><p>{p["teaser"]}</p><span class="go">Lesen →</span></a></li>' for p in PAGES)
     trust = "".join(f"<li>{CHECK}<span>{t}</span></li>" for t in
                     ["ZUGFeRD 2.2 und XRechnung 3.0", "Prüfung nach EN 16931 und § 14 UStG", "Kein Konto, keine Anmeldung", "Ihre Daten bleiben auf Ihrem Gerät"])
-    main = f"""<section class="hero"><div class="wrap hero-grid">
+    main = f"""<section class="hero">
+<div class="wrap hero-grid">
 <div class="hero-copy">
-<h1>E-Rechnungen schreiben und prüfen. Direkt am {"Handy" if C.PLAY_RELEASED else "iPhone"}.</h1>
-<span class="rule"></span>
+<p class="pill"><span class="pulse"></span>E-Rechnungspflicht: ab 1. Januar 2027</p>
+<h1>E-Rechnungen schreiben und prüfen. <span class="hl">Direkt am {"Handy" if C.PLAY_RELEASED else "iPhone"}.</span></h1>
 <p class="lede">ZUGFeRD und XRechnung nach EN 16931: ein PDF, das Ihr Kunde lesen kann, mit den Rechnungsdaten als XML darin. Gemacht für die E-Rechnungspflicht in Deutschland.</p>
 {stores("hero")}
 {note()}
 <ul class="trust">{trust}</ul>
 </div>
-<div class="hero-shot"><img src="/assets/hero-s.webp" srcset="/assets/hero-s.webp 400w, /assets/hero.webp 720w" sizes="(min-width: 900px) 360px, 74vw" width="400" height="851" alt="Die App E-Rechnung auf dem iPhone: eine neue Rechnung, die Prüfung nach EN 16931 und § 14 UStG zeigt „Alle Pflichtangaben erfüllt“" fetchpriority="high"></div>
-</div></section>
+<div class="hero-visual">
+<div class="device back" aria-hidden="true"><img src="/assets/hero2-s.webp" srcset="/assets/hero2-s.webp 400w, /assets/hero2.webp 720w" sizes="(min-width: 900px) 290px, 52vw" width="400" height="869" alt="" loading="lazy"></div>
+<div class="device front"><img src="/assets/hero-s.webp" srcset="/assets/hero-s.webp 400w, /assets/hero.webp 720w" sizes="(min-width: 900px) 320px, 62vw" width="400" height="869" alt="Die App E-Rechnung auf dem iPhone: eine neue Rechnung, die Prüfung nach EN 16931 und § 14 UStG zeigt „Alle Pflichtangaben erfüllt“" fetchpriority="high"></div>
+<div class="chip chip-a" aria-hidden="true">{CHECK}Alle Pflichtangaben erfüllt</div>
+<div class="chip chip-b" aria-hidden="true"><b>XML</b>ZUGFeRD · XRechnung</div>
+</div>
+</div>
+</section>
 
 <section class="section"><div class="wrap">
+<p class="eyebrow">Die Termine</p>
 <h2>Die E-Rechnungspflicht: drei Termine</h2>
 <p class="section-intro">Eine E-Rechnung ist eine Rechnung in einem strukturierten Format nach EN 16931, zum Beispiel ZUGFeRD oder XRechnung. Ein PDF per E-Mail ist keine E-Rechnung.</p>
 {dates_block()}
@@ -315,43 +339,48 @@ def build_home():
 </div></section>
 
 <section class="section alt"><div class="wrap">
+<p class="eyebrow">Funktionen</p>
 <h2>Alles für Ihre Rechnungen, in einer App</h2>
 <p class="section-intro">Für Selbständige, Freiberufler, Handwerker und Kleinunternehmer, die ihre Rechnungen selbst schreiben.</p>
-<ul class="cards">{cards}</ul>
+<ul class="cards features">{cards}</ul>
 {android_note()}
 </div></section>
 
-<section class="section"><div class="wrap center">
+<section class="section showcase"><div class="wrap center">
+<p class="eyebrow">Einblick</p>
 <h2>So sieht es aus</h2>
 <div class="gallery">{gallery}</div>
 {stores("gallery")}
 </div></section>
 
 <section class="section alt"><div class="wrap">
+<p class="eyebrow">Preise</p>
 <h2>Kostenlos beginnen, Pro, wenn Sie mehr schreiben</h2>
 <ul class="plans">
-<li class="plan"><h3>Kostenlos</h3><ul>
-<li>Empfangene E-Rechnungen öffnen und prüfen, ohne Grenze</li>
-<li>Die ersten {words(C.FREE_INVOICES)} Rechnungen schreiben</li>
-<li>Kein Konto, keine Anmeldung</li></ul></li>
-<li class="plan pro"><h3>E-Rechnung Pro</h3>
+<li class="plan"><h3>Kostenlos</h3><p class="plan-sub">Zum Ausprobieren und für alle, die vor allem E-Rechnungen empfangen.</p><ul class="ticks">
+<li>{CHECK}Empfangene E-Rechnungen öffnen und prüfen, ohne Grenze</li>
+<li>{CHECK}Die ersten {words(C.FREE_INVOICES)} Rechnungen schreiben</li>
+<li>{CHECK}Kein Konto, keine Anmeldung</li></ul></li>
+<li class="plan pro"><span class="badge">Pro</span><h3>E-Rechnung Pro</h3><p class="plan-sub">Für alle, die ihre Rechnungen regelmäßig selbst schreiben.</p>
 <div class="prices">
 <div class="price"><b>{C.PRICE_YEAR}</b><span>im Jahr, im App Store 7 Tage kostenlos testen</span></div>
 <div class="price"><b>{C.PRICE_MONTH}</b><span>im Monat</span></div>
 <div class="price"><b>{C.PRICE_ONCE}</b><span>einmalig, für immer</span></div>
 </div>
-<ul><li>Rechnungen, Angebote und Mahnungen ohne Limit</li>
-<li>{"Gleiche Preise im App Store und bei Google Play; ein Kauf gilt im Store, in dem Sie ihn tätigen" if C.PLAY_RELEASED else "Ein Kauf für iPhone und iPad"}</li></ul></li>
+<ul class="ticks"><li>{CHECK}Rechnungen, Angebote und Mahnungen ohne Limit</li>
+<li>{CHECK}{"Gleiche Preise im App Store und bei Google Play; ein Kauf gilt im Store, in dem Sie ihn tätigen" if C.PLAY_RELEASED else "Ein Kauf für iPhone und iPad"}</li></ul></li>
 </ul>
 </div></section>
 
 <section class="section"><div class="wrap">
+<p class="eyebrow">Ratgeber</p>
 <h2>Ratgeber zur E-Rechnung</h2>
 <p class="section-intro">Kurze Antworten auf die Fragen, die sich vor der ersten E-Rechnung stellen.</p>
 <ul class="cards">{guides}</ul>
 </div></section>
 
 <section class="section alt"><div class="wrap narrow">
+<p class="eyebrow">FAQ</p>
 <h2>Häufige Fragen</h2>
 {faq_block(HOME_FAQ)}
 </div></section>

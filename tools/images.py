@@ -34,16 +34,19 @@ def main():
     for n, name in enumerate(NAMES, 1):
         im = Image.open(FRAMES / f"{name}.png").convert("RGB")
         print(n, webp(im, A / "shots" / f"{n}.webp", 660), webp(im, A / "shots" / f"{n}-s.webp", 330))
-    # The phone of frame 1: its body begins under the caption and runs off the lower edge of the frame.
-    f1 = Image.open(FRAMES / "1_schreiben.png").convert("RGBA")
-    phone = f1.crop((100, 484, 1220, 2868))
-    mask = Image.new("L", phone.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, phone.size[0], phone.size[1] + 200], 150, fill=255)
-    phone.putalpha(mask)
-    for name, width in (("hero.webp", 720), ("hero-s.webp", 400)):
-        im = phone.resize((width, round(phone.size[1] * width / phone.size[0])), Image.LANCZOS)
-        im.save(A / name, "WEBP", quality=84, method=6)
-        print(name, im.size)
+    # The bare screens of frames 1 and 3 for the hero; the page draws the phone around them (.device in site.css).
+    # In a 1320 x 2868 frame tools/store_frames.py puts the screen at x 122-1198, y 506-2844 (880 x 1.2222 wide,
+    # under a 14 x 1.2222 bezel), with 40 x 1.2222 rounded corners. Cut exactly that and round it again a little
+    # wider, drawn at 4x, so no bezel pixel is left at the corners.
+    for frame, stem in (("1_schreiben", "hero"), ("3_uebersicht", "hero2")):
+        screen = Image.open(FRAMES / f"{frame}.png").convert("RGBA").crop((122, 506, 1198, 2844))
+        big = Image.new("L", (screen.size[0] * 4, screen.size[1] * 4), 0)
+        ImageDraw.Draw(big).rounded_rectangle([0, 0, big.size[0] - 1, big.size[1] - 1], 54 * 4, fill=255)
+        screen.putalpha(big.resize(screen.size, Image.LANCZOS))
+        for suffix, width in (("", 720), ("-s", 400)):
+            im = screen.resize((width, round(screen.size[1] * width / screen.size[0])), Image.LANCZOS)
+            im.save(A / f"{stem}{suffix}.webp", "WEBP", quality=86, method=6)
+            print(f"{stem}{suffix}.webp", im.size)
     icon = Image.open(ICON).convert("RGB")
     for name, size in (("icon-512.png", 512), ("icon-192.png", 192), ("icon-96.png", 96), ("apple-touch-icon.png", 180), ("favicon-32.png", 32)):
         icon.resize((size, size), Image.LANCZOS).save(A / name, optimize=True)

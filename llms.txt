@@ -15,7 +15,7 @@
 ## Ratgeber
 
 - [E-Rechnungspflicht: ab wann, für wen?](https://e-rechnung-mobil.de/e-rechnungspflicht/): Seit 2025 muss jedes Unternehmen E-Rechnungen empfangen können. Ab 1. Januar 2027 stellen Unternehmen über 800.000 € Umsatz sie aus, ab 2028 alle. Die Ausnahmen.
-- [E-Rechnung erstellen: Schritt für Schritt](https://e-rechnung-mobil.de/e-rechnung-erstellen/): So erstellen Sie eine E-Rechnung als ZUGFeRD oder XRechnung: Kunde, Positionen, Prüfung der Pflichtangaben, festschreiben und senden. In sechs Schritten am iPhone.
+- [E-Rechnung erstellen: Schritt für Schritt](https://e-rechnung-mobil.de/e-rechnung-erstellen/): So erstellen Sie eine E-Rechnung als ZUGFeRD oder XRechnung: Kunde, Positionen, Prüfung der Pflichtangaben, festschreiben und senden. In sechs Schritten am Handy.
 - [E-Rechnung als Kleinunternehmer](https://e-rechnung-mobil.de/e-rechnung-kleinunternehmer/): Kleinunternehmer müssen E-Rechnungen seit 2025 empfangen können, ausstellen müssen sie sie nicht. So schreiben und empfangen Sie Ihre Rechnungen am iPhone.
 - [ZUGFeRD oder XRechnung: Was ist der Unterschied?](https://e-rechnung-mobil.de/zugferd-oder-xrechnung/): ZUGFeRD ist ein lesbares PDF mit den Rechnungsdaten als XML darin, XRechnung eine reine XML-Datei für Behörden. Beide erfüllen EN 16931. Welches Ihr Kunde braucht.
 - [E-Rechnung öffnen und prüfen](https://e-rechnung-mobil.de/e-rechnung-oeffnen-pruefen/): Eine XRechnung ist eine XML-Datei, die sich nicht wie ein PDF lesen lässt. So öffnen und prüfen Sie XRechnung und ZUGFeRD am Handy, kostenlos und ohne Konto.
