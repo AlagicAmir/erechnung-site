@@ -23,7 +23,7 @@ FREE_INVOICES = 3
 OWNER = "Amir Alagic"
 OWNER_FORM = "Einzelunternehmen (enskild firma)"
 STREET = "Rudeboksvägen 21"                         # street and number
-CITY = "222 22 Lund"                           # postcode and town
+CITY = "226 55 Lund"                           # postcode and town
 COUNTRY = "Schweden"
 VAT_ID = None                           # USt-IdNr., if there is one
 
