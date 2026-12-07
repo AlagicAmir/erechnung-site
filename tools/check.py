@@ -29,7 +29,7 @@ for page in pages:
     if page.name != "404.html" and page.parent.name not in LEGAL | {"hilfe"}:
         if not 30 <= len(title) <= 70: problems.append(f"{name}: title is {len(title)} characters")
         if not 110 <= len(desc) <= 165: problems.append(f"{name}: description is {len(desc)} characters")
-    for link in re.findall(r'(?:href|src)="(/[^"#?]*)', t) + [u for s in re.findall(r'srcset="([^"]+)"', t) for u in re.findall(r"(/\S+)", s)]:
+    for link in re.findall(r'(?:href|src)="(/[^"#?]*)', t) + [u for s in re.findall(r'srcset="([^"]+)"', t) for u in re.findall(r"(/[^\s?]+)", s)]:
         target = ROOT / link.strip("/")
         if not (target.is_file() or (target / "index.html").is_file() or link == "/"):
             problems.append(f"{name}: {link} does not exist")

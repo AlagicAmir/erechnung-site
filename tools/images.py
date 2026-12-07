@@ -4,7 +4,7 @@
     python3 tools/images.py
 
 - assets/shots/N.webp, N-s.webp: the seven German App Store frames (docs/store/de-DE/iphone)
-- assets/hero.webp, hero-s.webp: the phone of frame 1, cut out of its frame
+- assets/hero.webp, hero2.webp (+ -s): the screens of frames 3 and 2, cut out of their frames
 - assets/icon-*.png, favicon.ico, apple-touch-icon.png: the app icon
 - assets/og.png: the picture a shared link shows (1200 x 630)
 - assets/fonts/noto-serif-bold.woff: Noto Serif Bold (SIL Open Font License), Latin letters only
@@ -34,11 +34,11 @@ def main():
     for n, name in enumerate(NAMES, 1):
         im = Image.open(FRAMES / f"{name}.png").convert("RGB")
         print(n, webp(im, A / "shots" / f"{n}.webp", 660), webp(im, A / "shots" / f"{n}-s.webp", 330))
-    # The bare screens of frames 1 and 3 for the hero; the page draws the phone around them (.device in site.css).
+    # The bare screens of frames 3 (overview, it ends with the tab bar) and 2 (the PDF) for the hero; the page draws the phone around them (.device in site.css).
     # In a 1320 x 2868 frame tools/store_frames.py puts the screen at x 122-1198, y 506-2844 (880 x 1.2222 wide,
     # under a 14 x 1.2222 bezel), with 40 x 1.2222 rounded corners. Cut exactly that and round it again a little
     # wider, drawn at 4x, so no bezel pixel is left at the corners.
-    for frame, stem in (("1_schreiben", "hero"), ("3_uebersicht", "hero2")):
+    for frame, stem in (("3_uebersicht", "hero"), ("2_pdf", "hero2")):
         screen = Image.open(FRAMES / f"{frame}.png").convert("RGBA").crop((122, 506, 1198, 2844))
         big = Image.new("L", (screen.size[0] * 4, screen.size[1] * 4), 0)
         ImageDraw.Draw(big).rounded_rectangle([0, 0, big.size[0] - 1, big.size[1] - 1], 54 * 4, fill=255)

@@ -322,8 +322,8 @@ def build_home():
 <ul class="trust">{trust}</ul>
 </div>
 <div class="hero-visual">
-<div class="device back" aria-hidden="true"><img src="/assets/hero2-s.webp" srcset="/assets/hero2-s.webp 400w, /assets/hero2.webp 720w" sizes="(min-width: 900px) 290px, 52vw" width="400" height="869" alt="" loading="lazy"></div>
-<div class="device front"><img src="/assets/hero-s.webp" srcset="/assets/hero-s.webp 400w, /assets/hero.webp 720w" sizes="(min-width: 900px) 320px, 62vw" width="400" height="869" alt="Die App E-Rechnung auf dem iPhone: eine neue Rechnung, die Prüfung nach EN 16931 und § 14 UStG zeigt „Alle Pflichtangaben erfüllt“" fetchpriority="high"></div>
+<div class="device back" aria-hidden="true"><img src="/assets/hero2-s.webp?v={ver('hero2-s.webp')}" srcset="/assets/hero2-s.webp?v={ver('hero2-s.webp')} 400w, /assets/hero2.webp?v={ver('hero2.webp')} 720w" sizes="(min-width: 900px) 290px, 52vw" width="400" height="869" alt="" loading="lazy"></div>
+<div class="device front"><img src="/assets/hero-s.webp?v={ver('hero-s.webp')}" srcset="/assets/hero-s.webp?v={ver('hero-s.webp')} 400w, /assets/hero.webp?v={ver('hero.webp')} 720w" sizes="(min-width: 900px) 320px, 62vw" width="400" height="869" alt="Die App E-Rechnung: die Übersicht mit offenen und überfälligen Rechnungen, Neue Rechnung und E-Rechnung prüfen" fetchpriority="high"></div>
 <div class="chip chip-a" aria-hidden="true">{CHECK}Alle Pflichtangaben erfüllt</div>
 <div class="chip chip-b" aria-hidden="true"><b>XML</b>ZUGFeRD · XRechnung</div>
 </div>

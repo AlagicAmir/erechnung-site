@@ -95,14 +95,14 @@ h3{font-size:20px;margin:0 0 .35em}
 .device{position:absolute;padding:9px;border-radius:46px;background:linear-gradient(145deg,#3a4160 0%,#0d1124 45%,#1c2240 100%);
   box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 0 0 4px #05070f,var(--shadow-l)}
 .device img{display:block;width:100%;border-radius:37px;background:#f2f2f7}
-.device.front{width:62%;left:0;top:0;z-index:2;transform:rotate(-2deg)}
-.device.back{width:54%;right:0;top:14%;z-index:1;transform:rotate(6deg);opacity:.92}
+.device.front{width:61%;left:2%;top:0;z-index:2}
+.device.back{width:55%;right:0;top:11%;z-index:1;filter:brightness(.97)}
 .chip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:600;color:#1c2340;
   background:rgba(255,255,255,.94);backdrop-filter:blur(10px);box-shadow:0 14px 34px -10px rgba(0,0,0,.45);white-space:nowrap}
 .chip svg{color:var(--ok)}
 .chip b{font:700 11px/1 var(--sans);letter-spacing:.06em;color:#fff;background:#22306e;padding:5px 6px;border-radius:6px}
-.chip-a{left:-4%;bottom:16%;animation:float 6s ease-in-out infinite}
-.chip-b{right:-2%;top:4%;animation:float 6s ease-in-out -3s infinite}
+.chip-a{left:-6%;bottom:0;animation:float 6s ease-in-out infinite}
+.chip-b{right:-3%;top:3%;animation:float 6s ease-in-out -3s infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.pulse,.chip-a,.chip-b{animation:none}}
 @media (min-width:900px){
