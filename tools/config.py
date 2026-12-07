@@ -22,8 +22,8 @@ FREE_INVOICES = 3
 # Impressum (§ 5 DDG). The site must not go live while STREET is None: tools/check.py fails on it.
 OWNER = "Amir Alagic"
 OWNER_FORM = "Einzelunternehmen (enskild firma)"
-STREET = None                           # street and number
-CITY = None                             # postcode and town
+STREET = "Rudeboksvägen 21"                         # street and number
+CITY = "222 22 Lund"                           # postcode and town
 COUNTRY = "Schweden"
 VAT_ID = None                           # USt-IdNr., if there is one
 
