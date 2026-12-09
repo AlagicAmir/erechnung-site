@@ -10,6 +10,8 @@ PLAY_PACKAGE = "se.mobix.erechnung"
 PLAY_RELEASED = True                    # True once the Android app is public on Google Play: badges and the
                                         # Android switch of the "App laden" button appear on every page
 SUPPORT = "support@korlogg.com"
+TELEMETRY_APP_ID = "3F191D30-49E1-4EC6-95F5-F768E1D0D72A"   # TelemetryDeck app "e-rechnung-mobil.de" (org Avelan): anonymous page
+                                        # views, no cookies. None: the script is left out. The privacy page describes it.
 UPDATED = "2026-12-02"                  # "Stand" on the answer pages
 UPDATED_DE = "2. Dezember 2026"
 

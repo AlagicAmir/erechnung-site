@@ -164,6 +164,7 @@ def layout(path, title, desc, main, jsonld=(), current=None, noindex=False):
     guides = "".join(f'<li><a href="/{p["slug"]}/">{p["short"]}</a></li>' for p in PAGES)
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>\n' for j in jsonld)
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
+    stats = f'<script async src="https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js" data-app-id="{C.TELEMETRY_APP_ID}"></script>\n' if C.TELEMETRY_APP_ID else ""
     return f"""<!doctype html>
 <html lang="de">
 <head>
@@ -188,7 +189,7 @@ def layout(path, title, desc, main, jsonld=(), current=None, noindex=False):
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/noto-serif-bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={ver("site.css")}">
-{ld}</head>
+{ld}{stats}</head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
 <header class="site-header"><div class="wrap bar">

@@ -21,3 +21,6 @@ and its date are in `tools/config.py`). When that page changes, read it again an
 
 The privacy and terms pages carry the text of `korklar-legal/erechnung/` (the pages the app links to). Change both
 together.
+
+Every page loads TelemetryDeck's web script (`TELEMETRY_APP_ID` in `tools/config.py`): anonymous page views, no
+cookies. The privacy page's section "Diese Website" describes it; change both together.
