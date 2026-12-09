@@ -17,7 +17,7 @@ UPDATED_DE = "2. Dezember 2026"
 PRICE_MONTH = "4,99 €"
 PRICE_YEAR = "39,99 €"
 PRICE_ONCE = "99,99 €"
-FREE_INVOICES = 3
+FREE_INVOICES = 1
 
 # Impressum (§ 5 DDG). The site must not go live while STREET is None: tools/check.py fails on it.
 OWNER = "Amir Alagic"

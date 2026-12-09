@@ -6,7 +6,7 @@
 
 - App Store: https://apps.apple.com/de/app/id6841010857
 - Google Play: https://play.google.com/store/apps/details?id=se.mobix.erechnung
-- Kostenlos: empfangene E-Rechnungen ohne Grenze prüfen, die ersten drei Rechnungen schreiben
+- Kostenlos: empfangene E-Rechnungen ohne Grenze prüfen, die erste Rechnung schreiben
 - E-Rechnung Pro: 4,99 € im Monat, 39,99 € im Jahr (7 Tage kostenlos testen) oder 99,99 € einmalig
 - Formate: ZUGFeRD 2.2 / Factur-X 1.0 (PDF/A-3 mit XML), XRechnung 3.0 als CII oder UBL
 - GiroCode, Mahnung mit Verzugszinsen, Angebot, Quittung, Leitweg-ID, DATEV-Buchungsstapel (SKR03, SKR04), Belegfoto

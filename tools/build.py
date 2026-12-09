@@ -59,7 +59,7 @@ def header_button():
 
 def note():
     platforms = "iPhone, iPad und Android" if C.PLAY_RELEASED else "iPhone und iPad"
-    return f'<p class="hero-note">Für {platforms}. E-Rechnungen prüfen Sie ohne Grenze, die ersten {words(C.FREE_INVOICES)} Rechnungen schreiben Sie kostenlos.</p>'
+    return f'<p class="hero-note">Für {platforms}. E-Rechnungen prüfen Sie ohne Grenze, die erste Rechnung schreiben Sie kostenlos.</p>'
 
 
 def words(n): return {1: "eine", 2: "zwei", 3: "drei", 4: "vier", 5: "fünf"}.get(n, str(n))
@@ -268,7 +268,7 @@ HOME_FAQ = [
     ("Brauche ich ein Konto?",
      "Nein. Es gibt kein Konto und keine Anmeldung. Rechnungen, Kunden und Belege bleiben auf Ihrem Gerät; am iPhone und iPad liegen sie mit iCloud-Sync zusätzlich in Ihrer eigenen iCloud."),
     ("Was kostet die App?",
-     f"Empfangene E-Rechnungen öffnen und prüfen Sie ohne Grenze, und die ersten {words(C.FREE_INVOICES)} Rechnungen schreiben Sie kostenlos. E-Rechnung Pro für Rechnungen ohne Limit kostet {C.PRICE_MONTH} im Monat, {C.PRICE_YEAR} im Jahr oder einmalig {C.PRICE_ONCE}."),
+     f"Empfangene E-Rechnungen öffnen und prüfen Sie ohne Grenze, und die erste Rechnung schreiben Sie kostenlos. E-Rechnung Pro für Rechnungen ohne Limit kostet {C.PRICE_MONTH} im Monat, {C.PRICE_YEAR} im Jahr oder einmalig {C.PRICE_ONCE}."),
     ("Wie öffne ich eine E-Rechnung, die ich bekommen habe?",
      "Tippen Sie in Mail oder Dateien auf die PDF- oder XML-Datei und wählen Sie E-Rechnung. Die App zeigt die Rechnung lesbar an, prüft sie und übernimmt sie mit einem Tipp als Ausgabe."),
     ("Wie bekommt meine Steuerberatung die Rechnungen?",
@@ -359,7 +359,7 @@ def build_home():
 <ul class="plans">
 <li class="plan"><h3>Kostenlos</h3><p class="plan-sub">Zum Ausprobieren und für alle, die vor allem E-Rechnungen empfangen.</p><ul class="ticks">
 <li>{CHECK}Empfangene E-Rechnungen öffnen und prüfen, ohne Grenze</li>
-<li>{CHECK}Die ersten {words(C.FREE_INVOICES)} Rechnungen schreiben</li>
+<li>{CHECK}Die erste Rechnung schreiben</li>
 <li>{CHECK}Kein Konto, keine Anmeldung</li></ul></li>
 <li class="plan pro"><span class="badge">Pro</span><h3>E-Rechnung Pro</h3><p class="plan-sub">Für alle, die ihre Rechnungen regelmäßig selbst schreiben.</p>
 <div class="prices">
@@ -471,7 +471,7 @@ def build_rest():
              "## Die App", "",
              f"- App Store: https://apps.apple.com/de/app/id{C.APP_ID}",
              *([f"- Google Play: https://play.google.com/store/apps/details?id={C.PLAY_PACKAGE}"] if C.PLAY_RELEASED else []),
-             f"- Kostenlos: empfangene E-Rechnungen ohne Grenze prüfen, die ersten {words(C.FREE_INVOICES)} Rechnungen schreiben",
+             f"- Kostenlos: empfangene E-Rechnungen ohne Grenze prüfen, die erste Rechnung schreiben",
              f"- E-Rechnung Pro: {C.PRICE_MONTH} im Monat, {C.PRICE_YEAR} im Jahr (7 Tage kostenlos testen) oder {C.PRICE_ONCE} einmalig",
              "- Formate: ZUGFeRD 2.2 / Factur-X 1.0 (PDF/A-3 mit XML), XRechnung 3.0 als CII oder UBL",
              "- GiroCode, Mahnung mit Verzugszinsen, Angebot, Quittung, Leitweg-ID, DATEV-Buchungsstapel (SKR03, SKR04), Belegfoto",
