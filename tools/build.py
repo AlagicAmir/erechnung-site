@@ -455,7 +455,14 @@ def build_rest():
     write("/404.html", layout("/404.html", "Seite nicht gefunden – E-Rechnung", "Diese Seite gibt es nicht.", main, noindex=True), sitemap=False)
     (ROOT / "CNAME").write_text(C.DOMAIN + "\n")
     (ROOT / ".nojekyll").write_text("")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {C.SITE}/sitemap.xml\n")
+    # The assistants' crawlers are named one by one: some only come where they are invited by name.
+    hidden = "Allow: /\nDisallow: /src/\nDisallow: /tools/\n"
+    bots = "".join(f"User-agent: {b}\n" for b in (
+        "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended",
+        "PerplexityBot", "Perplexity-User", "Applebot-Extended", "xAI-Bot"))
+    (ROOT / "robots.txt").write_text(f"User-agent: *\n{hidden}\n{bots}{hidden}\nSitemap: {C.SITE}/sitemap.xml\n")
+    # IndexNow's key file: proves that tools/indexnow.py speaks for this site.
+    (ROOT / f"{C.INDEXNOW_KEY}.txt").write_text(C.INDEXNOW_KEY)
     urls = "".join(f"<url><loc>{C.SITE}{path}</loc><lastmod>{C.UPDATED}</lastmod></url>\n" for path, _, _, sm in BUILT if sm)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     (ROOT / "site.webmanifest").write_text(json.dumps({

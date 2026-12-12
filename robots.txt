@@ -1,4 +1,21 @@
 User-agent: *
 Allow: /
+Disallow: /src/
+Disallow: /tools/
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot-Extended
+User-agent: xAI-Bot
+Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 Sitemap: https://e-rechnung-mobil.de/sitemap.xml

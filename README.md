@@ -24,3 +24,8 @@ together.
 
 Every page loads TelemetryDeck's web script (`TELEMETRY_APP_ID` in `tools/config.py`): anonymous page views, no
 cookies. The privacy page's section "Diese Website" describes it; change both together.
+
+Search engines: `robots.txt` invites the assistants' crawlers by name. IndexNow (`tools/indexnow.py`, key in
+`tools/config.py`, key file in the root) tells Bing which pages are new or changed: run `--since <sha>` after a push
+that changed pages, once GitHub Pages has deployed them; `--all` sends every page. The build needs Python 3.12 or
+later (`~/.pyenv/versions/3.13.0/bin/python3`).

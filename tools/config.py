@@ -33,3 +33,4 @@ BMF_FAQ = "https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html
 BMF_FAQ_DATE = "30. November 2026"
 E_RECHNUNG_BUND = "https://www.e-rechnung-bund.de/"
 XEINKAUF = "https://xeinkauf.de/"
+INDEXNOW_KEY = "d734bec3d28d36a031c83e44c24d834d"   # IndexNow (Bing, and through it ChatGPT's search): the key file /<key>.txt is written by build.py
