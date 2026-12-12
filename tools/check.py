@@ -19,7 +19,8 @@ BANNED = ["keine steuerberatung", "keine rechtsberatung", "ohne gewähr", "nicht
           "garantie", "rechtssicher", "geprüft vom", "testsieger", "nr. 1", "lorem"]
 
 problems = []
-pages = sorted(p for p in ROOT.rglob("*.html") if "src" not in p.parts and "tools" not in p.parts)
+# Google's verification file is not a page.
+pages = sorted(p for p in ROOT.rglob("*.html") if "src" not in p.parts and "tools" not in p.parts and not p.name.startswith("google"))
 for page in pages:
     name = "/" + str(page.parent.relative_to(ROOT)).replace(".", "") if page.name == "index.html" else "/" + page.name
     t = page.read_text(encoding="utf-8")
