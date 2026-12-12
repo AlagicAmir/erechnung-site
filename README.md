@@ -29,3 +29,5 @@ Search engines: `robots.txt` invites the assistants' crawlers by name. IndexNow 
 `tools/config.py`, key file in the root) tells Bing which pages are new or changed: run `--since <sha>` after a push
 that changed pages, once GitHub Pages has deployed them; `--all` sends every page. The build needs Python 3.12 or
 later (`~/.pyenv/versions/3.13.0/bin/python3`).
+Google Search Console has the site as the property `https://e-rechnung-mobil.de/` (set up 2026-12-12), verified by
+`google06c1fde682a20279.html` in the root: keep that file, or Google withdraws the verification.
