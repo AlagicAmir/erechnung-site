@@ -8,7 +8,9 @@ desc: So erstellen Sie eine E-Rechnung als ZUGFeRD oder XRechnung: Kunde, Positi
 h1: E-Rechnung erstellen: Schritt für Schritt am Handy
 sources: bmf, ustg, ferd
 Q: Kann ich eine E-Rechnung mit Word oder Excel erstellen?
-A: Nein. Word und Excel erzeugen ein gewöhnliches PDF ohne die strukturierten Rechnungsdaten. Für eine E-Rechnung brauchen Sie ein Programm, das die XML-Daten nach EN 16931 schreibt, zum Beispiel die App E-Rechnung.
+A: Nein. Word und Excel erzeugen ein gewöhnliches PDF ohne die strukturierten Rechnungsdaten. Für eine E-Rechnung brauchen Sie ein Programm, das die XML-Daten nach EN 16931 schreibt, zum Beispiel die App E-Rechnung. Ihre Excel-Tabelle müssen Sie dafür nicht aufgeben: Die App übernimmt Rechnungen, Kunden und Artikel aus einer Excel-Tabelle (.xlsx) oder CSV-Datei, und aus jeder Rechnung wird eine E-Rechnung.
+Q: Wie muss meine Excel-Tabelle aussehen?
+A: Eine Zeile ist eine Position, mit Überschriften in der ersten Zeile, zum Beispiel Rechnungsnummer, Datum, Kunde, Leistung, Menge und Preis. Zeilen mit derselben Rechnungsnummer werden eine Rechnung; ohne Nummernspalte gehören aufeinanderfolgende Zeilen desselben Kunden am selben Tag zusammen. Die Spalten erkennt die App an ihren Überschriften, auf Deutsch oder Englisch, und jede Zuordnung können Sie ändern. Alte Excel-Dateien (.xls) und Dateien mit Kennwort sichern Sie vorher in Excel als „Excel-Arbeitsmappe (.xlsx)“.
 Q: Wie sende ich eine E-Rechnung?
 A: Als Datei, zum Beispiel per E-Mail. Die App übergibt die fertige Rechnung an das Teilen-Menü; Sie wählen Mail, und das ZUGFeRD-PDF oder die XRechnung hängt an der Nachricht.
 Q: Was kostet es, eine E-Rechnung zu erstellen?
@@ -31,7 +33,7 @@ A: Eine festgeschriebene Rechnung bleibt, wie sie ist. Für eine Korrektur tippe
 <li><strong>Neue Rechnung anlegen.</strong> Tippen Sie auf das Plus und dann auf <em>Rechnung</em>.</li>
 <li><strong>Kunde und Positionen eintragen.</strong> Name und Anschrift des Kunden, dann Leistung, Menge und Preis. Summen und Umsatzsteuer rechnet die App, mit 19 %, 7 %, als Kleinunternehmer nach § 19 UStG oder als Reverse-Charge nach § 13b UStG.</li>
 <li><strong>Format wählen.</strong> <em>ZUGFeRD 2.2 (EN 16931)</em> für Kunden aus der Wirtschaft, <em>XRechnung 3.0 (Behörden &amp; B2B)</em> für Behörden und für Kunden, die XML verlangen.</li>
-<li><strong>Prüfung ansehen.</strong> Oben in der Rechnung steht die Prüfung nach EN 16931 und § 14 UStG. Fehlt eine Pflichtangabe, nennt die App sie beim Namen. Steht dort <em>Alle Pflichtangaben erfüllt</em>, ist die Rechnung fertig.</li>
+<li><strong>Prüfung ansehen.</strong> Oben in der Rechnung steht die Prüfung nach EN 16931 und § 14 UStG. Fehlt eine Pflichtangabe, nennt die App sie beim Namen. Steht dort <em>Alle Pflichtangaben erfüllt</em>, ist die Rechnung fertig. Darunter nennt die App, wonach sie geprüft hat, und den Regelstand ihrer Prüfung.</li>
 <li><strong>Festschreiben und senden.</strong> Tippen Sie auf <em>Rechnung festschreiben und zum Versand freigeben</em>, dann auf <em>Als ZUGFeRD-PDF (PDF/A-3 + XML) teilen</em>, und wählen Sie Mail.</li>
 </ol>
 
@@ -47,6 +49,14 @@ A: Eine festgeschriebene Rechnung bleibt, wie sie ist. Für eine Korrektur tippe
 <p>Die App vergibt die Rechnungsnummer aus Ihrem Nummernkreis und prüft diese Angaben bei jeder Rechnung, bevor Sie sie senden.</p>
 
 {{cta:mid}}
+
+<h2>Rechnungen aus Excel übernehmen</h2>
+<p>Schreiben Sie Ihre Rechnungen bisher in Excel, nehmen Sie die Tabelle mit. Halten Sie in der Rechnungsliste das Plus gedrückt (auf Android genügt ein Tipp) und wählen Sie <em>Aus Excel oder CSV importieren</em>. Die App liest die Excel-Tabelle (.xlsx) oder CSV-Datei, ordnet die Spalten zu und zeigt vorher, wie viele Rechnungen und neue Kunden daraus werden.</p>
+<ul>
+<li>Jede Rechnung wird ein <strong>Entwurf</strong>. Sie öffnen ihn, sehen die Prüfung und schreiben ihn fest; erst dann wird er zur E-Rechnung.</li>
+<li>Die <strong>Rechnungsnummer</strong> vergibt die App beim Festschreiben aus Ihrem Nummernkreis. Die Nummern der Tabelle werden nicht übernommen, damit keine Nummer doppelt vorkommt.</li>
+<li><strong>Kunden und Artikel</strong> übernehmen Sie genauso aus Excel oder CSV. Doppelte Einträge zeigt die App an, bevor sie etwas anlegt.</li>
+</ul>
 
 <h2>Schneller bezahlt werden</h2>
 {{shot:2|Die fertige Rechnung als ZUGFeRD-PDF mit GiroCode}}
