@@ -21,7 +21,7 @@ HOST = C.SITE.split("//", 1)[1]
 def url_for(html_path):
     """'hilfe/index.html' -> https://e-rechnung-mobil.de/hilfe/ ; None for pages search engines must skip."""
     p = ROOT / html_path
-    if not p.exists() or not html_path.endswith(".html") or html_path == "404.html":
+    if not p.exists() or not html_path.endswith(".html") or html_path == "404.html" or html_path.startswith(("src/", "tools/")):
         return None
     if re.search(r'<meta name="robots" content="noindex', p.read_text(errors="ignore")):
         return None
