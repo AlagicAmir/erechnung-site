@@ -9,7 +9,10 @@ PROVIDER = "127865703"                  # pt= of the campaign links (App Store C
 PLAY_PACKAGE = "se.mobix.erechnung"
 PLAY_RELEASED = True                    # True once the Android app is public on Google Play: badges and the
                                         # Android switch of the "App laden" button appear on every page
+MAC_RELEASED = False                    # True once the Mac app is public in the Mac App Store: every page names the Mac,
+                                        # the home page shows it, the help page answers the Mac questions
 SUPPORT = "support@korlogg.com"
+KORLOGG = "https://korlogg.com/de/?utm_source=e-rechnung-mobil.de&utm_medium=web"   # Amir's Fahrtenbuch app. The link's text says "Körlogg Fahrtenbuch", never the name alone.
 TELEMETRY_APP_ID = "3F191D30-49E1-4EC6-95F5-F768E1D0D72A"   # TelemetryDeck app "e-rechnung-mobil.de" (org Avelan): anonymous page
                                         # views, no cookies. None: the script is left out. The privacy page describes it.
 UPDATED = "2026-12-02"                  # "Stand" on the answer pages

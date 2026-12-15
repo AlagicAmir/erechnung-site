@@ -13,6 +13,10 @@ Impressum address, and `PLAY_RELEASED`. Set that to `True` when the Android app 
 the Google Play button beside the App Store button, and "App laden" in the header goes to Google Play on an
 Android phone.
 
+`MAC_RELEASED` does the same for the Mac app: set it to `True` when the Mac version is public in the Mac App Store.
+Every page then names the Mac, the home page shows it (picture from `python3 tools/images.py mac`), the help page
+answers the questions marked `Q[mac]:` in `src/legal/hilfe.html`, and `llms.txt` and the structured data say macOS.
+
 Every App Store link carries a campaign code `web_<page>_<place>`; App Store Connect → Acquisition → Campaigns
 shows the downloads of each.
 

@@ -5,6 +5,7 @@
 
 - assets/shots/N.webp, N-s.webp: the seven German App Store frames (docs/store/de-DE/iphone)
 - assets/hero.webp, hero2.webp (+ -s): the screens of frames 3 and 2, cut out of their frames
+- assets/mac.webp, mac-s.webp: the German Mac App Store frame "2_schreiben" (docs/store/mac/de-DE); `images.py mac` makes only these
 - assets/icon-*.png, favicon.ico, apple-touch-icon.png: the app icon
 - assets/og.png: the picture a shared link shows (1200 x 630)
 - assets/fonts/noto-serif-bold.woff: Noto Serif Bold (SIL Open Font License), Latin letters only
@@ -28,7 +29,16 @@ def webp(im, path, width):
     return im.size
 
 
+def mac():
+    im = Image.open(APP / "docs" / "store" / "mac" / "de-DE" / "2_schreiben.png").convert("RGB")
+    print("mac", webp(im, A / "mac.webp", 1600), webp(im, A / "mac-s.webp", 800))
+
+
 def main():
+    import sys
+    if sys.argv[1:] == ["mac"]:
+        return mac()
+    mac()
     (A / "shots").mkdir(parents=True, exist_ok=True)
     (A / "fonts").mkdir(parents=True, exist_ok=True)
     for n, name in enumerate(NAMES, 1):

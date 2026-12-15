@@ -40,12 +40,12 @@ APPLE = ('<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" ar
 PLAY = ('<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.3-.6-.7-.6-1.3V3.100c0-.6.2-1 .6-1.300z"/><path fill="#fbbc04" d="m17 8.500 3.600 2.100c1 .6 1 2.200 0 2.800L17 15.500 13.500 12z"/><path fill="#ea4335" d="M13.500 12 17 15.500 5.300 22.300c-.6.300-1.200.300-1.700-.100z"/><path fill="#4285f4" d="M3.600 1.800c.5-.4 1.100-.4 1.700-.1L17 8.500 13.500 12z"/></svg>')
 
 
-def stores(position, small=False):
+def stores(position, small=False, play=True):
     """The store buttons of one place on a page: App Store, and Google Play once the Android app is public."""
     cls = "store-btn small" if small else "store-btn"
     out = [f'<a class="{cls}" href="{esc(store_url(position))}" data-position="{position}">{APPLE}'
            f'<span class="sb-text"><span class="sb-small">Laden im</span><span class="sb-big">App Store</span></span></a>']
-    if C.PLAY_RELEASED:
+    if C.PLAY_RELEASED and play:
         out.append(f'<a class="{cls}" href="{esc(play_url(position))}" data-position="{position}_play">{PLAY}'
                    f'<span class="sb-text"><span class="sb-small">Jetzt bei</span><span class="sb-big">Google Play</span></span></a>')
     return f'<div class="stores">{"".join(out)}</div>'
@@ -58,16 +58,47 @@ def header_button():
 
 
 def note():
-    platforms = "iPhone, iPad und Android" if C.PLAY_RELEASED else "iPhone und iPad"
+    platforms = APPLE_DEVICES + (" und Android" if C.PLAY_RELEASED else "")
+    if not C.MAC_RELEASED: platforms = "iPhone, iPad und Android" if C.PLAY_RELEASED else "iPhone und iPad"
     return f'<p class="hero-note">Für {platforms}. E-Rechnungen prüfen Sie ohne Grenze, die erste Rechnung schreiben Sie kostenlos.</p>'
 
 
 def words(n): return {1: "eine", 2: "zwei", 3: "drei", 4: "vier", 5: "fünf"}.get(n, str(n))
 
 
-# How the pages name the devices, before and after the Android release.
-DEVICES = "iPhone, iPad und Android-Handy" if C.PLAY_RELEASED else "iPhone und iPad"
-PHONES = "iPhone und Android" if C.PLAY_RELEASED else "iPhone"
+# How the pages name the devices, before and after the Android and the Mac release.
+APPLE_DEVICES = "iPhone, iPad, Mac" if C.MAC_RELEASED else "iPhone und iPad"   # "iPhone, iPad, Mac" is followed by "und …" or stands in a list
+APPLE_ALL = "iPhone, iPad und Mac" if C.MAC_RELEASED else "iPhone und iPad"
+if C.MAC_RELEASED:
+    DEVICES = "iPhone, iPad, Mac und Android-Handy" if C.PLAY_RELEASED else "iPhone, iPad und Mac"
+    PHONES = "iPhone, Mac und Android" if C.PLAY_RELEASED else "iPhone und Mac"
+else:
+    DEVICES = "iPhone, iPad und Android-Handy" if C.PLAY_RELEASED else "iPhone und iPad"
+    PHONES = "iPhone und Android" if C.PLAY_RELEASED else "iPhone"
+HERO_WHERE = ("Am Handy und am Mac." if C.MAC_RELEASED else "Direkt am Handy.") if C.PLAY_RELEASED else ("Am iPhone und am Mac." if C.MAC_RELEASED else "Direkt am iPhone.")
+
+
+def mac_section():
+    """The home page's part about the Mac app, once it is public."""
+    if not C.MAC_RELEASED:
+        return ""
+    points = "".join(f"<li>{CHECK}{t}</li>" for t in [
+        "Die fertige Seite steht neben dem Formular, während Sie schreiben",
+        "Eine empfangene E-Rechnung ziehen Sie als Datei ins Fenster",
+        "Einen ganzen Ordner mit E-Rechnungen prüfen Sie in einem Durchgang",
+        "Kunden und Rechnungen übernehmen Sie aus Excel oder CSV",
+        "Mit iCloud-Sync sind Ihre Rechnungen am Mac, iPhone und iPad dieselben"])
+    return f"""<section class="section"><div class="wrap">
+<p class="eyebrow">Neu: am Mac</p>
+<h2>Am Schreibtisch schreiben, unterwegs weiterarbeiten</h2>
+<p class="section-intro">E-Rechnung gibt es als eigene App für den Mac, im Mac App Store. Ein Kauf im App Store gilt für iPhone, iPad und Mac.</p>
+<div class="mac-grid">
+<img class="mac-shot" src="/assets/mac-s.webp?v={ver('mac-s.webp')}" srcset="/assets/mac-s.webp?v={ver('mac-s.webp')} 800w, /assets/mac.webp?v={ver('mac.webp')} 1600w" sizes="(min-width: 900px) 620px, 92vw" width="800" height="500" loading="lazy" alt="E-Rechnung am Mac: links das Formular der Rechnung, rechts die fertige Seite">
+<ul class="ticks">{points}</ul>
+</div>
+{stores("mac", play=False)}
+</div></section>
+"""
 
 
 def android_note():
@@ -76,7 +107,8 @@ def android_note():
         return ""
     return ('<p class="platform-note"><strong>Auf Android:</strong> Rechnungen und Angebote schreiben, '
             'empfangene E-Rechnungen öffnen und prüfen, GiroCode, Zahlungserinnerung und Mahnung, '
-            'Stornorechnung und DATEV-Export. Einige Funktionen gibt es bisher nur am iPhone und iPad, '
+            'Stornorechnung und DATEV-Export. ' + ('Einige Funktionen gibt es auf Android bisher nicht, ' if C.MAC_RELEASED else 'Einige Funktionen gibt es bisher nur am iPhone und iPad, ') +
+            
             'darunter Belegfotos, Serienrechnungen, Skonto, iCloud-Sync und die verschlüsselte Sicherung.</p>')
 
 
@@ -85,14 +117,47 @@ def cta(position, title="Schreiben Sie Ihre erste E-Rechnung heute", text=None):
     return (f'<aside class="cta"><h2>{title}</h2><p>{text}</p>{stores(position)}{note()}</aside>')
 
 
+def korlogg_box():
+    """{{korlogg}} in a guide: Amir's other app, for readers who also drive for work."""
+    return (f'<aside class="sister"><img src="/assets/korlogg-192.png" width="64" height="64" loading="lazy" alt="">'
+            f'<div><h3>Auch beruflich mit dem Auto unterwegs?</h3>'
+            f'<p>Unsere App Körlogg Fahrtenbuch zeichnet Ihre Fahrten automatisch auf, mit Datum, Adressen, Kilometern und Zweck. Am Jahresende liegen Rechnungen und Fahrtenbuch bereit.</p>'
+            f'<a class="more" href="{esc(C.KORLOGG)}">Zum Körlogg Fahrtenbuch →</a></div></aside>')
+
+
+def korlogg_section():
+    """The home page's part about Körlogg, for the self-employed who drive for work. Facts as on korlogg.com/de."""
+    points = "".join(f"<li>{CHECK}<span>{t}</span></li>" for t in [
+        "Fahrten werden automatisch erfasst, Sie müssen nichts starten oder stoppen",
+        "Dienstlich oder privat: ein Wisch pro Fahrt",
+        "Datum, Adressen, Kilometerstände, Zweck und Geschäftspartner, wie es das Finanzamt verlangt",
+        "Fahrtenbuch als PDF oder Excel für Ihre Steuerberatung"])
+    return f"""<section class="section"><div class="wrap narrow">
+<p class="eyebrow">Vom selben Entwickler</p>
+<h2>Mit dem Auto zum Kunden? Das Fahrtenbuch führt sich selbst</h2>
+<p class="section-intro">Wer Rechnungen schreibt, fährt oft auch zum Kunden. Mit dem eigenen Auto zählt jeder dienstliche Kilometer 0,30 €, und beim Firmenwagen kann ein Fahrtenbuch günstiger sein als die 1-%-Regelung.</p>
+<div class="sister"><img src="/assets/korlogg-192.png" width="64" height="64" loading="lazy" alt="">
+<div><h3>Körlogg Fahrtenbuch</h3>
+<ul class="ticks">{points}</ul>
+<p>Für iPhone, iPad und Android. Ohne Konto, wie E-Rechnung.</p>
+<a class="more" href="{esc(C.KORLOGG)}">Zum Körlogg Fahrtenbuch →</a></div></div>
+</div></section>
+"""
+
+
 # ---------- pages
 
 def read_page(path):
     head, body = path.read_text(encoding="utf-8").split("\n---\n", 1)
-    meta, faq, key = {}, [], None
+    meta, faq, key, skip = {}, [], None, False
     for line in head.splitlines():
-        if line.startswith("Q: "): faq.append([line[3:].strip(), ""])
-        elif line.startswith("A: "): faq[-1][1] = line[3:].strip()
+        # "Q[mac]: " is a question that is shown once the Mac app is public (its "A: " line follows it).
+        if line.startswith("Q[mac]: "):
+            skip = not C.MAC_RELEASED
+            if not skip: faq.append([line[8:].strip(), ""])
+        elif line.startswith("Q: "): skip = False; faq.append([line[3:].strip(), ""])
+        elif line.startswith("A: "):
+            if not skip: faq[-1][1] = line[3:].strip()
         elif ": " in line:
             key, value = line.split(": ", 1)
             meta[key.strip()] = value.strip()
@@ -128,6 +193,7 @@ def fill(text, slug):
         if name == "link":
             p = BY_SLUG[arg]
             return f'<a href="/{arg}/">{p["short"]}</a>'
+        if name == "korlogg": return korlogg_box()
         if name == "free": return words(C.FREE_INVOICES)
         value = getattr(C, name.upper(), None)
         if value is None: raise SystemExit(f"{slug}: unknown placeholder {{{{{m.group(1)}}}}}")
@@ -147,7 +213,7 @@ def faq_jsonld(faq):
 
 
 def app_jsonld():
-    systems = "iOS, iPadOS, Android" if C.PLAY_RELEASED else "iOS, iPadOS"
+    systems = ("iOS, iPadOS, macOS" if C.MAC_RELEASED else "iOS, iPadOS") + (", Android" if C.PLAY_RELEASED else "")
     return {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": C.APP_NAME,
             "operatingSystem": systems, "applicationCategory": "BusinessApplication", "inLanguage": "de",
             "description": f"E-Rechnungen als ZUGFeRD oder XRechnung nach EN 16931 schreiben und empfangene E-Rechnungen prüfen, direkt am {DEVICES}. Ohne Konto.",
@@ -267,7 +333,7 @@ HOME_FAQ = [
     ("Welche Formate schreibt die App?",
      "ZUGFeRD 2.2 (ein PDF mit den Rechnungsdaten als XML darin) und XRechnung 3.0, als CII oder UBL, nach der europäischen Norm EN 16931. Das Format wählen Sie in jeder Rechnung; für Rechnungen an Behörden tragen Sie die Leitweg-ID des Empfängers ein."),
     ("Brauche ich ein Konto?",
-     "Nein. Es gibt kein Konto und keine Anmeldung. Rechnungen, Kunden und Belege bleiben auf Ihrem Gerät; am iPhone und iPad liegen sie mit iCloud-Sync zusätzlich in Ihrer eigenen iCloud."),
+     f"Nein. Es gibt kein Konto und keine Anmeldung. Rechnungen, Kunden und Belege bleiben auf Ihrem Gerät; am {APPLE_ALL} liegen sie mit iCloud-Sync zusätzlich in Ihrer eigenen iCloud."),
     ("Was kostet die App?",
      f"Empfangene E-Rechnungen öffnen und prüfen Sie ohne Grenze, und die erste Rechnung schreiben Sie kostenlos. E-Rechnung Pro für Rechnungen ohne Limit kostet {C.PRICE_MONTH} im Monat, {C.PRICE_YEAR} im Jahr oder einmalig {C.PRICE_ONCE}."),
     ("Wie öffne ich eine E-Rechnung, die ich bekommen habe?",
@@ -299,7 +365,8 @@ def build_home():
         ("Ihre Daten gehören Ihnen", ["Kein Konto, keine Anmeldung",
                                       "Rechnungen, Kunden und Belege bleiben auf Ihrem Gerät",
                                       "App-Sperre mit Face ID oder Fingerabdruck",
-                                      "Am iPhone und iPad: iCloud-Sync in Ihrer eigenen iCloud und verschlüsselte Sicherung"]),
+                                      *(["Am iPhone, iPad und Mac: iCloud-Sync in Ihrer eigenen iCloud", "Am iPhone und iPad: verschlüsselte Sicherung"] if C.MAC_RELEASED
+                                        else ["Am iPhone und iPad: iCloud-Sync in Ihrer eigenen iCloud und verschlüsselte Sicherung"])]),
     ]
     cards = "".join(f'<li class="card feature"><span class="icon">{ICONS[i]}</span><h3>{t}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></li>'
                     for i, (t, items) in enumerate(features))
@@ -316,7 +383,7 @@ def build_home():
 <div class="wrap hero-grid">
 <div class="hero-copy">
 <p class="pill"><span class="pulse"></span>E-Rechnungspflicht: ab 1. Januar 2027</p>
-<h1>E-Rechnungen schreiben und prüfen. <span class="hl">Direkt am {"Handy" if C.PLAY_RELEASED else "iPhone"}.</span></h1>
+<h1>E-Rechnungen schreiben und prüfen. <span class="hl">{HERO_WHERE}</span></h1>
 <p class="lede">ZUGFeRD und XRechnung nach EN 16931: ein PDF, das Ihr Kunde lesen kann, mit den Rechnungsdaten als XML darin. Gemacht für die E-Rechnungspflicht in Deutschland.</p>
 {stores("hero")}
 {note()}
@@ -347,6 +414,7 @@ def build_home():
 {android_note()}
 </div></section>
 
+{mac_section()}
 <section class="section showcase"><div class="wrap center">
 <p class="eyebrow">Einblick</p>
 <h2>So sieht es aus</h2>
@@ -369,7 +437,8 @@ def build_home():
 <div class="price"><b>{C.PRICE_ONCE}</b><span>einmalig, für immer</span></div>
 </div>
 <ul class="ticks"><li>{CHECK}Rechnungen, Angebote und Mahnungen ohne Limit</li>
-<li>{CHECK}{"Gleiche Preise im App Store und bei Google Play; ein Kauf gilt im Store, in dem Sie ihn tätigen" if C.PLAY_RELEASED else "Ein Kauf für iPhone und iPad"}</li></ul></li>
+<li>{CHECK}{"Gleiche Preise im App Store und bei Google Play; ein Kauf gilt im Store, in dem Sie ihn tätigen" if C.PLAY_RELEASED else f"Ein Kauf für {APPLE_ALL}"}</li>
+{f"<li>{CHECK}Ein Kauf im App Store gilt für iPhone, iPad und Mac</li>" if C.MAC_RELEASED and C.PLAY_RELEASED else ""}</ul></li>
 </ul>
 </div></section>
 
@@ -386,6 +455,7 @@ def build_home():
 {faq_block(HOME_FAQ)}
 </div></section>
 
+{korlogg_section()}
 <section class="end"><div class="wrap">
 <h2>Schreiben Sie Ihre erste E-Rechnung heute</h2>
 <p>Laden Sie die App, richten Sie Ihr Unternehmen einmal ein, und die erste Rechnung ist in wenigen Minuten beim Kunden.</p>
@@ -471,7 +541,7 @@ def build_rest():
         "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False, indent=1))
     # llms.txt: what the site and the app are, for the assistants that read it
-    platforms = "iPhone und iPad (App Store) und Android (Google Play)" if C.PLAY_RELEASED else "iPhone und iPad (App Store)"
+    platforms = f"{APPLE_ALL} (App Store)" + (" und Android (Google Play)" if C.PLAY_RELEASED else "")
     lines = [f"# {C.NAME}", "",
              f"> E-Rechnung ist eine App für {platforms}, mit der Selbständige, Freiberufler, Handwerker und Kleinunternehmer in Deutschland "
              "E-Rechnungen als ZUGFeRD 2.2 oder XRechnung 3.0 nach EN 16931 schreiben und empfangene E-Rechnungen öffnen und prüfen. "
@@ -483,6 +553,9 @@ def build_rest():
              f"- E-Rechnung Pro: {C.PRICE_MONTH} im Monat, {C.PRICE_YEAR} im Jahr (7 Tage kostenlos testen) oder {C.PRICE_ONCE} einmalig",
              "- Formate: ZUGFeRD 2.2 / Factur-X 1.0 (PDF/A-3 mit XML), XRechnung 3.0 als CII oder UBL",
              "- GiroCode, Mahnung mit Verzugszinsen, Angebot, Quittung, Leitweg-ID, DATEV-Buchungsstapel (SKR03, SKR04), Belegfoto",
+             *(["- Am Mac (macOS 14 oder neuer): die fertige Seite neben dem Formular, E-Rechnungen als Datei ins Fenster ziehen, "
+                "einen Ordner mit E-Rechnungen in einem Durchgang prüfen, Kunden und Rechnungen aus Excel oder CSV übernehmen, "
+                "iCloud-Sync mit iPhone und iPad; ein Kauf im App Store gilt für iPhone, iPad und Mac"] if C.MAC_RELEASED else []),
              f"- Kontakt: {C.SUPPORT}", "",
              "## Ratgeber", ""]
     lines += [f"- [{html.unescape(p['short'])}]({C.SITE}/{p['slug']}/): {html.unescape(p['desc'])}" for p in PAGES]
