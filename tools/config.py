@@ -9,7 +9,7 @@ PROVIDER = "127865703"                  # pt= of the campaign links (App Store C
 PLAY_PACKAGE = "se.mobix.erechnung"
 PLAY_RELEASED = True                    # True once the Android app is public on Google Play: badges and the
                                         # Android switch of the "App laden" button appear on every page
-MAC_RELEASED = False                    # True once the Mac app is public in the Mac App Store: every page names the Mac,
+MAC_RELEASED = True                     # True once the Mac app is public in the Mac App Store: every page names the Mac,
                                         # the home page shows it, the help page answers the Mac questions
 SUPPORT = "support@korlogg.com"
 KORLOGG = "https://korlogg.com/de/?utm_source=e-rechnung-mobil.de&utm_medium=web"   # Amir's Fahrtenbuch app. The link's text says "Körlogg Fahrtenbuch", never the name alone.

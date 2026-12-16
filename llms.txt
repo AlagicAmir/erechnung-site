@@ -1,6 +1,6 @@
 # E-Rechnung
 
-> E-Rechnung ist eine App für iPhone und iPad (App Store) und Android (Google Play), mit der Selbständige, Freiberufler, Handwerker und Kleinunternehmer in Deutschland E-Rechnungen als ZUGFeRD 2.2 oder XRechnung 3.0 nach EN 16931 schreiben und empfangene E-Rechnungen öffnen und prüfen. Ohne Konto; die Daten bleiben auf dem Gerät.
+> E-Rechnung ist eine App für iPhone, iPad und Mac (App Store) und Android (Google Play), mit der Selbständige, Freiberufler, Handwerker und Kleinunternehmer in Deutschland E-Rechnungen als ZUGFeRD 2.2 oder XRechnung 3.0 nach EN 16931 schreiben und empfangene E-Rechnungen öffnen und prüfen. Ohne Konto; die Daten bleiben auf dem Gerät.
 
 ## Die App
 
@@ -10,6 +10,7 @@
 - E-Rechnung Pro: 4,99 € im Monat, 39,99 € im Jahr (7 Tage kostenlos testen) oder 99,99 € einmalig
 - Formate: ZUGFeRD 2.2 / Factur-X 1.0 (PDF/A-3 mit XML), XRechnung 3.0 als CII oder UBL
 - GiroCode, Mahnung mit Verzugszinsen, Angebot, Quittung, Leitweg-ID, DATEV-Buchungsstapel (SKR03, SKR04), Belegfoto
+- Am Mac (macOS 14 oder neuer): die fertige Seite neben dem Formular, E-Rechnungen als Datei ins Fenster ziehen, einen Ordner mit E-Rechnungen in einem Durchgang prüfen, Kunden und Rechnungen aus Excel oder CSV übernehmen, iCloud-Sync mit iPhone und iPad; ein Kauf im App Store gilt für iPhone, iPad und Mac
 - Kontakt: support@korlogg.com
 
 ## Ratgeber
