@@ -17,6 +17,78 @@
 - Anbieter: Amir Alagic, Einzelunternehmen in Schweden; vom selben Entwickler: Körlogg Fahrtenbuch (https://korlogg.com/de/)
 - Kontakt: support@korlogg.com
 
+## E-Rechnung Viewer: ZUGFeRD und XRechnung öffnen und prüfen
+
+Quelle: https://nettum.de/e-rechnung-viewer/ · Stand: 23. Dezember 2026
+
+Kurz gesagt: Ziehen Sie eine E-Rechnung in das Feld. Sie sehen sie sofort als lesbare Rechnung und erfahren, ob Pflichtangaben und Beträge stimmen. Die Datei bleibt auf Ihrem Gerät.
+
+Der Viewer braucht JavaScript. Bitte schalten Sie es für diese Seite ein.
+
+### Was der Viewer zeigt
+
+Eine XRechnung ist eine XML-Datei: für Programme gemacht, für Menschen kaum lesbar. Der Viewer macht daraus eine Rechnung, wie Sie sie kennen.
+
+- Kopf: Rechnungsnummer, Datum, Fälligkeit, Leistungszeitraum, Leitweg-ID und Bestellnummer.
+
+- Beide Seiten: Name, Anschrift, Steuernummer, USt-IdNr. und Ansprechpartner von Rechnungssteller und Empfänger.
+
+- Positionen: Bezeichnung, Menge, Einheit, Einzelpreis, Steuersatz und Betrag, mit Rabatten und Zuschlägen.
+
+- Summen: Nettobetrag, Umsatzsteuer je Steuersatz, Bruttobetrag und Zahlbetrag.
+
+- Zahlung: Zahlungsart, IBAN, BIC, Verwendungszweck und Zahlungsbedingungen.
+
+Bei einem ZUGFeRD-PDF liest der Viewer die eingebettete XML-Datei. Sie ist der rechtlich maßgebliche Teil der Rechnung; das sichtbare PDF ist nur das Bild dazu.
+
+### Was geprüft wird
+
+Der Prüfer arbeitet mit denselben Regeln wie die App Nettum:
+
+- Pflichtangaben nach EN 16931 und § 14 UStG: Rechnungsnummer, Datum, Namen, Anschriften, Steuernummer oder USt-IdNr.
+
+- Rechnen: Menge mal Preis je Position, Summe der Positionen, Umsatzsteuer je Steuersatz, Brutto- und Zahlbetrag.
+
+- Steuerfälle: Reverse Charge mit USt-IdNr. des Kunden, Steuerbefreiung mit Begründung.
+
+- IBAN: Die Prüfziffer wird nachgerechnet, bevor Sie überweisen.
+
+- XRechnung: Leitweg-ID, Ansprechpartner mit Telefon und E-Mail, elektronische Adressen, Zahlungsanweisung.
+
+Zu jedem Fehler nennt der Prüfer die Regel, zum Beispiel BR-CO-15, und sagt in einem Satz, was nicht stimmt. Mehr dazu, was Sie mit einer fehlerhaften Rechnung tun, lesen Sie in E-Rechnung öffnen und prüfen.
+
+### Ihre Datei bleibt bei Ihnen
+
+Rechnungen enthalten Namen, Beträge und Bankverbindungen. Deshalb arbeitet der Viewer vollständig in Ihrem Browser: Die Datei wird nicht hochgeladen, nicht gespeichert und nicht ausgewertet. Sie können die Seite laden, das Internet trennen und die Rechnung trotzdem prüfen.
+
+### Rechnungen schreiben, sammeln und aufbewahren
+
+Der Viewer zeigt eine Rechnung und vergisst sie wieder. Für die tägliche Arbeit gibt es die App Nettum für iPhone, iPad, Mac und Android-Handy: Sie schreibt ZUGFeRD und XRechnung, prüft empfangene E-Rechnungen mit denselben Regeln, bewahrt sie auf und bereitet die Überweisung per GiroCode vor. Welches Format Sie für welchen Kunden brauchen, steht in ZUGFeRD oder XRechnung: Was ist der Unterschied?.
+
+### Wie öffne ich eine XRechnung?
+
+Ziehen Sie die XML-Datei auf diese Seite oder wählen Sie sie über „Datei auswählen“. Der Viewer zeigt die Rechnung sofort lesbar an: Rechnungssteller, Empfänger, Positionen, Umsatzsteuer, Beträge und Bankverbindung.
+
+### Wird meine Rechnung hochgeladen?
+
+Nein. Die Datei wird in Ihrem Browser gelesen und geprüft. Sie verlässt Ihr Gerät nicht, und auf dem Server von Nettum wird nichts gespeichert.
+
+### Welche Formate liest der Viewer?
+
+ZUGFeRD und Factur-X als PDF mit eingebetteter XML-Datei sowie XRechnung als XML, in beiden Schreibweisen der Norm EN 16931: UN/CEFACT CII und UBL.
+
+### Was prüft der Validator?
+
+Die Pflichtangaben nach EN 16931 und § 14 UStG, die Rechenregeln für Positionen, Umsatzsteuer und Summen, die Prüfziffer der IBAN und bei einer XRechnung die deutschen Zusatzregeln wie Leitweg-ID und Ansprechpartner. Die Liste der Regeln steht unter jedem Ergebnis.
+
+### Kostet der Viewer etwas?
+
+Nein. Der Viewer ist kostenlos und braucht keine Anmeldung. Sie können beliebig viele Rechnungen prüfen.
+
+### Kann ich die Rechnung drucken oder als PDF sichern?
+
+Ja. Unter der angezeigten Rechnung steht „Drucken oder als PDF sichern“. Gedruckt wird nur die Rechnung, ohne die übrige Seite.
+
 ## E-Rechnungspflicht: Wer muss ab wann E-Rechnungen ausstellen?
 
 Quelle: https://nettum.de/e-rechnungspflicht/ · Stand: 2. Dezember 2026
@@ -280,6 +352,8 @@ Kurz gesagt: Tippen Sie in Mail oder Dateien auf die PDF- oder XML-Datei und wä
 Eine XRechnung besteht nur aus XML: Im Mailprogramm sehen Sie Zeilen voller spitzer Klammern. Bei einem ZUGFeRD-PDF sehen Sie die Rechnung, aber nicht die Daten, die für die Buchhaltung gelten. Die App zeigt beides.
 
 Laden imApp StoreJetzt beiGoogle Play
+
+Nur kurz hineinsehen, ohne App? Im Browser geht das mit dem kostenlosen E-Rechnung Viewer und Prüfer: Datei hineinziehen, lesen, prüfen.
 
 ### So öffnen Sie eine empfangene E-Rechnung
 

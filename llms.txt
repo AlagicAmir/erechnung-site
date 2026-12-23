@@ -19,6 +19,7 @@
 
 ## Ratgeber
 
+- [E-Rechnung Viewer und Prüfer](https://nettum.de/e-rechnung-viewer/): Kostenloser Viewer und Validator für E-Rechnungen: ZUGFeRD-PDF oder XRechnung-XML im Browser öffnen, lesen und prüfen. Ohne Upload und ohne Anmeldung.
 - [E-Rechnungspflicht: ab wann, für wen?](https://nettum.de/e-rechnungspflicht/): Seit 2025 muss jedes Unternehmen E-Rechnungen empfangen können. Ab 1. Januar 2027 stellen Unternehmen über 800.000 € Umsatz sie aus, ab 2028 alle. Die Ausnahmen.
 - [E-Rechnung erstellen: Schritt für Schritt](https://nettum.de/e-rechnung-erstellen/): So erstellen Sie eine E-Rechnung als ZUGFeRD oder XRechnung: Kunde, Positionen, Prüfung der Pflichtangaben, festschreiben und senden. In sechs Schritten am Handy.
 - [E-Rechnung als Kleinunternehmer](https://nettum.de/e-rechnung-kleinunternehmer/): Kleinunternehmer müssen E-Rechnungen seit 2025 empfangen können, ausstellen müssen sie sie nicht. So schreiben und empfangen Sie Ihre Rechnungen am iPhone.

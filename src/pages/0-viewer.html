@@ -1,0 +1,63 @@
+slug: e-rechnung-viewer
+order: 0
+nav: Viewer
+kind: tool
+script: viewer.js
+go: Öffnen
+stand: 23. Dezember 2026
+published: 2026-12-23
+modified: 2026-12-23
+short: E-Rechnung Viewer und Prüfer
+teaser: ZUGFeRD-PDF oder XRechnung im Browser öffnen, lesen und prüfen. Die Datei bleibt auf Ihrem Gerät.
+title: E-Rechnung Viewer: ZUGFeRD und XRechnung online öffnen und prüfen
+desc: Kostenloser Viewer und Validator für E-Rechnungen: ZUGFeRD-PDF oder XRechnung-XML im Browser öffnen, lesen und prüfen. Ohne Upload und ohne Anmeldung.
+h1: E-Rechnung Viewer: ZUGFeRD und XRechnung öffnen und prüfen
+sources: kosit, ferd, ustg
+Q: Wie öffne ich eine XRechnung?
+A: Ziehen Sie die XML-Datei auf diese Seite oder wählen Sie sie über „Datei auswählen“. Der Viewer zeigt die Rechnung sofort lesbar an: Rechnungssteller, Empfänger, Positionen, Umsatzsteuer, Beträge und Bankverbindung.
+Q: Wird meine Rechnung hochgeladen?
+A: Nein. Die Datei wird in Ihrem Browser gelesen und geprüft. Sie verlässt Ihr Gerät nicht, und auf dem Server von Nettum wird nichts gespeichert.
+Q: Welche Formate liest der Viewer?
+A: ZUGFeRD und Factur-X als PDF mit eingebetteter XML-Datei sowie XRechnung als XML, in beiden Schreibweisen der Norm EN 16931: UN/CEFACT CII und UBL.
+Q: Was prüft der Validator?
+A: Die Pflichtangaben nach EN 16931 und § 14 UStG, die Rechenregeln für Positionen, Umsatzsteuer und Summen, die Prüfziffer der IBAN und bei einer XRechnung die deutschen Zusatzregeln wie Leitweg-ID und Ansprechpartner. Die Liste der Regeln steht unter jedem Ergebnis.
+Q: Kostet der Viewer etwas?
+A: Nein. Der Viewer ist kostenlos und braucht keine Anmeldung. Sie können beliebig viele Rechnungen prüfen.
+Q: Kann ich die Rechnung drucken oder als PDF sichern?
+A: Ja. Unter der angezeigten Rechnung steht „Drucken oder als PDF sichern“. Gedruckt wird nur die Rechnung, ohne die übrige Seite.
+---
+<div class="answer">
+<p><strong>Kurz gesagt:</strong> Ziehen Sie eine E-Rechnung in das Feld. Sie sehen sie sofort als lesbare Rechnung und erfahren, ob Pflichtangaben und Beträge stimmen. Die Datei bleibt auf Ihrem Gerät.</p>
+</div>
+
+<div id="viewer" class="viewer" data-sample="/assets/beispiel-xrechnung.xml">
+<noscript><p>Der Viewer braucht JavaScript. Bitte schalten Sie es für diese Seite ein.</p></noscript>
+</div>
+
+<h2>Was der Viewer zeigt</h2>
+<p>Eine XRechnung ist eine XML-Datei: für Programme gemacht, für Menschen kaum lesbar. Der Viewer macht daraus eine Rechnung, wie Sie sie kennen.</p>
+<ul>
+<li><strong>Kopf:</strong> Rechnungsnummer, Datum, Fälligkeit, Leistungszeitraum, Leitweg-ID und Bestellnummer.</li>
+<li><strong>Beide Seiten:</strong> Name, Anschrift, Steuernummer, USt-IdNr. und Ansprechpartner von Rechnungssteller und Empfänger.</li>
+<li><strong>Positionen:</strong> Bezeichnung, Menge, Einheit, Einzelpreis, Steuersatz und Betrag, mit Rabatten und Zuschlägen.</li>
+<li><strong>Summen:</strong> Nettobetrag, Umsatzsteuer je Steuersatz, Bruttobetrag und Zahlbetrag.</li>
+<li><strong>Zahlung:</strong> Zahlungsart, IBAN, BIC, Verwendungszweck und Zahlungsbedingungen.</li>
+</ul>
+<p>Bei einem ZUGFeRD-PDF liest der Viewer die eingebettete XML-Datei. Sie ist der rechtlich maßgebliche Teil der Rechnung; das sichtbare PDF ist nur das Bild dazu.</p>
+
+<h2>Was geprüft wird</h2>
+<p>Der Prüfer arbeitet mit denselben Regeln wie die App Nettum:</p>
+<ul>
+<li><strong>Pflichtangaben</strong> nach EN 16931 und § 14 UStG: Rechnungsnummer, Datum, Namen, Anschriften, Steuernummer oder USt-IdNr.</li>
+<li><strong>Rechnen:</strong> Menge mal Preis je Position, Summe der Positionen, Umsatzsteuer je Steuersatz, Brutto- und Zahlbetrag.</li>
+<li><strong>Steuerfälle:</strong> Reverse Charge mit USt-IdNr. des Kunden, Steuerbefreiung mit Begründung.</li>
+<li><strong>IBAN:</strong> Die Prüfziffer wird nachgerechnet, bevor Sie überweisen.</li>
+<li><strong>XRechnung:</strong> Leitweg-ID, Ansprechpartner mit Telefon und E-Mail, elektronische Adressen, Zahlungsanweisung.</li>
+</ul>
+<p>Zu jedem Fehler nennt der Prüfer die Regel, zum Beispiel BR-CO-15, und sagt in einem Satz, was nicht stimmt. Mehr dazu, was Sie mit einer fehlerhaften Rechnung tun, lesen Sie in {{link:e-rechnung-oeffnen-pruefen}}.</p>
+
+<h2>Ihre Datei bleibt bei Ihnen</h2>
+<p>Rechnungen enthalten Namen, Beträge und Bankverbindungen. Deshalb arbeitet der Viewer vollständig in Ihrem Browser: Die Datei wird nicht hochgeladen, nicht gespeichert und nicht ausgewertet. Sie können die Seite laden, das Internet trennen und die Rechnung trotzdem prüfen.</p>
+
+<h2>Rechnungen schreiben, sammeln und aufbewahren</h2>
+<p>Der Viewer zeigt eine Rechnung und vergisst sie wieder. Für die tägliche Arbeit gibt es die App Nettum für {{devices}}: Sie schreibt ZUGFeRD und XRechnung, prüft empfangene E-Rechnungen mit denselben Regeln, bewahrt sie auf und bereitet die Überweisung per GiroCode vor. Welches Format Sie für welchen Kunden brauchen, steht in {{link:zugferd-oder-xrechnung}}.</p>

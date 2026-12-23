@@ -198,6 +198,7 @@ def fill(text, slug):
             return f'<a href="/{arg}/">{p["short"]}</a>'
         if name == "korlogg": return korlogg_box()
         if name == "free": return words(C.FREE_INVOICES)
+        if name == "devices": return DEVICES
         value = getattr(C, name.upper(), None)
         if value is None: raise SystemExit(f"{slug}: unknown placeholder {{{{{m.group(1)}}}}}")
         return str(value)
@@ -402,7 +403,7 @@ def build_home():
             "Beleg fotografieren, die App liest Betrag und Datum", "Kein Konto: Ihre Daten bleiben bei Ihnen"]
     gallery = "".join(f'<img src="/assets/shots/{n}-s.webp" srcset="/assets/shots/{n}-s.webp 330w, /assets/shots/{n}.webp 660w" sizes="250px" '
                       f'width="330" height="717" loading="lazy" alt="{esc(a)}">' for n, a in enumerate(alts, 1))
-    guides = "".join(f'<li class="card link-card"><a href="/{p["slug"]}/"><h3>{p["short"]}</h3><p>{p["teaser"]}</p><span class="go">Lesen →</span></a></li>' for p in PAGES)
+    guides = "".join(f'<li class="card link-card"><a href="/{p["slug"]}/"><h3>{p["short"]}</h3><p>{p["teaser"]}</p><span class="go">{p.get("go", "Lesen")} →</span></a></li>' for p in PAGES)
     trust = "".join(f"<li>{CHECK}<span>{t}</span></li>" for t in
                     ["ZUGFeRD 2.2 und XRechnung 3.0", "Prüfung nach EN 16931 und § 14 UStG", "Kein Konto, keine Anmeldung", "Ihre Daten bleiben auf Ihrem Gerät"])
     main = f"""<section class="hero">
@@ -498,10 +499,11 @@ def build_pages():
         slug = p["slug"]
         body = fill(p["body"], slug)
         faq = [(q, fill(a, slug)) for q, a in p["faq"]]
+        tool = p.get("kind") == "tool"   # a page that is a tool (the viewer): its own script, and it tells search engines so
         related = "".join(f'<li><a href="/{q["slug"]}/">{q["short"]}</a></li>' for q in PAGES if q is not p)
         sources = "".join(f"<li>{SOURCES[k.strip()]}</li>" for k in p.get("sources", "").split(",") if k.strip())
         main = f"""<article class="article"><div class="wrap narrow">
-<p class="crumbs"><a href="/">{C.NAME}</a> › Ratgeber</p>
+<p class="crumbs"><a href="/">{C.NAME}</a> › {"Werkzeug" if tool else "Ratgeber"}</p>
 <h1>{p["h1"]}</h1>
 <span class="rule"></span>
 <p class="updated">Stand: {p.get("stand", C.UPDATED_DE)}</p>
@@ -512,6 +514,7 @@ def build_pages():
 <h2>Weiterlesen</h2>
 <ul class="related">{related}</ul>
 </div></article>"""
+        if p.get("script"): main += f'\n<script src="/assets/{p["script"]}?v={ver(p["script"])}" defer></script>'
         ld = [{"@context": "https://schema.org", "@type": "Article", "headline": html.unescape(p["h1"]), "inLanguage": "de",
                "datePublished": p.get("published", C.UPDATED), "dateModified": p.get("modified", C.UPDATED),
                "author": {"@type": "Person", "name": C.OWNER}, "publisher": {"@type": "Organization", "name": C.NAME},
@@ -519,6 +522,12 @@ def build_pages():
               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                   {"@type": "ListItem", "position": 1, "name": C.NAME, "item": C.SITE + "/"},
                   {"@type": "ListItem", "position": 2, "name": html.unescape(p["short"]), "item": f"{C.SITE}/{slug}/"}]}]
+        if tool:
+            ld[0] = {"@context": "https://schema.org", "@type": "WebApplication", "name": html.unescape(p["short"]), "url": f"{C.SITE}/{slug}/",
+                     "description": html.unescape(p["desc"]), "inLanguage": "de", "applicationCategory": "BusinessApplication",
+                     "operatingSystem": "Windows, macOS, Linux, iOS, Android", "browserRequirements": "Requires JavaScript",
+                     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+                     "publisher": {"@type": "Organization", "name": C.NAME}, "image": C.SITE + "/assets/og.png"}
         if faq: ld.append(faq_jsonld(faq))
         write(f"/{slug}/", layout(f"/{slug}/", p["title"], p["desc"], main, jsonld=ld, current=slug), p["title"], p["desc"], modified=p.get("modified"))
 

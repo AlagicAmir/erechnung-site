@@ -265,3 +265,57 @@ tr:last-child td{border-bottom:0}
 .site-footer .muted{max-width:30em}
 .copy{border-top:1px solid var(--line);margin-top:30px;padding-top:20px;color:var(--muted);font-size:14px}
 .lede + .stores{margin-top:22px}
+
+/* viewer (e-rechnung-viewer) */
+.viewer{margin:28px 0 8px}
+.vw-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.vw-drop{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:44px 22px;border:2px dashed var(--line-strong);border-radius:var(--r);background:var(--card);cursor:pointer;transition:border-color .15s,background .15s}
+.vw-drop:hover,.vw-drop.over,.vw-input:focus-visible+.vw-drop{border-color:var(--ink);background:var(--soft)}
+.vw-drop[hidden]{display:none}
+.vw-drop-title{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--ink)}
+.vw-drop-sub{color:var(--muted);font-size:15.5px}
+.vw-btn{display:inline-block;margin-top:8px;background:var(--ink);color:#fff;font:600 16px/1 var(--sans);padding:13px 22px;border-radius:999px;border:0;cursor:pointer}
+.vw-btn.ghost{background:transparent;color:var(--link);border:1.5px solid var(--line-strong);margin:0 8px 8px 0}
+.vw-btn.ghost:hover{border-color:var(--ink)}
+.vw-sample{text-align:center;margin:12px 0 0}
+.vw-link{background:none;border:0;padding:6px;color:var(--link);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
+.vw-result{margin-top:22px}
+.vw-verdict{display:flex;flex-direction:column;gap:4px;padding:18px 22px;border-radius:var(--r-s);border:1px solid;margin:0 0 14px}
+.vw-verdict strong{font-family:var(--serif);font-size:22px}
+.vw-verdict span{font-size:15px}
+.vw-verdict.good{background:color-mix(in srgb,var(--ok) 10%,var(--card));border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.vw-verdict.good strong{color:var(--ok)}
+.vw-verdict.bad{background:color-mix(in srgb,var(--stamp) 9%,var(--card));border-color:color-mix(in srgb,var(--stamp) 50%,transparent)}
+.vw-verdict.bad strong{color:var(--stamp)}
+.vw-issues{list-style:none;padding:0;margin:0 0 12px}
+.article .vw-issues li{display:flex;gap:12px;align-items:baseline;padding:12px 14px;margin:8px 0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--stamp);border-radius:10px}
+.article .vw-issues li.warning{border-left-color:#d19a1f}
+.vw-code{flex:none;font:700 12.5px/1.5 var(--sans);letter-spacing:.02em;color:var(--muted);min-width:92px}
+.vw-paper{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:28px;margin:20px 0}
+.vw-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 40px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.vw-kind{margin:0;font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--stamp)}
+.vw-number{margin:8px 0 0;font-family:var(--serif);font-weight:700;font-size:28px;color:var(--ink);overflow-wrap:anywhere}
+.vw-facts{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:15px}
+.vw-facts dt{color:var(--muted)}
+.vw-facts dd{margin:0;overflow-wrap:anywhere}
+.vw-parties{display:grid;gap:24px;padding:22px 0}
+@media (min-width:640px){.vw-parties{grid-template-columns:1fr 1fr}}
+.vw-party h4,.vw-block h4{margin:0 0 8px;font:700 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.vw-party p{margin:0 0 8px;white-space:pre-line}
+.vw-party .vw-name{font-weight:700;font-size:17px;margin-bottom:2px}
+.vw-lines{font-size:15px}
+.vw-lines th,.vw-lines td,.vw-sums td{padding:10px 12px}
+.vw-paper .r{text-align:right;white-space:nowrap}
+.vw-desc{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.vw-sums{width:auto;min-width:min(100%,340px);margin:18px 0 0 auto;font-size:15.5px}
+.vw-sums .total td{font-weight:700;font-size:18px;background:var(--soft)}
+.vw-block{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+.vw-block p{margin:0 0 6px;font-size:15px}
+.vw-rules{font-size:15px;color:var(--muted);margin:6px 0 16px}
+.vw-rules summary{cursor:pointer;color:var(--link);font-weight:600}
+.vw-actions{margin:14px 0 0}
+@media (max-width:560px){.vw-paper{padding:18px 14px}.vw-lines th:nth-child(1),.vw-lines td:nth-child(1),.vw-lines th:nth-child(5),.vw-lines td:nth-child(5){display:none}}
+@media print{
+  .site-header,.site-footer,.crumbs,.updated,.rule,.answer,.cta,.sources,.related,.faq,.vw-verdict,.vw-issues,.vw-rules,.vw-actions,.vw-sample,.article h1,.article h2,.article>.wrap>p,.article>.wrap>ul,.article>.wrap>details,.vw-result>.small{display:none!important}
+  body{background:#fff}.vw-paper{border:0;box-shadow:none;padding:0;margin:0}
+}
