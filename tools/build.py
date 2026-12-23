@@ -91,7 +91,7 @@ def mac_section():
     return f"""<section class="section"><div class="wrap">
 <p class="eyebrow">Neu: am Mac</p>
 <h2>Am Schreibtisch schreiben, unterwegs weiterarbeiten</h2>
-<p class="section-intro">E-Rechnung gibt es als eigene App für den Mac, im Mac App Store. Ein Kauf im App Store gilt für iPhone, iPad und Mac.</p>
+<p class="section-intro">Nettum gibt es als eigene App für den Mac, im Mac App Store. Ein Kauf im App Store gilt für iPhone, iPad und Mac.</p>
 <div class="mac-grid">
 <img class="mac-shot" src="/assets/mac-s.webp?v={ver('mac-s.webp')}" srcset="/assets/mac-s.webp?v={ver('mac-s.webp')} 800w, /assets/mac.webp?v={ver('mac.webp')} 1600w" sizes="(min-width: 900px) 620px, 92vw" width="800" height="500" loading="lazy" alt="E-Rechnung am Mac: links das Formular der Rechnung, rechts die fertige Seite">
 <ul class="ticks">{points}</ul>
@@ -139,7 +139,7 @@ def korlogg_section():
 <div class="sister"><img src="/assets/korlogg-192.png" width="64" height="64" loading="lazy" alt="">
 <div><h3>Körlogg Fahrtenbuch</h3>
 <ul class="ticks">{points}</ul>
-<p>Für iPhone, iPad und Android. Ohne Konto, wie E-Rechnung.</p>
+<p>Für iPhone, iPad und Android. Ohne Konto, wie Nettum.</p>
 <a class="more" href="{esc(C.KORLOGG)}">Zum Körlogg Fahrtenbuch →</a></div></div>
 </div></section>
 """
@@ -176,6 +176,9 @@ SOURCES = {
     "ustg": '§ 14 und § 27 Abs. 38 Umsatzsteuergesetz, § 33 und § 34a Umsatzsteuer-Durchführungsverordnung: <a href="https://www.gesetze-im-internet.de/ustg_1980/__14.html" rel="noopener">gesetze-im-internet.de</a>',
     "bund": f'E-Rechnung an die Bundesverwaltung: <a href="{C.E_RECHNUNG_BUND}" rel="noopener">e-rechnung-bund.de</a>',
     "kosit": f'Standard XRechnung der Koordinierungsstelle für IT-Standards (KoSIT): <a href="{C.XEINKAUF}" rel="noopener">xeinkauf.de</a>',
+    "bgb": '§ 286 und § 288 Bürgerliches Gesetzbuch (Verzug, Verzugszinsen, Pauschale), § 195 und § 199 (Verjährung): <a href="https://www.gesetze-im-internet.de/bgb/__288.html" rel="noopener">gesetze-im-internet.de</a>',
+    "estg": '§ 6 Abs. 1 Nr. 4 Einkommensteuergesetz (private Nutzung eines betrieblichen Fahrzeugs, Fahrtenbuch): <a href="https://www.gesetze-im-internet.de/estg/__6.html" rel="noopener">gesetze-im-internet.de</a>',
+    "epc": 'European Payments Council: <a href="https://www.europeanpaymentscouncil.eu/document-library/guidance-documents/quick-response-code-guidelines-enable-data-capture-initiation" rel="noopener">Quick Response Code: Guidelines to Enable Data Capture for the Initiation of a SEPA Credit Transfer</a>',
     "ferd": 'ZUGFeRD des Forums elektronische Rechnung Deutschland: <a href="https://www.ferd-net.de/" rel="noopener">ferd-net.de</a>',
 }
 
@@ -201,6 +204,18 @@ def fill(text, slug):
     return re.sub(r"\{\{([^}]+)\}\}", one, text)
 
 
+def plain(text):
+    """A page body as plain text for llms-full.txt: headings and list items keep their marks, boxes of buttons go."""
+    text = re.sub(r"<aside.*?</aside>|<img[^>]*>|<svg.*?</svg>", "", text, flags=re.S)
+    text = re.sub(r"<h2[^>]*>(.*?)</h2>", r"\n### \1\n", text, flags=re.S)
+    text = re.sub(r"<li[^>]*>", "\n- ", text)
+    text = re.sub(r"</(td|th)>\s*<(td|th)[^>]*>", " | ", text)
+    text = re.sub(r'<a href="(https?://[^"]+)"[^>]*>(.*?)</a>', r"\2 (\1)", text, flags=re.S)
+    text = re.sub(r"</(p|tr|ul|ol|div|table)>", "\n", text)
+    text = html.unescape(re.sub(r"<[^>]+>", "", text))
+    return re.sub(r"\n{3,}", "\n\n", re.sub(r"[ \t]+", " ", text)).strip()
+
+
 def faq_block(faq):
     items = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
     return f'<div class="faq">{items}</div>'
@@ -214,14 +229,22 @@ def faq_jsonld(faq):
 
 def app_jsonld():
     systems = ("iOS, iPadOS, macOS" if C.MAC_RELEASED else "iOS, iPadOS") + (", Android" if C.PLAY_RELEASED else "")
-    return {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": C.APP_NAME,
+    return {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": C.NAME,
+            "alternateName": [C.APP_NAME, C.OLD_APP_NAME],
             "operatingSystem": systems, "applicationCategory": "BusinessApplication", "inLanguage": "de",
             "description": f"E-Rechnungen als ZUGFeRD oder XRechnung nach EN 16931 schreiben und empfangene E-Rechnungen prüfen, direkt am {DEVICES}. Ohne Konto.",
             "url": C.SITE + "/", "image": C.SITE + "/assets/icon-512.png",
             "installUrl": f"https://apps.apple.com/de/app/id{C.APP_ID}",
-            **({"sameAs": [f"https://apps.apple.com/de/app/id{C.APP_ID}", f"https://play.google.com/store/apps/details?id={C.PLAY_PACKAGE}"]} if C.PLAY_RELEASED else {}),
+            "sameAs": [f"https://apps.apple.com/de/app/id{C.APP_ID}", *([f"https://play.google.com/store/apps/details?id={C.PLAY_PACKAGE}"] if C.PLAY_RELEASED else []), *C.PROFILES],
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
             "author": {"@type": "Person", "name": C.OWNER}}
+
+
+def site_jsonld():
+    """Who publishes the site: on the home page, so search engines and assistants tie the name Nettum to the app and its channels."""
+    return [{"@context": "https://schema.org", "@type": "WebSite", "name": C.NAME, "alternateName": C.APP_NAME, "url": C.SITE + "/", "inLanguage": "de"},
+            {"@context": "https://schema.org", "@type": "Organization", "name": C.NAME, "url": C.SITE + "/", "logo": C.SITE + "/assets/icon-512.png",
+             "founder": {"@type": "Person", "name": C.OWNER}, "email": C.SUPPORT, "sameAs": C.PROFILES}]
 
 
 def layout(path, title, desc, main, jsonld=(), current=None, noindex=False):
@@ -272,7 +295,7 @@ def layout(path, title, desc, main, jsonld=(), current=None, noindex=False):
 <p class="muted">E-Rechnungen schreiben und prüfen, direkt am {DEVICES}. ZUGFeRD und XRechnung nach EN 16931.</p>
 {stores("footer", small=True)}</div>
 <div><h3>Ratgeber</h3><ul>{guides}</ul></div>
-<div><h3>E-Rechnung</h3><ul>
+<div><h3>{C.NAME}</h3><ul>
 <li><a href="/hilfe/">Hilfe und Kontakt</a></li>
 <li><a href="/datenschutz/">Datenschutz</a></li>
 <li><a href="/nutzungsbedingungen/">Nutzungsbedingungen</a></li>
@@ -296,11 +319,11 @@ def glue(text):
     return re.sub(r"(?<=\b\d\.) (?=(?:Januar|Juni|Dezember|November) )", "\u00a0", text)
 
 
-def write(path, text, title="", desc="", sitemap=True):
+def write(path, text, title="", desc="", sitemap=True, modified=None):
     out = ROOT / path.strip("/") / "index.html" if path != "/404.html" else ROOT / "404.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(glue(text), encoding="utf-8")
-    BUILT.append((path, title, desc, sitemap))
+    BUILT.append((path, title, desc, sitemap, modified or C.UPDATED))
 
 
 CHECK = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500l4 4 8-9"/></svg>'
@@ -335,9 +358,9 @@ HOME_FAQ = [
     ("Brauche ich ein Konto?",
      f"Nein. Es gibt kein Konto und keine Anmeldung. Rechnungen, Kunden und Belege bleiben auf Ihrem Gerät; am {APPLE_ALL} liegen sie mit iCloud-Sync zusätzlich in Ihrer eigenen iCloud."),
     ("Was kostet die App?",
-     f"Empfangene E-Rechnungen öffnen und prüfen Sie ohne Grenze, und die erste Rechnung schreiben Sie kostenlos. E-Rechnung Pro für Rechnungen ohne Limit kostet {C.PRICE_MONTH} im Monat, {C.PRICE_YEAR} im Jahr oder einmalig {C.PRICE_ONCE}."),
+     f"Empfangene E-Rechnungen öffnen und prüfen Sie ohne Grenze, und die erste Rechnung schreiben Sie kostenlos. Nettum Pro für Rechnungen ohne Limit kostet {C.PRICE_MONTH} im Monat, {C.PRICE_YEAR} im Jahr oder einmalig {C.PRICE_ONCE}."),
     ("Wie öffne ich eine E-Rechnung, die ich bekommen habe?",
-     "Tippen Sie in Mail oder Dateien auf die PDF- oder XML-Datei und wählen Sie E-Rechnung. Die App zeigt die Rechnung lesbar an, prüft sie und übernimmt sie mit einem Tipp als Ausgabe."),
+     "Tippen Sie in Mail oder Dateien auf die PDF- oder XML-Datei und wählen Sie Nettum. Die App zeigt die Rechnung lesbar an, prüft sie und übernimmt sie mit einem Tipp als Ausgabe."),
     ("Kann ich Rechnungen aus Excel übernehmen?",
      "Ja. Wählen Sie in der App eine Excel-Tabelle (.xlsx) oder CSV-Datei: Jede Rechnung darin wird ein Entwurf, den Sie prüfen und festschreiben. Kunden und Artikel übernehmen Sie genauso. <a href=\"/e-rechnung-erstellen/\">So geht es →</a>"),
     ("Wie bekommt meine Steuerberatung die Rechnungen?",
@@ -387,14 +410,14 @@ def build_home():
 <div class="hero-copy">
 <p class="pill"><span class="pulse"></span>E-Rechnungspflicht: ab 1. Januar 2027</p>
 <h1>E-Rechnungen schreiben und prüfen. <span class="hl">{HERO_WHERE}</span></h1>
-<p class="lede">ZUGFeRD und XRechnung nach EN 16931: ein PDF, das Ihr Kunde lesen kann, mit den Rechnungsdaten als XML darin. Gemacht für die E-Rechnungspflicht in Deutschland.</p>
+<p class="lede">Die App Nettum schreibt ZUGFeRD und XRechnung nach EN 16931: ein PDF, das Ihr Kunde lesen kann, mit den Rechnungsdaten als XML darin. Gemacht für die E-Rechnungspflicht in Deutschland.</p>
 {stores("hero")}
 {note()}
 <ul class="trust">{trust}</ul>
 </div>
 <div class="hero-visual">
 <div class="device back" aria-hidden="true"><img src="/assets/hero2-s.webp?v={ver('hero2-s.webp')}" srcset="/assets/hero2-s.webp?v={ver('hero2-s.webp')} 400w, /assets/hero2.webp?v={ver('hero2.webp')} 720w" sizes="(min-width: 900px) 290px, 52vw" width="400" height="869" alt="" loading="lazy"></div>
-<div class="device front"><img src="/assets/hero-s.webp?v={ver('hero-s.webp')}" srcset="/assets/hero-s.webp?v={ver('hero-s.webp')} 400w, /assets/hero.webp?v={ver('hero.webp')} 720w" sizes="(min-width: 900px) 320px, 62vw" width="400" height="869" alt="Die App E-Rechnung: die Übersicht mit offenen und überfälligen Rechnungen, Neue Rechnung und E-Rechnung prüfen" fetchpriority="high"></div>
+<div class="device front"><img src="/assets/hero-s.webp?v={ver('hero-s.webp')}" srcset="/assets/hero-s.webp?v={ver('hero-s.webp')} 400w, /assets/hero.webp?v={ver('hero.webp')} 720w" sizes="(min-width: 900px) 320px, 62vw" width="400" height="869" alt="Die App Nettum: die Übersicht mit offenen und überfälligen Rechnungen, Neue Rechnung und E-Rechnung prüfen" fetchpriority="high"></div>
 <div class="chip chip-a" aria-hidden="true">{CHECK}Alle Pflichtangaben erfüllt</div>
 <div class="chip chip-b" aria-hidden="true"><b>XML</b>ZUGFeRD · XRechnung</div>
 </div>
@@ -433,7 +456,7 @@ def build_home():
 <li>{CHECK}Empfangene E-Rechnungen öffnen und prüfen, ohne Grenze</li>
 <li>{CHECK}Die erste Rechnung schreiben</li>
 <li>{CHECK}Kein Konto, keine Anmeldung</li></ul></li>
-<li class="plan pro"><span class="badge">Pro</span><h3>E-Rechnung Pro</h3><p class="plan-sub">Für alle, die ihre Rechnungen regelmäßig selbst schreiben.</p>
+<li class="plan pro"><span class="badge">Pro</span><h3>Nettum Pro</h3><p class="plan-sub">Für alle, die ihre Rechnungen regelmäßig selbst schreiben.</p>
 <div class="prices">
 <div class="price"><b>{C.PRICE_YEAR}</b><span>im Jahr, im App Store 7 Tage kostenlos testen</span></div>
 <div class="price"><b>{C.PRICE_MONTH}</b><span>im Monat</span></div>
@@ -465,9 +488,9 @@ def build_home():
 {stores("end")}
 {note()}
 </div></section>"""
-    title = f"E-Rechnung App: ZUGFeRD und XRechnung am {PHONES}"
-    desc = f"E-Rechnungen als ZUGFeRD oder XRechnung nach EN 16931 schreiben, empfangene E-Rechnungen öffnen und prüfen: am {PHONES}. Ohne Konto."
-    write("/", layout("/", title, desc, main, jsonld=[app_jsonld(), faq_jsonld(HOME_FAQ)]), title, desc)
+    title = "Nettum: E-Rechnung App für ZUGFeRD und XRechnung"
+    desc = f"Nettum: E-Rechnungen als ZUGFeRD oder XRechnung nach EN 16931 schreiben, empfangene E-Rechnungen öffnen und prüfen. Am {PHONES}. Ohne Konto."
+    write("/", layout("/", title, desc, main, jsonld=[app_jsonld(), *site_jsonld(), faq_jsonld(HOME_FAQ)]), title, desc, modified=C.SITE_CHANGED)
 
 
 def build_pages():
@@ -478,10 +501,10 @@ def build_pages():
         related = "".join(f'<li><a href="/{q["slug"]}/">{q["short"]}</a></li>' for q in PAGES if q is not p)
         sources = "".join(f"<li>{SOURCES[k.strip()]}</li>" for k in p.get("sources", "").split(",") if k.strip())
         main = f"""<article class="article"><div class="wrap narrow">
-<p class="crumbs"><a href="/">E-Rechnung</a> › Ratgeber</p>
+<p class="crumbs"><a href="/">{C.NAME}</a> › Ratgeber</p>
 <h1>{p["h1"]}</h1>
 <span class="rule"></span>
-<p class="updated">Stand: {C.UPDATED_DE}</p>
+<p class="updated">Stand: {p.get("stand", C.UPDATED_DE)}</p>
 {body}
 {f'<h2>Häufige Fragen</h2>{faq_block(faq)}' if faq else ''}
 {cta(slug + "_end", "E-Rechnung: die App für Ihre Rechnungen", "ZUGFeRD und XRechnung schreiben, empfangene E-Rechnungen prüfen, GiroCode, Mahnung und DATEV-Export. Ohne Konto, ohne Anmeldung.")}
@@ -490,14 +513,14 @@ def build_pages():
 <ul class="related">{related}</ul>
 </div></article>"""
         ld = [{"@context": "https://schema.org", "@type": "Article", "headline": html.unescape(p["h1"]), "inLanguage": "de",
-               "datePublished": p.get("published", C.UPDATED), "dateModified": C.UPDATED,
+               "datePublished": p.get("published", C.UPDATED), "dateModified": p.get("modified", C.UPDATED),
                "author": {"@type": "Person", "name": C.OWNER}, "publisher": {"@type": "Organization", "name": C.NAME},
                "mainEntityOfPage": f"{C.SITE}/{slug}/", "image": C.SITE + "/assets/og.png"},
               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                   {"@type": "ListItem", "position": 1, "name": C.NAME, "item": C.SITE + "/"},
                   {"@type": "ListItem", "position": 2, "name": html.unescape(p["short"]), "item": f"{C.SITE}/{slug}/"}]}]
         if faq: ld.append(faq_jsonld(faq))
-        write(f"/{slug}/", layout(f"/{slug}/", p["title"], p["desc"], main, jsonld=ld, current=slug), p["title"], p["desc"])
+        write(f"/{slug}/", layout(f"/{slug}/", p["title"], p["desc"], main, jsonld=ld, current=slug), p["title"], p["desc"], modified=p.get("modified"))
 
 
 def build_legal():
@@ -510,7 +533,7 @@ def build_legal():
             p["body"] = p["body"].replace("{{address}}", address).replace("{{vat}}", vat)
         body = fill(p["body"], slug)
         main = f"""<article class="article legal"><div class="wrap narrow">
-<p class="crumbs"><a href="/">E-Rechnung</a></p>
+<p class="crumbs"><a href="/">{C.NAME}</a></p>
 <h1>{p["h1"]}</h1>
 <span class="rule"></span>
 {body}
@@ -525,7 +548,7 @@ def build_rest():
 <h1>Diese Seite gibt es nicht</h1><span class="rule"></span>
 <p>Zur <a href="/">Startseite</a> oder zum Ratgeber <a href="/e-rechnungspflicht/">E-Rechnungspflicht: ab wann, für wen?</a></p>
 </div></article>"""
-    write("/404.html", layout("/404.html", "Seite nicht gefunden – E-Rechnung", "Diese Seite gibt es nicht.", main, noindex=True), sitemap=False)
+    write("/404.html", layout("/404.html", "Seite nicht gefunden – Nettum", "Diese Seite gibt es nicht.", main, noindex=True), sitemap=False)
     (ROOT / "CNAME").write_text(C.DOMAIN + "\n")
     (ROOT / ".nojekyll").write_text("")
     # The assistants' crawlers are named one by one: some only come where they are invited by name.
@@ -536,7 +559,7 @@ def build_rest():
     (ROOT / "robots.txt").write_text(f"User-agent: *\n{hidden}\n{bots}{hidden}\nSitemap: {C.SITE}/sitemap.xml\n")
     # IndexNow's key file: proves that tools/indexnow.py speaks for this site.
     (ROOT / f"{C.INDEXNOW_KEY}.txt").write_text(C.INDEXNOW_KEY)
-    urls = "".join(f"<url><loc>{C.SITE}{path}</loc><lastmod>{C.UPDATED}</lastmod></url>\n" for path, _, _, sm in BUILT if sm)
+    urls = "".join(f"<url><loc>{C.SITE}{path}</loc><lastmod>{mod}</lastmod></url>\n" for path, _, _, sm, mod in BUILT if sm)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     (ROOT / "site.webmanifest").write_text(json.dumps({
         "name": C.APP_NAME, "short_name": C.NAME, "lang": "de", "start_url": "/", "display": "browser",
@@ -546,24 +569,34 @@ def build_rest():
     # llms.txt: what the site and the app are, for the assistants that read it
     platforms = f"{APPLE_ALL} (App Store)" + (" und Android (Google Play)" if C.PLAY_RELEASED else "")
     lines = [f"# {C.NAME}", "",
-             f"> E-Rechnung ist eine App für {platforms}, mit der Selbständige, Freiberufler, Handwerker und Kleinunternehmer in Deutschland "
+             f"> Nettum (bis Dezember 2026 im App Store und bei Google Play „E-Rechnung: ZUGFeRD XRechnung“) ist eine App für {platforms}, mit der Selbständige, Freiberufler, Handwerker und Kleinunternehmer in Deutschland "
              "E-Rechnungen als ZUGFeRD 2.2 oder XRechnung 3.0 nach EN 16931 schreiben und empfangene E-Rechnungen öffnen und prüfen. "
              "Ohne Konto; die Daten bleiben auf dem Gerät.", "",
              "## Die App", "",
              f"- App Store: https://apps.apple.com/de/app/id{C.APP_ID}",
              *([f"- Google Play: https://play.google.com/store/apps/details?id={C.PLAY_PACKAGE}"] if C.PLAY_RELEASED else []),
              f"- Kostenlos: empfangene E-Rechnungen ohne Grenze prüfen, die erste Rechnung schreiben",
-             f"- E-Rechnung Pro: {C.PRICE_MONTH} im Monat, {C.PRICE_YEAR} im Jahr (7 Tage kostenlos testen) oder {C.PRICE_ONCE} einmalig",
+             f"- Nettum Pro: {C.PRICE_MONTH} im Monat, {C.PRICE_YEAR} im Jahr (7 Tage kostenlos testen) oder {C.PRICE_ONCE} einmalig",
              "- Formate: ZUGFeRD 2.2 / Factur-X 1.0 (PDF/A-3 mit XML), XRechnung 3.0 als CII oder UBL",
              "- GiroCode, Mahnung mit Verzugszinsen, Angebot, Quittung, Leitweg-ID, DATEV-Buchungsstapel (SKR03, SKR04), Belegfoto",
              *(["- Am Mac (macOS 14 oder neuer): die fertige Seite neben dem Formular, E-Rechnungen als Datei ins Fenster ziehen, "
                 "einen Ordner mit E-Rechnungen in einem Durchgang prüfen, Kunden und Rechnungen aus Excel oder CSV übernehmen, "
                 "iCloud-Sync mit iPhone und iPad; ein Kauf im App Store gilt für iPhone, iPad und Mac"] if C.MAC_RELEASED else []),
+             f"- Website: {C.SITE}/ (bis Dezember 2026: https://e-rechnung-mobil.de/)",
+             *[f"- Kanal: {u}" for u in C.PROFILES],
+             f"- Anbieter: {C.OWNER}, Einzelunternehmen in Schweden; vom selben Entwickler: Körlogg Fahrtenbuch (https://korlogg.com/de/)",
              f"- Kontakt: {C.SUPPORT}", "",
              "## Ratgeber", ""]
     lines += [f"- [{html.unescape(p['short'])}]({C.SITE}/{p['slug']}/): {html.unescape(p['desc'])}" for p in PAGES]
-    lines += ["", f"Stand: {C.UPDATED_DE}", ""]
+    lines += ["", "## Mehr", "", f"- [Alle Ratgeber als ein Text]({C.SITE}/llms-full.txt)", f"- [Hilfe und Kontakt]({C.SITE}/hilfe/)", "", f"Stand: {C.SITE_CHANGED_DE}", ""]
     (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+    # llms-full.txt: every guide as plain text in one file, for assistants that read a whole site at once
+    full = lines[:lines.index("## Ratgeber")]
+    for p in PAGES:
+        full += [f"## {html.unescape(p['h1'])}", "", f"Quelle: {C.SITE}/{p['slug']}/ · Stand: {p.get('stand', C.UPDATED_DE)}", "", plain(fill(p["body"], p["slug"])), ""]
+        for q, a in p["faq"]:
+            full += [f"### {plain(q)}", "", plain(fill(a, p["slug"])), ""]
+    (ROOT / "llms-full.txt").write_text(glue("\n".join(full)), encoding="utf-8")
 
 
 def main():

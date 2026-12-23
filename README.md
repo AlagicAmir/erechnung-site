@@ -1,6 +1,6 @@
-# E-Rechnung: the website
+# Nettum: the website
 
-German site for the app E-Rechnung (iPhone and iPad; Android when it is public). Static pages, served by GitHub
+German site for the app Nettum (called E-Rechnung until version 1.5, December 2026; iPhone, iPad, Mac and Android), served at nettum.de. Static pages, served by GitHub
 Pages from the repo root.
 
 - `python3 tools/build.py` writes every page from `src/` and `tools/config.py`.
@@ -35,3 +35,9 @@ that changed pages, once GitHub Pages has deployed them; `--all` sends every pag
 later (`~/.pyenv/versions/3.13.0/bin/python3`).
 Google Search Console has the site as the property `https://e-rechnung-mobil.de/` (set up 2026-12-12), verified by
 `google06c1fde682a20279.html` in the root: keep that file, or Google withdraws the verification.
+
+The site moved from e-rechnung-mobil.de to nettum.de with the app's new name (December 2026). The old domain and
+nettum.app each have a small forwarding repository, written by `python3 tools/redirects.py <old-domain> <folder>`:
+every known path sends visitors and search engines to the same page on nettum.de. Run it again after a new page
+is added. `llms.txt` lists the app and the guides for assistants; `llms-full.txt` carries every guide as plain text.
+A guide can carry its own dates in its head (`published`, `modified`, `stand`); without them `UPDATED` applies.

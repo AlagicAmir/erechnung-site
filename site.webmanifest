@@ -1,6 +1,6 @@
 {
- "name": "E-Rechnung: ZUGFeRD XRechnung",
- "short_name": "E-Rechnung",
+ "name": "Nettum: E-Rechnung ZUGFeRD",
+ "short_name": "Nettum",
  "lang": "de",
  "start_url": "/",
  "display": "browser",

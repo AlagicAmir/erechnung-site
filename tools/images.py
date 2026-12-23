@@ -70,12 +70,12 @@ def main():
     m = Image.new("L", ic.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, 230, 230], 52, fill=255)
     og.paste(ic, (90, 200), m)
     d = ImageDraw.Draw(og)
-    d.text((370, 190), "E-Rechnung", font=ImageFont.truetype(str(FONT), 104), fill="white")
+    d.text((370, 190), "Nettum", font=ImageFont.truetype(str(FONT), 104), fill="white")
     d.rounded_rectangle([376, 328, 476, 337], 4, fill=STAMP)
     med = ImageFont.truetype(str(APP / "tools/fonts/Roboto-Medium.ttf"), 40)
     reg = ImageFont.truetype(str(APP / "tools/fonts/Roboto-Regular.ttf"), 40)
-    d.text((372, 362), "ZUGFeRD und XRechnung", font=med, fill=SOFT)
-    d.text((372, 414), "schreiben und prüfen am iPhone", font=reg, fill=SOFT)
+    d.text((372, 362), "E-Rechnung: ZUGFeRD und XRechnung", font=med, fill=SOFT)
+    d.text((372, 414), "schreiben und prüfen, am Handy und am Mac", font=reg, fill=SOFT)
     og.save(A / "og.png", optimize=True)
     # the heading font, Latin letters and the signs the pages use
     from fontTools import subset

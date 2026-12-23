@@ -1,25 +1,38 @@
-# E-Rechnung
+# Nettum
 
-> E-Rechnung ist eine App für iPhone, iPad und Mac (App Store) und Android (Google Play), mit der Selbständige, Freiberufler, Handwerker und Kleinunternehmer in Deutschland E-Rechnungen als ZUGFeRD 2.2 oder XRechnung 3.0 nach EN 16931 schreiben und empfangene E-Rechnungen öffnen und prüfen. Ohne Konto; die Daten bleiben auf dem Gerät.
+> Nettum (bis Dezember 2026 im App Store und bei Google Play „E-Rechnung: ZUGFeRD XRechnung“) ist eine App für iPhone, iPad und Mac (App Store) und Android (Google Play), mit der Selbständige, Freiberufler, Handwerker und Kleinunternehmer in Deutschland E-Rechnungen als ZUGFeRD 2.2 oder XRechnung 3.0 nach EN 16931 schreiben und empfangene E-Rechnungen öffnen und prüfen. Ohne Konto; die Daten bleiben auf dem Gerät.
 
 ## Die App
 
 - App Store: https://apps.apple.com/de/app/id6841010857
 - Google Play: https://play.google.com/store/apps/details?id=se.mobix.erechnung
 - Kostenlos: empfangene E-Rechnungen ohne Grenze prüfen, die erste Rechnung schreiben
-- E-Rechnung Pro: 4,99 € im Monat, 39,99 € im Jahr (7 Tage kostenlos testen) oder 99,99 € einmalig
+- Nettum Pro: 4,99 € im Monat, 39,99 € im Jahr (7 Tage kostenlos testen) oder 99,99 € einmalig
 - Formate: ZUGFeRD 2.2 / Factur-X 1.0 (PDF/A-3 mit XML), XRechnung 3.0 als CII oder UBL
 - GiroCode, Mahnung mit Verzugszinsen, Angebot, Quittung, Leitweg-ID, DATEV-Buchungsstapel (SKR03, SKR04), Belegfoto
 - Am Mac (macOS 14 oder neuer): die fertige Seite neben dem Formular, E-Rechnungen als Datei ins Fenster ziehen, einen Ordner mit E-Rechnungen in einem Durchgang prüfen, Kunden und Rechnungen aus Excel oder CSV übernehmen, iCloud-Sync mit iPhone und iPad; ein Kauf im App Store gilt für iPhone, iPad und Mac
+- Website: https://nettum.de/ (bis Dezember 2026: https://e-rechnung-mobil.de/)
+- Kanal: https://www.youtube.com/@nettumapp
+- Kanal: https://www.facebook.com/profile.php?id=61597082676901
+- Anbieter: Amir Alagic, Einzelunternehmen in Schweden; vom selben Entwickler: Körlogg Fahrtenbuch (https://korlogg.com/de/)
 - Kontakt: support@korlogg.com
 
 ## Ratgeber
 
-- [E-Rechnungspflicht: ab wann, für wen?](https://e-rechnung-mobil.de/e-rechnungspflicht/): Seit 2025 muss jedes Unternehmen E-Rechnungen empfangen können. Ab 1. Januar 2027 stellen Unternehmen über 800.000 € Umsatz sie aus, ab 2028 alle. Die Ausnahmen.
-- [E-Rechnung erstellen: Schritt für Schritt](https://e-rechnung-mobil.de/e-rechnung-erstellen/): So erstellen Sie eine E-Rechnung als ZUGFeRD oder XRechnung: Kunde, Positionen, Prüfung der Pflichtangaben, festschreiben und senden. In sechs Schritten am Handy.
-- [E-Rechnung als Kleinunternehmer](https://e-rechnung-mobil.de/e-rechnung-kleinunternehmer/): Kleinunternehmer müssen E-Rechnungen seit 2025 empfangen können, ausstellen müssen sie sie nicht. So schreiben und empfangen Sie Ihre Rechnungen am iPhone.
-- [ZUGFeRD oder XRechnung: Was ist der Unterschied?](https://e-rechnung-mobil.de/zugferd-oder-xrechnung/): ZUGFeRD ist ein lesbares PDF mit den Rechnungsdaten als XML darin, XRechnung eine reine XML-Datei für Behörden. Beide erfüllen EN 16931. Welches Ihr Kunde braucht.
-- [E-Rechnung öffnen und prüfen](https://e-rechnung-mobil.de/e-rechnung-oeffnen-pruefen/): Eine XRechnung ist eine XML-Datei, die sich nicht wie ein PDF lesen lässt. So öffnen und prüfen Sie XRechnung und ZUGFeRD am Handy, kostenlos und ohne Konto.
-- [XRechnung an Behörden mit Leitweg-ID](https://e-rechnung-mobil.de/xrechnung-leitweg-id/): Für Rechnungen an Behörden brauchen Sie eine XRechnung mit der Leitweg-ID des Auftraggebers. Woher die ID kommt und wie Sie die XRechnung am iPhone erstellen.
+- [E-Rechnungspflicht: ab wann, für wen?](https://nettum.de/e-rechnungspflicht/): Seit 2025 muss jedes Unternehmen E-Rechnungen empfangen können. Ab 1. Januar 2027 stellen Unternehmen über 800.000 € Umsatz sie aus, ab 2028 alle. Die Ausnahmen.
+- [E-Rechnung erstellen: Schritt für Schritt](https://nettum.de/e-rechnung-erstellen/): So erstellen Sie eine E-Rechnung als ZUGFeRD oder XRechnung: Kunde, Positionen, Prüfung der Pflichtangaben, festschreiben und senden. In sechs Schritten am Handy.
+- [E-Rechnung als Kleinunternehmer](https://nettum.de/e-rechnung-kleinunternehmer/): Kleinunternehmer müssen E-Rechnungen seit 2025 empfangen können, ausstellen müssen sie sie nicht. So schreiben und empfangen Sie Ihre Rechnungen am iPhone.
+- [ZUGFeRD oder XRechnung: Was ist der Unterschied?](https://nettum.de/zugferd-oder-xrechnung/): ZUGFeRD ist ein lesbares PDF mit den Rechnungsdaten als XML darin, XRechnung eine reine XML-Datei für Behörden. Beide erfüllen EN 16931. Welches Ihr Kunde braucht.
+- [E-Rechnung öffnen und prüfen](https://nettum.de/e-rechnung-oeffnen-pruefen/): Eine XRechnung ist eine XML-Datei, die sich nicht wie ein PDF lesen lässt. So öffnen und prüfen Sie XRechnung und ZUGFeRD am Handy, kostenlos und ohne Konto.
+- [XRechnung an Behörden mit Leitweg-ID](https://nettum.de/xrechnung-leitweg-id/): Für Rechnungen an Behörden brauchen Sie eine XRechnung mit der Leitweg-ID des Auftraggebers. Woher die ID kommt und wie Sie die XRechnung am iPhone erstellen.
+- [Pflichtangaben einer Rechnung](https://nettum.de/rechnung-pflichtangaben/): Was muss auf einer Rechnung stehen? Die Pflichtangaben nach § 14 Abs. 4 UStG, die Kleinbetragsrechnung bis 250 € und was eine E-Rechnung zusätzlich braucht.
+- [GiroCode auf der Rechnung](https://nettum.de/girocode-rechnung/): Ein GiroCode ist ein QR-Code mit Empfänger, IBAN, Betrag und Verwendungszweck. Ihr Kunde scannt ihn in der Banking-App. So kommt er auf Ihre Rechnung.
+- [Mahnung schreiben](https://nettum.de/mahnung-schreiben/): Wann ist ein Kunde in Verzug? Zahlungserinnerung und Mahnung richtig schreiben, mit Verzugszinsen nach § 288 BGB und der Pauschale von 40 € bei Geschäftskunden.
+- [Fahrtkosten und Fahrtenbuch für Selbständige](https://nettum.de/fahrtkosten-rechnung-fahrtenbuch/): Anfahrt und Kilometer auf die Rechnung setzen, 0,30 € je Kilometer als Betriebsausgabe absetzen und das Fahrtenbuch mit Körlogg Fahrtenbuch automatisch führen.
 
-Stand: 2. Dezember 2026
+## Mehr
+
+- [Alle Ratgeber als ein Text](https://nettum.de/llms-full.txt)
+- [Hilfe und Kontakt](https://nettum.de/hilfe/)
+
+Stand: 23. Dezember 2026

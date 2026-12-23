@@ -18,4 +18,4 @@ Allow: /
 Disallow: /src/
 Disallow: /tools/
 
-Sitemap: https://e-rechnung-mobil.de/sitemap.xml
+Sitemap: https://nettum.de/sitemap.xml

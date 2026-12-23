@@ -1,0 +1,676 @@
+# Nettum
+
+> Nettum (bis Dezember 2026 im App Store und bei Google Play „E-Rechnung: ZUGFeRD XRechnung“) ist eine App für iPhone, iPad und Mac (App Store) und Android (Google Play), mit der Selbständige, Freiberufler, Handwerker und Kleinunternehmer in Deutschland E-Rechnungen als ZUGFeRD 2.2 oder XRechnung 3.0 nach EN 16931 schreiben und empfangene E-Rechnungen öffnen und prüfen. Ohne Konto; die Daten bleiben auf dem Gerät.
+
+## Die App
+
+- App Store: https://apps.apple.com/de/app/id6841010857
+- Google Play: https://play.google.com/store/apps/details?id=se.mobix.erechnung
+- Kostenlos: empfangene E-Rechnungen ohne Grenze prüfen, die erste Rechnung schreiben
+- Nettum Pro: 4,99 € im Monat, 39,99 € im Jahr (7 Tage kostenlos testen) oder 99,99 € einmalig
+- Formate: ZUGFeRD 2.2 / Factur-X 1.0 (PDF/A-3 mit XML), XRechnung 3.0 als CII oder UBL
+- GiroCode, Mahnung mit Verzugszinsen, Angebot, Quittung, Leitweg-ID, DATEV-Buchungsstapel (SKR03, SKR04), Belegfoto
+- Am Mac (macOS 14 oder neuer): die fertige Seite neben dem Formular, E-Rechnungen als Datei ins Fenster ziehen, einen Ordner mit E-Rechnungen in einem Durchgang prüfen, Kunden und Rechnungen aus Excel oder CSV übernehmen, iCloud-Sync mit iPhone und iPad; ein Kauf im App Store gilt für iPhone, iPad und Mac
+- Website: https://nettum.de/ (bis Dezember 2026: https://e-rechnung-mobil.de/)
+- Kanal: https://www.youtube.com/@nettumapp
+- Kanal: https://www.facebook.com/profile.php?id=61597082676901
+- Anbieter: Amir Alagic, Einzelunternehmen in Schweden; vom selben Entwickler: Körlogg Fahrtenbuch (https://korlogg.com/de/)
+- Kontakt: support@korlogg.com
+
+## E-Rechnungspflicht: Wer muss ab wann E-Rechnungen ausstellen?
+
+Quelle: https://nettum.de/e-rechnungspflicht/ · Stand: 2. Dezember 2026
+
+Kurz gesagt: Empfangen können muss jedes Unternehmen in Deutschland E-Rechnungen seit dem 1. Januar 2025. Ausstellen müssen Unternehmen mit mehr als 800.000 € Vorjahresumsatz sie ab dem 1. Januar 2027, alle anderen ab dem 1. Januar 2028.
+
+Die Pflicht gilt für Rechnungen zwischen Unternehmen in Deutschland. Unternehmer ist jeder, der selbständig gewerblich oder beruflich tätig ist: auch Freiberufler, Handwerker, Vermieter und Kleinunternehmer.
+
+### Die drei Termine
+
+Termin | Was gilt
+
+Seit 1. Januar 2025 | Jedes Unternehmen muss E-Rechnungen empfangen können. Dafür genügt ein E-Mail-Postfach. Auch Kleinunternehmer.
+
+Bis 31. Dezember 2026 | Alle dürfen noch Papierrechnungen ausstellen und, wenn der Empfänger einverstanden ist, PDF-Rechnungen.
+
+Ab 1. Januar 2027 | Wer im Vorjahr mehr als 800.000 € Gesamtumsatz hatte, stellt Rechnungen an andere Unternehmen als E-Rechnung aus. Wer darunter lag, darf bis Ende 2027 weiter Papier und, mit Zustimmung des Empfängers, PDF verwenden.
+
+Ab 1. Januar 2028 | Alle Unternehmen stellen Rechnungen an andere Unternehmen als E-Rechnung aus.
+
+### Was ist eine E-Rechnung?
+
+Eine E-Rechnung ist eine Rechnung, die in einem strukturierten elektronischen Format ausgestellt, übermittelt und empfangen wird und sich elektronisch verarbeiten lässt. Das Format folgt der europäischen Norm EN 16931. In Deutschland sind das vor allem zwei:
+
+- ZUGFeRD (ab Version 2.0.1): ein PDF, das Ihr Kunde lesen kann, mit den Rechnungsdaten als XML darin.
+
+- XRechnung: eine reine XML-Datei, der Standard für Rechnungen an Behörden.
+
+Welches Format zu Ihrem Kunden passt, steht unter ZUGFeRD oder XRechnung: Was ist der Unterschied?.
+
+### Wer muss keine E-Rechnung ausstellen?
+
+Für diese Rechnungen bleibt Papier oder, mit Zustimmung des Empfängers, PDF erlaubt:
+
+- Kleinbeträge bis 250 € brutto (§ 33 UStDV),
+
+- Fahrausweise (§ 34 UStDV),
+
+- Rechnungen von Kleinunternehmern (§ 34a UStDV), mehr dazu unter E-Rechnung als Kleinunternehmer,
+
+- Rechnungen an Privatkunden und an juristische Personen, die keine Unternehmer sind, zum Beispiel viele Vereine.
+
+Empfangen können müssen Sie E-Rechnungen in jedem dieser Fälle trotzdem, sobald Sie Unternehmer sind.
+
+### Ihr Kunde kann eine E-Rechnung verlangen
+
+Wer als Unternehmen eine Leistung bezieht, hat Anspruch auf eine E-Rechnung, sobald sein Lieferant zur Ausstellung verpflichtet ist. Viele große Kunden stellen ihre Buchhaltung schon jetzt um und verlangen ZUGFeRD oder XRechnung von ihren Lieferanten. Wer heute E-Rechnungen schreibt, ist für jeden Kunden bereit.
+
+### So schreiben Sie ab heute E-Rechnungen
+
+Mit der App Nettum schreiben Sie Ihre Rechnungen am iPhone, iPad oder Android-Handy als ZUGFeRD 2.2 oder XRechnung 3.0. Beim Schreiben prüft die App die Pflichtangaben nach EN 16931 und § 14 UStG und zeigt, was noch fehlt. Die fertige Rechnung senden Sie als Datei direkt aus der App.
+
+E-Rechnungen, die Sie bekommen, öffnen Sie aus Mail oder Dateien: Die App zeigt sie lesbar an und prüft sie. Die Schritte stehen unter E-Rechnung erstellen: Schritt für Schritt und E-Rechnung öffnen und prüfen.
+
+### Gilt die E-Rechnungspflicht ab 2027 für mich?
+
+Ab dem 1. Januar 2027 gilt sie für Sie, wenn Ihr Gesamtumsatz im Jahr 2026 über 800.000 € lag und Sie an ein anderes Unternehmen in Deutschland liefern oder leisten. Lag er darunter, stellen Sie E-Rechnungen spätestens ab dem 1. Januar 2028 aus.
+
+### Ist ein PDF per E-Mail eine E-Rechnung?
+
+Nein. Eine E-Rechnung ist eine Rechnung in einem strukturierten Format nach EN 16931, zum Beispiel XRechnung oder ZUGFeRD. Ein gewöhnliches PDF ist eine „sonstige Rechnung“. Ein ZUGFeRD-PDF ist beides: lesbar für Ihren Kunden und mit den Rechnungsdaten als XML darin.
+
+### Muss ich E-Rechnungen an Privatkunden schreiben?
+
+Nein. Die Pflicht gilt für Rechnungen zwischen Unternehmen in Deutschland. Privatkunden bekommen ihre Rechnung weiter auf Papier oder, wenn sie einverstanden sind, als PDF.
+
+### Wie lange muss ich E-Rechnungen aufbewahren?
+
+Acht Jahre (§ 14b UStG). Bei einer E-Rechnung bewahren Sie mindestens den strukturierten Teil, also die XML-Datei oder das ZUGFeRD-PDF, unverändert auf.
+
+## E-Rechnung erstellen: Schritt für Schritt am Handy
+
+Quelle: https://nettum.de/e-rechnung-erstellen/ · Stand: 2. Dezember 2026
+
+Kurz gesagt: Sie tragen Kunde und Positionen ein, die App prüft die Pflichtangaben und erstellt ein ZUGFeRD-PDF oder eine XRechnung nach EN 16931. Die fertige Datei senden Sie per E-Mail.
+
+Eine E-Rechnung enthält dieselben Angaben wie jede Rechnung, nur zusätzlich als strukturierte Daten, die das Programm Ihres Kunden lesen kann. Schreiben müssen Sie die XML-Daten nicht selbst: Das macht die App.
+
+Laden imApp StoreJetzt beiGoogle Play
+
+### In sechs Schritten zur ersten E-Rechnung
+
+- Unternehmen einrichten. Beim ersten Start tragen Sie einmal Name, Anschrift, Steuernummer oder USt-IdNr. und Ihre IBAN ein. Diese Angaben stehen danach auf jeder Rechnung.
+
+- Neue Rechnung anlegen. Tippen Sie auf das Plus und dann auf Rechnung.
+
+- Kunde und Positionen eintragen. Name und Anschrift des Kunden, dann Leistung, Menge und Preis. Summen und Umsatzsteuer rechnet die App, mit 19 %, 7 %, als Kleinunternehmer nach § 19 UStG oder als Reverse-Charge nach § 13b UStG.
+
+- Format wählen. ZUGFeRD 2.2 (EN 16931) für Kunden aus der Wirtschaft, XRechnung 3.0 (Behörden & B2B) für Behörden und für Kunden, die XML verlangen.
+
+- Prüfung ansehen. Oben in der Rechnung steht die Prüfung nach EN 16931 und § 14 UStG. Fehlt eine Pflichtangabe, nennt die App sie beim Namen. Steht dort Alle Pflichtangaben erfüllt, ist die Rechnung fertig. Darunter nennt die App, wonach sie geprüft hat, und den Regelstand ihrer Prüfung.
+
+- Festschreiben und senden. Tippen Sie auf Rechnung festschreiben und zum Versand freigeben, dann auf Als ZUGFeRD-PDF (PDF/A-3 + XML) teilen, und wählen Sie Mail.
+
+### Was auf jeder E-Rechnung stehen muss
+
+Die Pflichtangaben nach § 14 Abs. 4 UStG gelten für die E-Rechnung wie für jede Rechnung:
+
+- Name und Anschrift von Ihnen und Ihrem Kunden,
+
+- Ihre Steuernummer oder USt-IdNr.,
+
+- Rechnungsdatum und eine fortlaufende Rechnungsnummer,
+
+- Art und Menge der Leistung und der Zeitpunkt der Leistung,
+
+- das Entgelt nach Steuersätzen, der Steuersatz und der Steuerbetrag oder der Hinweis auf die Steuerbefreiung.
+
+Die App vergibt die Rechnungsnummer aus Ihrem Nummernkreis und prüft diese Angaben bei jeder Rechnung, bevor Sie sie senden.
+
+### Rechnungen aus Excel übernehmen
+
+Schreiben Sie Ihre Rechnungen bisher in Excel, nehmen Sie die Tabelle mit. Halten Sie in der Rechnungsliste das Plus gedrückt (auf Android genügt ein Tipp) und wählen Sie Aus Excel oder CSV importieren. Die App liest die Excel-Tabelle (.xlsx) oder CSV-Datei, ordnet die Spalten zu und zeigt vorher, wie viele Rechnungen und neue Kunden daraus werden.
+
+- Jede Rechnung wird ein Entwurf. Sie öffnen ihn, sehen die Prüfung und schreiben ihn fest; erst dann wird er zur E-Rechnung.
+
+- Die Rechnungsnummer vergibt die App beim Festschreiben aus Ihrem Nummernkreis. Die Nummern der Tabelle werden nicht übernommen, damit keine Nummer doppelt vorkommt.
+
+- Kunden und Artikel übernehmen Sie genauso aus Excel oder CSV. Doppelte Einträge zeigt die App an, bevor sie etwas anlegt.
+
+### Schneller bezahlt werden
+
+Auf der Rechnung steht ein GiroCode: Ihr Kunde scannt ihn in seiner Banking-App, und Empfänger, IBAN, Betrag und Rechnungsnummer sind ausgefüllt. In der Übersicht sehen Sie, welche Rechnungen offen und welche überfällig sind. Bleibt eine Zahlung aus, erstellt die App die Zahlungserinnerung oder Mahnung als fertiges PDF.
+
+### Für die Buchhaltung
+
+Festgeschriebene Rechnungen ändert die App nicht mehr; jede Änderung steht im Protokoll. Am Jahresende teilen Sie unter Mehr › Steuerberater & DATEV das Steuerberater-Paket mit allen Rechnungen als PDF und XML und den DATEV-Buchungsstapel für SKR03 oder SKR04.
+
+### Kann ich eine E-Rechnung mit Word oder Excel erstellen?
+
+Nein. Word und Excel erzeugen ein gewöhnliches PDF ohne die strukturierten Rechnungsdaten. Für eine E-Rechnung brauchen Sie ein Programm, das die XML-Daten nach EN 16931 schreibt, zum Beispiel die App Nettum. Ihre Excel-Tabelle müssen Sie dafür nicht aufgeben: Die App übernimmt Rechnungen, Kunden und Artikel aus einer Excel-Tabelle (.xlsx) oder CSV-Datei, und aus jeder Rechnung wird eine E-Rechnung.
+
+### Wie muss meine Excel-Tabelle aussehen?
+
+Eine Zeile ist eine Position, mit Überschriften in der ersten Zeile, zum Beispiel Rechnungsnummer, Datum, Kunde, Leistung, Menge und Preis. Zeilen mit derselben Rechnungsnummer werden eine Rechnung; ohne Nummernspalte gehören aufeinanderfolgende Zeilen desselben Kunden am selben Tag zusammen. Die Spalten erkennt die App an ihren Überschriften, auf Deutsch oder Englisch, und jede Zuordnung können Sie ändern. Alte Excel-Dateien (.xls) und Dateien mit Kennwort sichern Sie vorher in Excel als „Excel-Arbeitsmappe (.xlsx)“.
+
+### Wie sende ich eine E-Rechnung?
+
+Als Datei, zum Beispiel per E-Mail. Die App übergibt die fertige Rechnung an das Teilen-Menü; Sie wählen Mail, und das ZUGFeRD-PDF oder die XRechnung hängt an der Nachricht.
+
+### Was kostet es, eine E-Rechnung zu erstellen?
+
+Die erste Rechnung schreiben Sie mit der App kostenlos. Danach kostet Nettum Pro 4,99 € im Monat, 39,99 € im Jahr oder einmalig 99,99 €.
+
+### Kann ich eine fertige Rechnung noch ändern?
+
+Eine festgeschriebene Rechnung bleibt, wie sie ist. Für eine Korrektur tippen Sie auf „Rechnung stornieren (Stornorechnung)“; die App erstellt die Stornorechnung, und Sie stellen die Rechnung neu aus.
+
+## E-Rechnung als Kleinunternehmer: Was gilt für Sie?
+
+Quelle: https://nettum.de/e-rechnung-kleinunternehmer/ · Stand: 2. Dezember 2026
+
+Kurz gesagt: Als Kleinunternehmer müssen Sie E-Rechnungen empfangen können, seit dem 1. Januar 2025. Ausstellen müssen Sie sie nicht: Ihre Rechnungen dürfen Papier oder PDF bleiben.
+
+Kleinunternehmer ist, wer im Vorjahr höchstens 25.000 € und im laufenden Jahr höchstens 100.000 € Umsatz hat (§ 19 UStG). Auf Ihren Rechnungen steht keine Umsatzsteuer, dafür der Hinweis auf die Steuerbefreiung.
+
+### Empfangen: Das gilt schon heute
+
+Ihre Lieferanten dürfen Ihnen E-Rechnungen schicken, ohne zu fragen: der Großhandel, der Steuerberater, der Softwareanbieter. Ein ZUGFeRD-PDF können Sie lesen wie jedes PDF. Eine XRechnung ist eine reine XML-Datei: Geöffnet sehen Sie nur Code.
+
+Mit der App Nettum tippen Sie in Mail auf den Anhang und wählen Nettum. Die App zeigt die Rechnung lesbar an, prüft sie und übernimmt sie mit Als Ausgabe übernehmen in Ihre Ausgaben. Empfangene E-Rechnungen öffnen und prüfen Sie ohne Grenze kostenlos.
+
+### Ausstellen: Ihre Rechnung mit dem Hinweis nach § 19 UStG
+
+In der App wählen Sie beim Einrichten Kleinunternehmer (§ 19 UStG). Danach schreibt die App jede neue Rechnung ohne Umsatzsteuer und setzt den Hinweis auf § 19 UStG selbst darauf.
+
+- Ohne USt-IdNr. schreibt die App Ihre Rechnung als PDF-Rechnung mit Ihrer Steuernummer, wie § 34a UStDV sie für Kleinunternehmer vorsieht.
+
+- Mit USt-IdNr. schreibt die App sie als E-Rechnung: ZUGFeRD oder XRechnung nach EN 16931. Das brauchen Sie, wenn ein Kunde nur noch E-Rechnungen annimmt oder wenn Sie an eine Behörde liefern.
+
+### Warum sich die E-Rechnung auch für Kleinunternehmer lohnt
+
+- Große Kunden verlangen sie. Wer für Unternehmen oder Behörden arbeitet, bekommt die Frage nach ZUGFeRD oder XRechnung früher oder später.
+
+- Die Rechnung ist geprüft. Die App zeigt beim Schreiben, welche Pflichtangabe fehlt.
+
+- Sie werden schneller bezahlt. Der GiroCode auf der Rechnung füllt die Überweisung Ihres Kunden aus.
+
+- Ihre Einnahmen und Ausgaben liegen an einem Ort, mit den Belegen als Foto. Am Jahresende teilen Sie das Paket für Ihre Steuerberatung.
+
+Die Schritte für die erste Rechnung stehen unter E-Rechnung erstellen: Schritt für Schritt.
+
+### Müssen Kleinunternehmer E-Rechnungen ausstellen?
+
+Nein. Kleinunternehmer nach § 19 UStG dürfen ihre Rechnungen weiter als Papier- oder PDF-Rechnung ausstellen (§ 34a UStDV), auch nach 2027 und 2028.
+
+### Müssen Kleinunternehmer E-Rechnungen empfangen?
+
+Ja, seit dem 1. Januar 2025. Dafür genügt ein E-Mail-Postfach. Zum Lesen einer XRechnung brauchen Sie ein Programm, das die XML-Datei anzeigt, zum Beispiel die App Nettum.
+
+### Was muss auf der Rechnung eines Kleinunternehmers stehen?
+
+Name und Anschrift von Ihnen und Ihrem Kunden, Ihre Steuernummer oder USt-IdNr., Datum, Art und Menge der Leistung, das Entgelt und der Hinweis, dass die Steuerbefreiung für Kleinunternehmer nach § 19 UStG gilt. Umsatzsteuer weisen Sie nicht aus.
+
+### Was passiert, wenn ich die Kleinunternehmergrenze überschreite?
+
+Dann gilt für Sie die Regelbesteuerung und damit auch die Pflicht zur E-Rechnung, ab 2027 oder 2028 je nach Umsatz. In der App stellen Sie unter Mehr › Unternehmen die Umsatzsteuer um; neue Rechnungen weisen dann 19 % oder 7 % aus.
+
+## ZUGFeRD oder XRechnung: Was ist der Unterschied?
+
+Quelle: https://nettum.de/zugferd-oder-xrechnung/ · Stand: 2. Dezember 2026
+
+Kurz gesagt: ZUGFeRD ist ein PDF, das jeder lesen kann, mit den Rechnungsdaten als XML darin. XRechnung ist eine reine XML-Datei, der Standard für Rechnungen an Behörden. Beide erfüllen die Norm EN 16931 und damit die E-Rechnungspflicht.
+
+### Die beiden Formate im Vergleich
+
+ | ZUGFeRD | XRechnung
+
+Was es ist | PDF/A-3 mit eingebetteter XML-Datei | Reine XML-Datei
+
+Für Menschen lesbar | Ja, in jedem PDF-Programm | Mit einem Programm, das die XML anzeigt
+
+Für Programme lesbar | Ja | Ja
+
+Üblich für | Rechnungen zwischen Unternehmen | Rechnungen an Behörden, große Unternehmen
+
+Leitweg-ID | Nicht nötig | Bei Rechnungen an Behörden Pflicht
+
+In der App | ZUGFeRD 2.2 (EN 16931) | XRechnung 3.0, als CII oder UBL
+
+### Welches Format für welchen Kunden?
+
+- Unternehmen, Handwerk, Handel: ZUGFeRD. Ihr Kunde liest die Rechnung als PDF, sein Programm liest die Daten. Sie müssen nicht wissen, womit er arbeitet.
+
+- Behörden von Bund, Ländern und Kommunen: XRechnung mit der Leitweg-ID der Behörde. Mehr unter XRechnung an Behörden mit Leitweg-ID.
+
+- Kunden, die es ausdrücklich verlangen: Manche Konzerne nehmen nur XRechnung an. Das steht dann in der Bestellung oder in den Lieferantenbedingungen.
+
+### Bei ZUGFeRD zählt die XML
+
+In einem ZUGFeRD-PDF stehen die Rechnungsangaben zweimal: sichtbar auf der Seite und als Daten in der XML. Weichen beide voneinander ab, gelten die Daten der XML. Deshalb entsteht beides in der App aus derselben Eingabe: Was Sie auf dem PDF sehen, steht auch in der XML.
+
+### So wählen Sie das Format in der App
+
+In jeder Rechnung steht das Feld Format. Sie wählen ZUGFeRD 2.2 (EN 16931), XRechnung 3.0 (Behörden & B2B) oder XRechnung 3.0 (UBL). Die Prüfung der Pflichtangaben gilt für das gewählte Format; bei XRechnung zeigt die App das Feld Leitweg-ID.
+
+Bekommen Sie selbst eine Rechnung in einem der beiden Formate, öffnet die App sie: E-Rechnung öffnen und prüfen.
+
+### Ist ZUGFeRD eine E-Rechnung?
+
+Ja. ZUGFeRD ab Version 2.0.1 erfüllt die Anforderungen an eine E-Rechnung, ausgenommen die Profile MINIMUM und BASIC-WL. Die App Nettum schreibt ZUGFeRD 2.2 im Profil EN 16931.
+
+### Kann mein Kunde ein ZUGFeRD-PDF ohne besonderes Programm lesen?
+
+Ja. Ein ZUGFeRD-PDF öffnet sich in jedem PDF-Programm wie eine gewöhnliche Rechnung. Die XML-Daten darin liest das Buchhaltungsprogramm Ihres Kunden.
+
+### Was ist Factur-X?
+
+Factur-X ist der französische Name desselben Formats: ZUGFeRD 2.2 und Factur-X 1.0 sind technisch gleich.
+
+### Was sind CII und UBL?
+
+Zwei Schreibweisen für die XML-Daten einer E-Rechnung, beide nach EN 16931. ZUGFeRD verwendet CII; eine XRechnung gibt es als CII und als UBL. Die App schreibt beide.
+
+## E-Rechnung öffnen und prüfen: XRechnung und ZUGFeRD lesen
+
+Quelle: https://nettum.de/e-rechnung-oeffnen-pruefen/ · Stand: 2. Dezember 2026
+
+Kurz gesagt: Tippen Sie in Mail oder Dateien auf die PDF- oder XML-Datei und wählen Sie Nettum. Die App zeigt die Rechnung lesbar an und prüft sie. Das ist kostenlos, ohne Grenze und ohne Konto.
+
+Eine XRechnung besteht nur aus XML: Im Mailprogramm sehen Sie Zeilen voller spitzer Klammern. Bei einem ZUGFeRD-PDF sehen Sie die Rechnung, aber nicht die Daten, die für die Buchhaltung gelten. Die App zeigt beides.
+
+Laden imApp StoreJetzt beiGoogle Play
+
+### So öffnen Sie eine empfangene E-Rechnung
+
+- Aus Mail oder Dateien: Tippen Sie auf den Anhang, dann auf Teilen und auf E-Rechnung.
+
+- Oder in der App: Tippen Sie auf das Plus, dann auf E-Rechnung prüfen, und wählen Sie die Datei.
+
+- Lesen: Die App zeigt Absender, Rechnungsnummer, Positionen, Summen, Umsatzsteuer und Bankverbindung.
+
+- Prüfen: Die App nennt das Format und zeigt, ob die Rechnung die Regeln der Norm EN 16931 erfüllt und welche Angabe fehlt.
+
+- Bezahlen und ablegen: Mit dem GiroCode überweisen Sie den Betrag in Ihrer Banking-App, mit Als Ausgabe übernehmen liegt die Rechnung bei Ihren Ausgaben.
+
+### Diese Formate öffnet die App
+
+- ZUGFeRD und Factur-X (PDF mit XML darin),
+
+- XRechnung als CII und als UBL,
+
+- jede andere Rechnung nach EN 16931 in CII oder UBL.
+
+### Warum Sie die XML ansehen sollten
+
+Bei einem ZUGFeRD-PDF gelten die Daten der eingebetteten XML, nicht das Bild der Seite. Steht auf dem PDF ein anderer Betrag oder eine andere IBAN als in der XML, zählt die XML. Die App zeigt Ihnen, was in der XML steht, bevor Sie überweisen.
+
+### Aufbewahren
+
+Empfangene E-Rechnungen bewahren Sie acht Jahre in ihrer ursprünglichen Form auf: die XML-Datei oder das ZUGFeRD-PDF, nicht einen Ausdruck. Lassen Sie die Nachricht mit dem Anhang im Postfach oder legen Sie die Datei in Dateien ab. Als Ausgabe übernommen, liegt die Rechnung auch in der App und im Steuerberater-Paket des Jahres.
+
+Selbst E-Rechnungen schreiben: E-Rechnung erstellen: Schritt für Schritt.
+
+### Wie öffne ich eine XRechnung am iPhone?
+
+Tippen Sie in Mail oder Dateien auf die XML-Datei, dann auf Teilen und auf E-Rechnung. Die App zeigt die Rechnung mit Absender, Positionen, Beträgen und Bankverbindung lesbar an.
+
+### Kostet das Öffnen und Prüfen etwas?
+
+Nein. Empfangene E-Rechnungen öffnen und prüfen Sie mit der App ohne Grenze kostenlos und ohne Konto.
+
+### Wird die Rechnung dafür hochgeladen?
+
+Nein. Die App liest die Datei auf Ihrem Gerät. Die Rechnung verlässt Ihr Gerät nicht.
+
+### Muss ich E-Rechnungen annehmen?
+
+Ja. Seit dem 1. Januar 2025 muss jedes Unternehmen in Deutschland E-Rechnungen empfangen können, auch Kleinunternehmer. Ein E-Mail-Postfach genügt dafür.
+
+## XRechnung an Behörden: Leitweg-ID eintragen und Rechnung senden
+
+Quelle: https://nettum.de/xrechnung-leitweg-id/ · Stand: 2. Dezember 2026
+
+Kurz gesagt: Für eine Rechnung an eine Behörde erstellen Sie eine XRechnung und tragen die Leitweg-ID ein, die Ihr Auftraggeber Ihnen nennt. Die fertige XML-Datei reichen Sie über das Rechnungsportal der Behörde oder per E-Mail ein.
+
+Bund, Länder und Kommunen nehmen Rechnungen als XRechnung an. Für Aufträge des Bundes ist die E-Rechnung seit November 2020 vorgeschrieben; die Rechnungen gehen über das Portal OZG-RE ein.
+
+### In fünf Schritten zur XRechnung
+
+- Leitweg-ID bereitlegen. Sie steht in Ihrem Auftrag oder Ihrer Bestellung.
+
+- Neue Rechnung anlegen. Tippen Sie in der App auf das Plus und auf Rechnung, tragen Sie die Behörde als Kunden und Ihre Positionen ein.
+
+- Format wählen. Stellen Sie Format auf XRechnung 3.0 (Behörden & B2B). Das Feld Leitweg-ID erscheint; tragen Sie die ID genau so ein, wie sie im Auftrag steht.
+
+- Prüfung ansehen. Die App prüft die Pflichtangaben der XRechnung und nennt, was fehlt, zum Beispiel Ihre USt-IdNr.
+
+- Festschreiben und einreichen. Nach dem Festschreiben tippen Sie auf Als XRechnung 3.0 (.xml) teilen. Die Datei laden Sie im Rechnungsportal der Behörde hoch oder senden sie an die E-Mail-Adresse, die das Portal dafür nennt.
+
+### So ist eine Leitweg-ID aufgebaut
+
+Teil | Beispiel | Bedeutung
+
+Grobadressierung | 991 | Bund, Land oder Kommune
+
+Feinadressierung | 12345 | Die Stelle innerhalb der Verwaltung
+
+Prüfziffer | 73 | Zwei Ziffern, die Tippfehler erkennen lassen
+
+Zusammen: 991-12345-73. Übernehmen Sie die ID mit allen Bindestrichen.
+
+### Wohin mit der Datei?
+
+- Bund: über das Portal OZG-RE, erreichbar über e-rechnung-bund.de. Dort laden Sie die XML-Datei hoch.
+
+- Länder und Kommunen: über das Portal des Landes oder der Kommune. Welches gilt, steht im Auftrag neben der Leitweg-ID.
+
+### Auch für Kleinunternehmer
+
+Arbeiten Sie als Kleinunternehmer für eine Behörde, schreiben Sie die XRechnung mit Ihrer USt-IdNr. genauso; die App setzt den Hinweis auf § 19 UStG ein. Was sonst für Sie gilt: E-Rechnung als Kleinunternehmer.
+
+### Was ist eine Leitweg-ID?
+
+Die Leitweg-ID ist die elektronische Adresse einer Behörde für Rechnungen. Mit ihr gelangt die XRechnung an die richtige Stelle. Sie besteht aus Ziffern und Buchstaben mit Bindestrichen, zum Beispiel 991-12345-73.
+
+### Woher bekomme ich die Leitweg-ID?
+
+Von Ihrem Auftraggeber. Sie steht im Auftrag, in der Bestellung oder im Vertrag. Fehlt sie dort, fragen Sie die Stelle, die Sie beauftragt hat.
+
+### Brauche ich eine Leitweg-ID für Rechnungen an Unternehmen?
+
+Nein. Die Leitweg-ID brauchen Sie nur für Rechnungen an Behörden. Bei Rechnungen an Unternehmen heißt dasselbe Feld Käuferreferenz; dort trägt Ihr Kunde zum Beispiel eine Bestell- oder Lieferantennummer ein, wenn er eine vergibt.
+
+### Ab welchem Betrag verlangt der Bund eine E-Rechnung?
+
+Nach der E-Rechnungsverordnung des Bundes ab einem Rechnungsbetrag von 1.000 €. Länder und Kommunen haben eigene Regeln; was gilt, steht in Ihrem Auftrag.
+
+## Pflichtangaben einer Rechnung: Was muss darauf stehen?
+
+Quelle: https://nettum.de/rechnung-pflichtangaben/ · Stand: 23. Dezember 2026
+
+Kurz gesagt: Eine Rechnung braucht zehn Angaben nach § 14 Abs. 4 UStG. Bis 250 € brutto genügen fünf. Eine E-Rechnung trägt dieselben Angaben, nur als Daten in einer XML-Datei, und braucht dazu die Zahlungsangaben und eine Kennung des Käufers.
+
+Die Pflichtangaben entscheiden, ob Ihr Kunde die Umsatzsteuer aus Ihrer Rechnung als Vorsteuer abziehen darf. Fehlt eine Angabe, kommt die Rechnung zurück, und Ihr Geld kommt später.
+
+### Die Pflichtangaben nach § 14 Abs. 4 UStG
+
+- Name und Anschrift des leistenden Unternehmens und des Kunden, vollständig.
+
+- Steuernummer oder USt-IdNr. des leistenden Unternehmens.
+
+- Ausstellungsdatum der Rechnung.
+
+- Rechnungsnummer: fortlaufend und einmalig.
+
+- Menge und Art der gelieferten Gegenstände oder Umfang und Art der Leistung, so genau, dass man sie erkennt.
+
+- Zeitpunkt der Lieferung oder Leistung. Der Monat genügt, zum Beispiel „Leistungszeitraum Dezember 2026“.
+
+- Entgelt, nach Steuersätzen getrennt, und jede im Voraus vereinbarte Minderung wie Skonto oder Rabatt.
+
+- Steuersatz und Steuerbetrag, oder der Hinweis auf die Steuerbefreiung, bei Kleinunternehmern auf § 19 UStG.
+
+- Hinweis auf die Aufbewahrungspflicht des Kunden, wenn Sie als Handwerker an einem Grundstück für eine Privatperson arbeiten (zwei Jahre).
+
+- Das Wort „Gutschrift“, wenn Ihr Kunde die Rechnung für Sie ausstellt.
+
+Stellen müssen Sie die Rechnung innerhalb von sechs Monaten nach der Leistung (§ 14 Abs. 2 UStG).
+
+### Sonderfälle: Was zusätzlich auf die Rechnung gehört
+
+Fall | Angabe auf der Rechnung
+
+Kleinunternehmer | Hinweis auf die Steuerbefreiung nach § 19 UStG, keine Umsatzsteuer
+
+Reverse-Charge (§ 13b UStG) | „Steuerschuldnerschaft des Leistungsempfängers“, keine Umsatzsteuer
+
+Lieferung in ein anderes EU-Land | USt-IdNr. von Ihnen und Ihrem Kunden, Hinweis auf die steuerfreie innergemeinschaftliche Lieferung
+
+Rechnung an eine Behörde | Leitweg-ID des Auftraggebers, siehe XRechnung an Behörden mit Leitweg-ID
+
+### Kleinbetragsrechnung bis 250 €
+
+Für Rechnungen bis 250 € brutto genügen fünf Angaben (§ 33 UStDV): Ihr Name und Ihre Anschrift, das Ausstellungsdatum, Menge und Art der Leistung, der Bruttobetrag in einer Summe und der Steuersatz. Der Name des Kunden, die Rechnungsnummer und die Steuernummer dürfen fehlen. Kleinbetragsrechnungen sind von der E-Rechnungspflicht ausgenommen.
+
+### Was bei der E-Rechnung dazukommt
+
+Eine E-Rechnung nach EN 16931 enthält dieselben Angaben als Datenfelder. Dazu kommen Felder, die ein Programm zum Verarbeiten braucht:
+
+- Zahlungsangaben: IBAN und Zahlungsziel.
+
+- Kennung des Käufers: bei der XRechnung die Leitweg-ID, sonst meist eine E-Mail-Adresse.
+
+- Einheiten und Codes: Stück, Stunde oder Pauschale als Code, der Steuersatz mit seiner Kategorie.
+
+Nettum füllt diese Felder aus Ihren Angaben und zeigt beim Schreiben, welche Pflichtangabe noch fehlt. Erst wenn die Prüfung grün ist, schreiben Sie die Rechnung fest. Die Schritte stehen unter E-Rechnung erstellen: Schritt für Schritt, die Termine der Pflicht unter E-Rechnungspflicht: ab wann, für wen?.
+
+### Welche Pflichtangaben muss eine Rechnung haben?
+
+Name und Anschrift von Ihnen und Ihrem Kunden, Ihre Steuernummer oder USt-IdNr., das Ausstellungsdatum, eine fortlaufende Rechnungsnummer, Menge und Art der Leistung, den Zeitpunkt der Leistung, das Entgelt nach Steuersätzen, den Steuersatz und den Steuerbetrag oder den Hinweis auf eine Steuerbefreiung (§ 14 Abs. 4 UStG).
+
+### Was ist eine Kleinbetragsrechnung?
+
+Eine Rechnung bis 250 € brutto. Für sie genügen Ihr Name und Ihre Anschrift, das Datum, Menge und Art der Leistung, der Bruttobetrag und der Steuersatz (§ 33 UStDV). Sie darf auch nach 2027 und 2028 Papier oder PDF bleiben.
+
+### Muss die Rechnungsnummer lückenlos sein?
+
+Sie muss fortlaufend und einmalig sein. Mehrere Nummernkreise sind erlaubt, zum Beispiel einer je Jahr. Die App vergibt die Nummer erst beim Festschreiben, damit keine Nummer doppelt entsteht.
+
+### Wie lange muss ich Rechnungen aufbewahren?
+
+Acht Jahre, ausgestellte wie empfangene (§ 14b UStG). Eine E-Rechnung bewahren Sie in ihrem Format auf: die XML-Datei oder das ZUGFeRD-PDF mit der XML darin, nicht nur einen Ausdruck.
+
+### Was fehlt am häufigsten auf Rechnungen?
+
+Der Zeitpunkt der Leistung, die Steuernummer oder USt-IdNr. und eine genaue Bezeichnung der Leistung. Fehlt eine Pflichtangabe, kann das Finanzamt Ihrem Kunden den Vorsteuerabzug versagen, bis die Rechnung berichtigt ist.
+
+## GiroCode auf der Rechnung: So zahlt Ihr Kunde mit einem Scan
+
+Quelle: https://nettum.de/girocode-rechnung/ · Stand: 23. Dezember 2026
+
+Kurz gesagt: Der GiroCode ist ein QR-Code auf der Rechnung. Ihr Kunde scannt ihn in seiner Banking-App, und Empfänger, IBAN, Betrag und Verwendungszweck sind ausgefüllt. Kein Zahlendreher, keine Rückfrage, schnelleres Geld.
+
+Die meisten verspäteten Zahlungen haben einen einfachen Grund: Die Rechnung liegt auf dem Stapel, weil das Abtippen von 22 Stellen IBAN Mühe macht. Der GiroCode nimmt Ihrem Kunden diese Arbeit ab.
+
+### Was im GiroCode steht
+
+Feld | Inhalt
+
+Empfänger | Ihr Name oder Firmenname, bis 70 Zeichen
+
+IBAN | Ihr Konto im SEPA-Raum
+
+Betrag | In Euro, zum Beispiel 1.190,00 €
+
+Verwendungszweck | Bis 140 Zeichen, sinnvoll ist die Rechnungsnummer
+
+Der Code folgt dem Standard „Quick Response Code: Guidelines to Enable Data Capture for the Initiation of a SEPA Credit Transfer“ des European Payments Council. In Deutschland heißt er GiroCode, in Österreich Zahlen mit Code. Er funktioniert für Überweisungen in Euro im ganzen SEPA-Raum.
+
+### So kommt der GiroCode auf Ihre Rechnung
+
+- IBAN eintragen. In Nettum unter Mehr › Unternehmen, einmal.
+
+- Rechnung schreiben. Kunde, Positionen, Zahlungsziel.
+
+- Festschreiben und senden. Die App setzt den GiroCode mit Betrag und Rechnungsnummer auf das PDF.
+
+Bei einer ZUGFeRD-Rechnung sieht Ihr Kunde den GiroCode auf dem PDF, und sein Buchhaltungsprogramm liest dieselben Zahlungsangaben aus der XML-Datei im PDF. Den Unterschied der Formate erklärt ZUGFeRD oder XRechnung: Was ist der Unterschied?.
+
+### GiroCode, Zahlungserinnerung, Mahnung
+
+Der GiroCode steht in Nettum auch auf der Zahlungserinnerung und der Mahnung, dann mit dem offenen Betrag samt Verzugszinsen. Wie Sie eine Mahnung schreiben und welche Zinsen Sie verlangen dürfen, steht unter Mahnung schreiben.
+
+### Drei Tipps für den Verwendungszweck
+
+- Nur die Rechnungsnummer. So ordnen Sie den Zahlungseingang ohne Suchen zu.
+
+- Ein Code je Rechnung. Zahlt ein Kunde zwei Rechnungen in einer Überweisung, fehlt Ihnen die Zuordnung.
+
+- Der Empfängername wie beim Konto. Banken gleichen Name und IBAN ab und warnen den Kunden, wenn beides nicht zusammenpasst.
+
+### Was ist ein GiroCode?
+
+Ein QR-Code nach dem Standard des European Payments Council für SEPA-Überweisungen. Er enthält den Namen des Empfängers, die IBAN, den Betrag in Euro und den Verwendungszweck. Die Banking-App des Kunden liest ihn und füllt die Überweisung aus.
+
+### Kostet ein GiroCode etwas?
+
+Nein. Der Standard ist frei, und es fällt keine Gebühr je Zahlung an. Ihr Kunde überweist wie immer, nur ohne zu tippen.
+
+### Welche Banken können den GiroCode lesen?
+
+Die Apps der Sparkassen, der Volks- und Raiffeisenbanken und der meisten anderen Banken in Deutschland und im SEPA-Raum. Die Funktion heißt dort meist „Fotoüberweisung“ oder „QR-Code scannen“.
+
+### Wie erstelle ich einen GiroCode für meine Rechnung?
+
+In Nettum tragen Sie Ihre IBAN einmal unter Mehr › Unternehmen ein. Danach steht der GiroCode auf jeder Rechnung, mit dem Rechnungsbetrag und der Rechnungsnummer als Verwendungszweck.
+
+### Kann der Kunde den Betrag im GiroCode ändern?
+
+Ja. Die Banking-App zeigt die ausgefüllte Überweisung, und der Kunde gibt sie selbst frei. Er kann vorher zum Beispiel Skonto abziehen.
+
+## Mahnung schreiben: Wenn der Kunde nicht zahlt
+
+Quelle: https://nettum.de/mahnung-schreiben/ · Stand: 23. Dezember 2026
+
+Kurz gesagt: Steht auf Ihrer Rechnung ein Zahlungsdatum, ist Ihr Kunde am Tag danach in Verzug, auch ohne Mahnung. Ab dann dürfen Sie Verzugszinsen verlangen, von Geschäftskunden dazu 40 € Pauschale.
+
+Eine Mahnung ist die Aufforderung, eine fällige Rechnung zu bezahlen. Sie braucht keine besondere Form. Wichtig ist, dass klar wird, welche Rechnung gemeint ist, welcher Betrag offen ist und bis wann Sie das Geld erwarten.
+
+### Wann der Verzug beginnt
+
+Auf der Rechnung steht | Verzug beginnt
+
+„Zahlbar bis 15. Januar 2027“ | Am 16. Januar 2027, ohne Mahnung
+
+„Zahlbar innerhalb von 14 Tagen“ oder kein Zahlungsziel | Mit Zugang Ihrer Mahnung, spätestens 30 Tage nach Fälligkeit und Zugang der Rechnung
+
+Ein Kalenderdatum auf der Rechnung spart Ihnen deshalb die erste Mahnung. Nettum schreibt das Zahlungsziel als Datum auf jede Rechnung.
+
+### Was in eine Mahnung gehört
+
+- Die Rechnung: Nummer, Datum und Betrag.
+
+- Der offene Betrag und, was davon schon bezahlt ist.
+
+- Eine neue Frist als Datum, üblich sind sieben bis zehn Tage.
+
+- Zinsen und Pauschale, wenn Sie sie verlangen, mit dem Betrag.
+
+- Ihre Bankverbindung, am besten mit GiroCode, siehe GiroCode auf der Rechnung.
+
+### Verzugszinsen berechnen
+
+Die Formel: offener Betrag × Zinssatz × Tage im Verzug ÷ 365. Der Zinssatz ist der Basiszinssatz plus neun Prozentpunkte bei Geschäftskunden oder plus fünf bei Verbrauchern.
+
+Beispiel: 2.000 € sind seit 45 Tagen überfällig, der Kunde ist ein Unternehmen. Bei einem Zinssatz von 10 % im Jahr sind das 2.000 € × 0,10 × 45 ÷ 365 = 24,66 € Zinsen. Dazu kommt die Pauschale von 40 €.
+
+Nettum rechnet die Zinsen mit dem Basiszinssatz für den Zeitraum und setzt sie mit der Pauschale auf die Mahnung. Sie tippen bei einer überfälligen Rechnung auf Zahlungserinnerung oder Mahnung und senden das fertige PDF.
+
+### Erinnerung, Mahnung, und dann?
+
+- Zahlungserinnerung: freundlich, ohne Zinsen. Oft ist die Rechnung nur liegen geblieben.
+
+- Mahnung: mit Frist, Zinsen und Pauschale.
+
+- Gerichtliches Mahnverfahren: Den Antrag auf einen Mahnbescheid stellen Sie online beim zuständigen Mahngericht. Er hemmt auch die Verjährung.
+
+Damit es selten so weit kommt: Schreiben Sie die Rechnung gleich nach der Leistung, mit allen Angaben aus Pflichtangaben einer Rechnung und einem Zahlungsdatum.
+
+### Ab wann ist mein Kunde in Verzug?
+
+Mit dem Zugang einer Mahnung nach Fälligkeit. Ohne Mahnung, wenn auf der Rechnung ein Kalenderdatum für die Zahlung steht und dieses verstrichen ist, und spätestens 30 Tage nach Fälligkeit und Zugang der Rechnung (§ 286 BGB). Bei Verbrauchern gilt die 30-Tage-Regel nur, wenn die Rechnung darauf hinweist.
+
+### Wie hoch sind die Verzugszinsen?
+
+Bei Geschäftskunden neun Prozentpunkte über dem Basiszinssatz im Jahr, bei Verbrauchern fünf Prozentpunkte (§ 288 BGB). Den Basiszinssatz gibt die Deutsche Bundesbank zum 1. Januar und zum 1. Juli bekannt.
+
+### Darf ich Mahngebühren verlangen?
+
+Von Geschäftskunden dürfen Sie im Verzug eine Pauschale von 40 € verlangen (§ 288 Abs. 5 BGB). Von Verbrauchern nur die Kosten, die Ihnen durch die Mahnung nach Eintritt des Verzugs entstehen, etwa Porto.
+
+### Wie viele Mahnungen muss ich schreiben?
+
+Keine bestimmte Zahl. Rechtlich genügt eine Mahnung, um den Verzug auszulösen. Üblich sind eine freundliche Zahlungserinnerung und danach eine oder zwei Mahnungen mit Frist.
+
+### Wann verjährt eine offene Rechnung?
+
+Nach drei Jahren. Die Frist beginnt am Ende des Jahres, in dem die Forderung entstanden ist (§ 195, § 199 BGB): Eine Rechnung aus 2026 verjährt mit Ablauf des 31. Dezember 2029.
+
+## Fahrtkosten auf der Rechnung und im Fahrtenbuch: So rechnen Selbständige
+
+Quelle: https://nettum.de/fahrtkosten-rechnung-fahrtenbuch/ · Stand: 23. Dezember 2026
+
+Kurz gesagt: Die Anfahrt zum Kunden setzen Sie als eigene Position auf die Rechnung, mit demselben Steuersatz wie Ihre Leistung. In Ihrer eigenen Steuer zählt jeder betriebliche Kilometer mit dem privaten Auto 0,30 €. Beides setzt voraus, dass Sie Ihre Fahrten aufschreiben.
+
+Wer zum Kunden fährt, hat zwei Rechnungen zu führen: die an den Kunden und die mit dem Finanzamt. Dieser Ratgeber zeigt beide, und wie Ihnen zwei Apps die Arbeit abnehmen.
+
+### Die Anfahrt auf der Rechnung
+
+Ob und wie Sie die Anfahrt berechnen, vereinbaren Sie mit Ihrem Kunden. Üblich sind drei Wege:
+
+Weg | Position auf der Rechnung
+
+Nach Kilometern | „Anfahrt, 42 km“, Menge 42, Einzelpreis je Kilometer
+
+Pauschale | „Anfahrtspauschale“, Menge 1
+
+Nach Zeit | „Fahrzeit“, Menge in Stunden, Ihr Stundensatz für die Fahrt
+
+Die Anfahrt ist eine Nebenleistung. Sie teilt den Umsatzsteuersatz der Hauptleistung: 19 % bei einer Leistung zu 19 %. Der Preis je Kilometer auf Ihrer Rechnung ist Ihre Sache und hat mit den 0,30 € aus dem Steuerrecht nichts zu tun.
+
+In Nettum legen Sie die Anfahrt einmal als Artikel an, mit der Einheit Kilometer. In jeder neuen Rechnung wählen Sie den Artikel und tragen die Kilometer ein. Die Schritte für die Rechnung stehen unter E-Rechnung erstellen: Schritt für Schritt.
+
+### Die Fahrt in Ihrer Steuer
+
+Für Ihre eigene Gewinnermittlung kommt es darauf an, wem das Auto gehört.
+
+- Privates Auto, betriebliche Fahrten: Sie setzen 0,30 € je gefahrenem Kilometer als Betriebsausgabe an, oder die tatsächlichen Kosten je Kilometer. Bei 6.000 betrieblichen Kilometern im Jahr sind das 1.800 €.
+
+- Firmenwagen, auch privat genutzt: Die private Nutzung versteuern Sie pauschal mit 1 % des Listenpreises im Monat oder genau mit einem Fahrtenbuch (§ 6 Abs. 1 Nr. 4 EStG). Die 1-%-Regelung setzt voraus, dass Sie den Wagen zu mehr als 50 % betrieblich fahren.
+
+Für beide Wege brauchen Sie Aufzeichnungen: Datum, Ziel, Zweck und Kilometer jeder betrieblichen Fahrt. Wann welche Methode günstiger ist, rechnet der Ratgeber Fahrtenbuch oder 1-%-Regelung (https://korlogg.com/de/ratgeber/fahrtenbuch-oder-1-prozent-regelung/) auf korlogg.com an einem Beispiel vor.
+
+### Das Fahrtenbuch, das sich selbst führt
+
+Ein Fahrtenbuch auf Papier scheitert selten an der Steuer, sondern am Alltag: Nach dem dritten Kundentermin des Tages trägt niemand mehr Kilometerstände nach. Unsere zweite App löst genau das.
+
+- Automatisch: Körlogg Fahrtenbuch erkennt Start und Ende jeder Fahrt selbst und speichert Datum, Adressen und Kilometer.
+
+- Ein Wisch: dienstlich oder privat. Zweck und Geschäftspartner ergänzen Sie mit wenigen Tipps.
+
+- Für die Steuerberatung: das Fahrtenbuch als PDF oder Excel.
+
+- Ohne Konto, für iPhone, iPad und Android.
+
+Was das Finanzamt in einem Fahrtenbuch sehen will, steht im Ratgeber Was muss ein Fahrtenbuch enthalten? (https://korlogg.com/de/ratgeber/was-muss-ein-fahrtenbuch-enthalten/), die Sätze für 2027 unter Kilometerpauschale 2027 (https://korlogg.com/de/ratgeber/kilometerpauschale-2027/).
+
+### So greifen beide Apps ineinander
+
+- Fahren. Körlogg Fahrtenbuch zeichnet die Fahrt zum Kunden auf: 42 km.
+
+- Abrechnen. In Nettum schreiben Sie die Rechnung noch beim Kunden: Leistung, dazu „Anfahrt, 42 km“.
+
+- Am Jahresende. Ihre Steuerberatung bekommt aus Nettum die Rechnungen mit dem DATEV-Export und aus Körlogg Fahrtenbuch die betrieblichen Kilometer.
+
+Welche Angaben auf jede Rechnung gehören, steht unter Pflichtangaben einer Rechnung.
+
+### Wie setze ich Fahrtkosten auf die Rechnung?
+
+Als eigene Position, zum Beispiel „Anfahrt, 42 km zu 0,60 €“ oder „Anfahrtspauschale“. Den Preis vereinbaren Sie mit Ihrem Kunden frei. Die Anfahrt ist eine Nebenleistung und hat denselben Umsatzsteuersatz wie Ihre Hauptleistung.
+
+### Kommt auf Fahrtkosten Umsatzsteuer?
+
+Ja, wenn Ihre Hauptleistung umsatzsteuerpflichtig ist: bei 19 % auf die Leistung auch 19 % auf die Anfahrt. Kleinunternehmer nach § 19 UStG berechnen auch auf die Anfahrt keine Umsatzsteuer.
+
+### Wie viel darf ich je Kilometer absetzen?
+
+Für betriebliche Fahrten mit dem privaten Auto 0,30 € je gefahrenem Kilometer als Betriebsausgabe, oder die nachgewiesenen tatsächlichen Kosten. Dafür notieren Sie Datum, Ziel, Zweck und Kilometer jeder Fahrt.
+
+### Wann lohnt sich ein Fahrtenbuch?
+
+Beim Firmenwagen, den Sie wenig privat fahren, bei einem teuren oder älteren Wagen und bei kurzem Arbeitsweg. Dann ist der private Anteil nach Fahrtenbuch meist niedriger als 1 % des Listenpreises im Monat.
+
+### Was muss in einem Fahrtenbuch stehen?
+
+Für jede betriebliche Fahrt das Datum, der Kilometerstand zu Beginn und am Ende, das Ziel, der Zweck und der besuchte Geschäftspartner; für private Fahrten genügen die Kilometer. Das Fahrtenbuch wird zeitnah und lückenlos geführt.

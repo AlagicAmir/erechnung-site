@@ -1,0 +1,60 @@
+slug: girocode-rechnung
+order: 8
+short: GiroCode auf der Rechnung
+teaser: Der QR-Code, der die Überweisung Ihres Kunden ausfüllt: was darin steht und wie er auf die Rechnung kommt.
+title: GiroCode auf der Rechnung: QR-Code für die Überweisung
+desc: Ein GiroCode ist ein QR-Code mit Empfänger, IBAN, Betrag und Verwendungszweck. Ihr Kunde scannt ihn in der Banking-App. So kommt er auf Ihre Rechnung.
+h1: GiroCode auf der Rechnung: So zahlt Ihr Kunde mit einem Scan
+published: 2026-12-23
+modified: 2026-12-23
+stand: 23. Dezember 2026
+sources: epc
+Q: Was ist ein GiroCode?
+A: Ein QR-Code nach dem Standard des European Payments Council für SEPA-Überweisungen. Er enthält den Namen des Empfängers, die IBAN, den Betrag in Euro und den Verwendungszweck. Die Banking-App des Kunden liest ihn und füllt die Überweisung aus.
+Q: Kostet ein GiroCode etwas?
+A: Nein. Der Standard ist frei, und es fällt keine Gebühr je Zahlung an. Ihr Kunde überweist wie immer, nur ohne zu tippen.
+Q: Welche Banken können den GiroCode lesen?
+A: Die Apps der Sparkassen, der Volks- und Raiffeisenbanken und der meisten anderen Banken in Deutschland und im SEPA-Raum. Die Funktion heißt dort meist „Fotoüberweisung“ oder „QR-Code scannen“.
+Q: Wie erstelle ich einen GiroCode für meine Rechnung?
+A: In Nettum tragen Sie Ihre IBAN einmal unter Mehr › Unternehmen ein. Danach steht der GiroCode auf jeder Rechnung, mit dem Rechnungsbetrag und der Rechnungsnummer als Verwendungszweck.
+Q: Kann der Kunde den Betrag im GiroCode ändern?
+A: Ja. Die Banking-App zeigt die ausgefüllte Überweisung, und der Kunde gibt sie selbst frei. Er kann vorher zum Beispiel Skonto abziehen.
+---
+<div class="answer">
+<p><strong>Kurz gesagt:</strong> Der GiroCode ist ein QR-Code auf der Rechnung. Ihr Kunde scannt ihn in seiner Banking-App, und Empfänger, IBAN, Betrag und Verwendungszweck sind ausgefüllt. Kein Zahlendreher, keine Rückfrage, schnelleres Geld.</p>
+</div>
+
+<p class="lede">Die meisten verspäteten Zahlungen haben einen einfachen Grund: Die Rechnung liegt auf dem Stapel, weil das Abtippen von 22 Stellen IBAN Mühe macht. Der GiroCode nimmt Ihrem Kunden diese Arbeit ab.</p>
+
+<h2>Was im GiroCode steht</h2>
+<div class="table"><table>
+<thead><tr><th>Feld</th><th>Inhalt</th></tr></thead>
+<tbody>
+<tr><td>Empfänger</td><td>Ihr Name oder Firmenname, bis 70 Zeichen</td></tr>
+<tr><td>IBAN</td><td>Ihr Konto im SEPA-Raum</td></tr>
+<tr><td>Betrag</td><td>In Euro, zum Beispiel 1.190,00 €</td></tr>
+<tr><td>Verwendungszweck</td><td>Bis 140 Zeichen, sinnvoll ist die Rechnungsnummer</td></tr>
+</tbody></table></div>
+<p>Der Code folgt dem Standard „Quick Response Code: Guidelines to Enable Data Capture for the Initiation of a SEPA Credit Transfer“ des European Payments Council. In Deutschland heißt er GiroCode, in Österreich Zahlen mit Code. Er funktioniert für Überweisungen in Euro im ganzen SEPA-Raum.</p>
+
+{{shot:2|Die fertige Rechnung als PDF mit GiroCode für die Überweisung}}
+
+<h2>So kommt der GiroCode auf Ihre Rechnung</h2>
+<ol class="steps">
+<li><strong>IBAN eintragen.</strong> In Nettum unter <em>Mehr › Unternehmen</em>, einmal.</li>
+<li><strong>Rechnung schreiben.</strong> Kunde, Positionen, Zahlungsziel.</li>
+<li><strong>Festschreiben und senden.</strong> Die App setzt den GiroCode mit Betrag und Rechnungsnummer auf das PDF.</li>
+</ol>
+<p>Bei einer ZUGFeRD-Rechnung sieht Ihr Kunde den GiroCode auf dem PDF, und sein Buchhaltungsprogramm liest dieselben Zahlungsangaben aus der XML-Datei im PDF. Den Unterschied der Formate erklärt {{link:zugferd-oder-xrechnung}}.</p>
+
+{{cta:mid}}
+
+<h2>GiroCode, Zahlungserinnerung, Mahnung</h2>
+<p>Der GiroCode steht in Nettum auch auf der Zahlungserinnerung und der Mahnung, dann mit dem offenen Betrag samt Verzugszinsen. Wie Sie eine Mahnung schreiben und welche Zinsen Sie verlangen dürfen, steht unter {{link:mahnung-schreiben}}.</p>
+
+<h2>Drei Tipps für den Verwendungszweck</h2>
+<ul>
+<li><strong>Nur die Rechnungsnummer.</strong> So ordnen Sie den Zahlungseingang ohne Suchen zu.</li>
+<li><strong>Ein Code je Rechnung.</strong> Zahlt ein Kunde zwei Rechnungen in einer Überweisung, fehlt Ihnen die Zuordnung.</li>
+<li><strong>Der Empfängername wie beim Konto.</strong> Banken gleichen Name und IBAN ab und warnen den Kunden, wenn beides nicht zusammenpasst.</li>
+</ul>
