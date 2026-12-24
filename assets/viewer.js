@@ -559,11 +559,19 @@
   function fail(message) {
     result.replaceChildren(h('div', { class: 'vw-verdict bad', role: 'alert' }, h('strong', { text: 'Die Datei lässt sich nicht als E-Rechnung lesen' }), h('span', { text: message })));
   }
-  /* Anonymous count for the site's statistics: the kind of file and the result, nothing from the invoice. */
+  /* Anonymous count for the site's statistics: the kind of file and the result, nothing from the invoice.
+     The site's statistics script (TelemetryDeck WebSDK 1.1) can only count a page view, once, when the page
+     loads; it has no call for anything else. So a checked file is counted the same way, as a view of a page
+     that does not exist: /e-rechnung-viewer/geprueft/<pdf|xml>/<fehler|ok>/. It shows under "Paths". */
   function signal(inv, P, errors, fromPDF) {
     try {
-      window.td = window.td || [];
-      window.td.push(['signal', { type: 'Viewer.checked', file: fromPDF ? 'pdf' : 'xml', syntax: inv.syntax, profile: P.name, errors: errors ? 'yes' : 'no' }]);
+      var tag = document.querySelector('script[data-app-id]');
+      if (!tag) return;
+      var local = /^localhost$|^127(\.\d+){0,2}\.\d+$|^\[::1?]$/.test(location.hostname) || location.protocol === 'file:';
+      var body = { appID: tag.dataset.appId, referrer: '', telemetryClientVersion: 'WebSDK 1.1.0', locale: navigator.language,
+        url: location.origin + '/e-rechnung-viewer/geprueft/' + (fromPDF ? 'pdf' : 'xml') + '/' + (errors ? 'fehler' : 'ok') + '/' };
+      if (local) body.isTestMode = true;
+      fetch('https://nom.telemetrydeck.com/v2/w/', { method: 'POST', mode: 'cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(function () {});
     } catch (e) {}
   }
 
