@@ -19,8 +19,8 @@ TELEMETRY_APP_ID = "3F191D30-49E1-4EC6-95F5-F768E1D0D72A"   # TelemetryDeck app 
                                         # views, no cookies. None: the script is left out. The privacy page describes it.
 UPDATED = "2026-12-02"                  # "Stand" on the answer pages
 UPDATED_DE = "2. Dezember 2026"
-SITE_CHANGED = "2026-12-23"             # the home page's date in the sitemap, and "Stand" in llms.txt
-SITE_CHANGED_DE = "23. Dezember 2026"
+SITE_CHANGED = "2026-12-28"             # the home page's date in the sitemap, and "Stand" in llms.txt
+SITE_CHANGED_DE = "28. Dezember 2026"
 
 # Prices in the German App Store (base Germany; set in App Store Connect on 2026-11-30).
 PRICE_MONTH = "4,99 €"

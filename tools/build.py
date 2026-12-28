@@ -348,14 +348,14 @@ ICONS = [
 def dates_block():
     return f"""<ul class="dates">
 <li><span class="date-d">Seit 1. Januar 2025</span><span class="date-t">Jedes Unternehmen in Deutschland muss E-Rechnungen empfangen können.</span></li>
-<li class="now"><span class="stamp">In wenigen Wochen</span><span class="date-d">Ab 1. Januar 2027</span><span class="date-t">Unternehmen mit mehr als 800.000 € Vorjahresumsatz stellen ihre Rechnungen an andere Unternehmen als E-Rechnung aus.</span></li>
+<li class="now"><span class="stamp">Zum Jahreswechsel</span><span class="date-d">Ab 1. Januar 2027</span><span class="date-t">Unternehmen mit mehr als 800.000 € Vorjahresumsatz stellen ihre Rechnungen an andere Unternehmen als E-Rechnung aus.</span></li>
 <li><span class="date-d">Ab 1. Januar 2028</span><span class="date-t">Alle Unternehmen stellen ihre Rechnungen an andere Unternehmen als E-Rechnung aus.</span></li>
 </ul>"""
 
 
 HOME_FAQ = [
     ("Welche Formate schreibt die App?",
-     "ZUGFeRD 2.2 (ein PDF mit den Rechnungsdaten als XML darin) und XRechnung 3.0, als CII oder UBL, nach der europäischen Norm EN 16931. Das Format wählen Sie in jeder Rechnung; für Rechnungen an Behörden tragen Sie die Leitweg-ID des Empfängers ein."),
+     "ZUGFeRD 2.6 (ein PDF mit den Rechnungsdaten als XML darin) und XRechnung 3.0, als CII oder UBL, nach der europäischen Norm EN 16931. Das Format wählen Sie in jeder Rechnung; für Rechnungen an Behörden tragen Sie die Leitweg-ID des Empfängers ein."),
     ("Brauche ich ein Konto?",
      f"Nein. Es gibt kein Konto und keine Anmeldung. Rechnungen, Kunden und Belege bleiben auf Ihrem Gerät; am {APPLE_ALL} liegen sie mit iCloud-Sync zusätzlich in Ihrer eigenen iCloud."),
     ("Was kostet die App?",
@@ -405,7 +405,7 @@ def build_home():
                       f'width="330" height="717" loading="lazy" alt="{esc(a)}">' for n, a in enumerate(alts, 1))
     guides = "".join(f'<li class="card link-card"><a href="/{p["slug"]}/"><h3>{p["short"]}</h3><p>{p["teaser"]}</p><span class="go">{p.get("go", "Lesen")} →</span></a></li>' for p in PAGES)
     trust = "".join(f"<li>{CHECK}<span>{t}</span></li>" for t in
-                    ["ZUGFeRD 2.2 und XRechnung 3.0", "Prüfung nach EN 16931 und § 14 UStG", "Kein Konto, keine Anmeldung", "Ihre Daten bleiben auf Ihrem Gerät"])
+                    ["ZUGFeRD 2.6 und XRechnung 3.0", "Prüfung nach EN 16931 und § 14 UStG", "Kein Konto, keine Anmeldung", "Ihre Daten bleiben auf Ihrem Gerät"])
     main = f"""<section class="hero">
 <div class="wrap hero-grid">
 <div class="hero-copy">
@@ -579,14 +579,15 @@ def build_rest():
     platforms = f"{APPLE_ALL} (App Store)" + (" und Android (Google Play)" if C.PLAY_RELEASED else "")
     lines = [f"# {C.NAME}", "",
              f"> Nettum (bis Dezember 2026 im App Store und bei Google Play „E-Rechnung: ZUGFeRD XRechnung“) ist eine App für {platforms}, mit der Selbständige, Freiberufler, Handwerker und Kleinunternehmer in Deutschland "
-             "E-Rechnungen als ZUGFeRD 2.2 oder XRechnung 3.0 nach EN 16931 schreiben und empfangene E-Rechnungen öffnen und prüfen. "
+             "E-Rechnungen als ZUGFeRD 2.6 oder XRechnung 3.0 nach EN 16931 schreiben und empfangene E-Rechnungen öffnen und prüfen. "
              "Ohne Konto; die Daten bleiben auf dem Gerät.", "",
              "## Die App", "",
              f"- App Store: https://apps.apple.com/de/app/id{C.APP_ID}",
              *([f"- Google Play: https://play.google.com/store/apps/details?id={C.PLAY_PACKAGE}"] if C.PLAY_RELEASED else []),
              f"- Kostenlos: empfangene E-Rechnungen ohne Grenze prüfen, die erste Rechnung schreiben",
              f"- Nettum Pro: {C.PRICE_MONTH} im Monat, {C.PRICE_YEAR} im Jahr (7 Tage kostenlos testen) oder {C.PRICE_ONCE} einmalig",
-             "- Formate: ZUGFeRD 2.2 / Factur-X 1.0 (PDF/A-3 mit XML), XRechnung 3.0 als CII oder UBL",
+             "- Formate: ZUGFeRD 2.6 / Factur-X 1.10 (PDF/A-3 mit XML), XRechnung 3.0 als CII oder UBL; liest auch ZUGFeRD ab 2.0",
+             "- Sicherung: verschlüsselte Sicherungsdatei mit eigenem Passwort; am iPhone, iPad und Android-Handy auf Wunsch automatisch in einen gewählten Ordner; die Rechnungen eines Monats als PDF und XML in einen Ordner speichern",
              "- GiroCode, Mahnung mit Verzugszinsen, Angebot, Quittung, Leitweg-ID, DATEV-Buchungsstapel (SKR03, SKR04), Belegfoto",
              *(["- Am Mac (macOS 14 oder neuer): die fertige Seite neben dem Formular, E-Rechnungen als Datei ins Fenster ziehen, "
                 "einen Ordner mit E-Rechnungen in einem Durchgang prüfen, Kunden und Rechnungen aus Excel oder CSV übernehmen, "

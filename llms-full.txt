@@ -1,6 +1,6 @@
 # Nettum
 
-> Nettum (bis Dezember 2026 im App Store und bei Google Play „E-Rechnung: ZUGFeRD XRechnung“) ist eine App für iPhone, iPad und Mac (App Store) und Android (Google Play), mit der Selbständige, Freiberufler, Handwerker und Kleinunternehmer in Deutschland E-Rechnungen als ZUGFeRD 2.2 oder XRechnung 3.0 nach EN 16931 schreiben und empfangene E-Rechnungen öffnen und prüfen. Ohne Konto; die Daten bleiben auf dem Gerät.
+> Nettum (bis Dezember 2026 im App Store und bei Google Play „E-Rechnung: ZUGFeRD XRechnung“) ist eine App für iPhone, iPad und Mac (App Store) und Android (Google Play), mit der Selbständige, Freiberufler, Handwerker und Kleinunternehmer in Deutschland E-Rechnungen als ZUGFeRD 2.6 oder XRechnung 3.0 nach EN 16931 schreiben und empfangene E-Rechnungen öffnen und prüfen. Ohne Konto; die Daten bleiben auf dem Gerät.
 
 ## Die App
 
@@ -8,7 +8,8 @@
 - Google Play: https://play.google.com/store/apps/details?id=se.mobix.erechnung
 - Kostenlos: empfangene E-Rechnungen ohne Grenze prüfen, die erste Rechnung schreiben
 - Nettum Pro: 4,99 € im Monat, 39,99 € im Jahr (7 Tage kostenlos testen) oder 99,99 € einmalig
-- Formate: ZUGFeRD 2.2 / Factur-X 1.0 (PDF/A-3 mit XML), XRechnung 3.0 als CII oder UBL
+- Formate: ZUGFeRD 2.6 / Factur-X 1.10 (PDF/A-3 mit XML), XRechnung 3.0 als CII oder UBL; liest auch ZUGFeRD ab 2.0
+- Sicherung: verschlüsselte Sicherungsdatei mit eigenem Passwort; am iPhone, iPad und Android-Handy auf Wunsch automatisch in einen gewählten Ordner; die Rechnungen eines Monats als PDF und XML in einen Ordner speichern
 - GiroCode, Mahnung mit Verzugszinsen, Angebot, Quittung, Leitweg-ID, DATEV-Buchungsstapel (SKR03, SKR04), Belegfoto
 - Am Mac (macOS 14 oder neuer): die fertige Seite neben dem Formular, E-Rechnungen als Datei ins Fenster ziehen, einen Ordner mit E-Rechnungen in einem Durchgang prüfen, Kunden und Rechnungen aus Excel oder CSV übernehmen, iCloud-Sync mit iPhone und iPad; ein Kauf im App Store gilt für iPhone, iPad und Mac
 - Website: https://nettum.de/ (bis Dezember 2026: https://e-rechnung-mobil.de/)
@@ -91,7 +92,7 @@ Ja. Unter der angezeigten Rechnung steht „Drucken oder als PDF sichern“. Ged
 
 ## E-Rechnungspflicht: Wer muss ab wann E-Rechnungen ausstellen?
 
-Quelle: https://nettum.de/e-rechnungspflicht/ · Stand: 2. Dezember 2026
+Quelle: https://nettum.de/e-rechnungspflicht/ · Stand: 28. Dezember 2026
 
 Kurz gesagt: Empfangen können muss jedes Unternehmen in Deutschland E-Rechnungen seit dem 1. Januar 2025. Ausstellen müssen Unternehmen mit mehr als 800.000 € Vorjahresumsatz sie ab dem 1. Januar 2027, alle anderen ab dem 1. Januar 2028.
 
@@ -103,7 +104,7 @@ Termin | Was gilt
 
 Seit 1. Januar 2025 | Jedes Unternehmen muss E-Rechnungen empfangen können. Dafür genügt ein E-Mail-Postfach. Auch Kleinunternehmer.
 
-Bis 31. Dezember 2026 | Alle dürfen noch Papierrechnungen ausstellen und, wenn der Empfänger einverstanden ist, PDF-Rechnungen.
+Bis 31. Dezember 2026 | Übergangszeit für alle: Papierrechnungen und, wenn der Empfänger einverstanden ist, PDF-Rechnungen sind erlaubt.
 
 Ab 1. Januar 2027 | Wer im Vorjahr mehr als 800.000 € Gesamtumsatz hatte, stellt Rechnungen an andere Unternehmen als E-Rechnung aus. Wer darunter lag, darf bis Ende 2027 weiter Papier und, mit Zustimmung des Empfängers, PDF verwenden.
 
@@ -116,6 +117,8 @@ Eine E-Rechnung ist eine Rechnung, die in einem strukturierten elektronischen Fo
 - ZUGFeRD (ab Version 2.0.1): ein PDF, das Ihr Kunde lesen kann, mit den Rechnungsdaten als XML darin.
 
 - XRechnung: eine reine XML-Datei, der Standard für Rechnungen an Behörden.
+
+Seit Dezember 2026 gibt es ZUGFeRD 2.6; es gilt ab dem 4. Januar 2027. Rechnungen in früheren Fassungen ab 2.0.1 bleiben E-Rechnungen.
 
 Welches Format zu Ihrem Kunden passt, steht unter ZUGFeRD oder XRechnung: Was ist der Unterschied?.
 
@@ -139,7 +142,7 @@ Wer als Unternehmen eine Leistung bezieht, hat Anspruch auf eine E-Rechnung, sob
 
 ### So schreiben Sie ab heute E-Rechnungen
 
-Mit der App Nettum schreiben Sie Ihre Rechnungen am iPhone, iPad oder Android-Handy als ZUGFeRD 2.2 oder XRechnung 3.0. Beim Schreiben prüft die App die Pflichtangaben nach EN 16931 und § 14 UStG und zeigt, was noch fehlt. Die fertige Rechnung senden Sie als Datei direkt aus der App.
+Mit der App Nettum schreiben Sie Ihre Rechnungen am iPhone, iPad oder Android-Handy als ZUGFeRD 2.6 oder XRechnung 3.0. Beim Schreiben prüft die App die Pflichtangaben nach EN 16931 und § 14 UStG und zeigt, was noch fehlt. Die fertige Rechnung senden Sie als Datei direkt aus der App.
 
 E-Rechnungen, die Sie bekommen, öffnen Sie aus Mail oder Dateien: Die App zeigt sie lesbar an und prüft sie. Die Schritte stehen unter E-Rechnung erstellen: Schritt für Schritt und E-Rechnung öffnen und prüfen.
 
@@ -161,7 +164,7 @@ Acht Jahre (§ 14b UStG). Bei einer E-Rechnung bewahren Sie mindestens den stru
 
 ## E-Rechnung erstellen: Schritt für Schritt am Handy
 
-Quelle: https://nettum.de/e-rechnung-erstellen/ · Stand: 2. Dezember 2026
+Quelle: https://nettum.de/e-rechnung-erstellen/ · Stand: 28. Dezember 2026
 
 Kurz gesagt: Sie tragen Kunde und Positionen ein, die App prüft die Pflichtangaben und erstellt ein ZUGFeRD-PDF oder eine XRechnung nach EN 16931. Die fertige Datei senden Sie per E-Mail.
 
@@ -177,7 +180,7 @@ Laden imApp StoreJetzt beiGoogle Play
 
 - Kunde und Positionen eintragen. Name und Anschrift des Kunden, dann Leistung, Menge und Preis. Summen und Umsatzsteuer rechnet die App, mit 19 %, 7 %, als Kleinunternehmer nach § 19 UStG oder als Reverse-Charge nach § 13b UStG.
 
-- Format wählen. ZUGFeRD 2.2 (EN 16931) für Kunden aus der Wirtschaft, XRechnung 3.0 (Behörden & B2B) für Behörden und für Kunden, die XML verlangen.
+- Format wählen. ZUGFeRD 2.6 (EN 16931) für Kunden aus der Wirtschaft, XRechnung 3.0 (Behörden & B2B) für Behörden und für Kunden, die XML verlangen.
 
 - Prüfung ansehen. Oben in der Rechnung steht die Prüfung nach EN 16931 und § 14 UStG. Fehlt eine Pflichtangabe, nennt die App sie beim Namen. Steht dort Alle Pflichtangaben erfüllt, ist die Rechnung fertig. Darunter nennt die App, wonach sie geprüft hat, und den Regelstand ihrer Prüfung.
 
@@ -289,7 +292,7 @@ Dann gilt für Sie die Regelbesteuerung und damit auch die Pflicht zur E-Rechnun
 
 ## ZUGFeRD oder XRechnung: Was ist der Unterschied?
 
-Quelle: https://nettum.de/zugferd-oder-xrechnung/ · Stand: 2. Dezember 2026
+Quelle: https://nettum.de/zugferd-oder-xrechnung/ · Stand: 28. Dezember 2026
 
 Kurz gesagt: ZUGFeRD ist ein PDF, das jeder lesen kann, mit den Rechnungsdaten als XML darin. XRechnung ist eine reine XML-Datei, der Standard für Rechnungen an Behörden. Beide erfüllen die Norm EN 16931 und damit die E-Rechnungspflicht.
 
@@ -307,7 +310,7 @@ Für Programme lesbar | Ja | Ja
 
 Leitweg-ID | Nicht nötig | Bei Rechnungen an Behörden Pflicht
 
-In der App | ZUGFeRD 2.2 (EN 16931) | XRechnung 3.0, als CII oder UBL
+In der App | ZUGFeRD 2.6 (EN 16931) | XRechnung 3.0, als CII oder UBL
 
 ### Welches Format für welchen Kunden?
 
@@ -323,13 +326,13 @@ In einem ZUGFeRD-PDF stehen die Rechnungsangaben zweimal: sichtbar auf der Seite
 
 ### So wählen Sie das Format in der App
 
-In jeder Rechnung steht das Feld Format. Sie wählen ZUGFeRD 2.2 (EN 16931), XRechnung 3.0 (Behörden & B2B) oder XRechnung 3.0 (UBL). Die Prüfung der Pflichtangaben gilt für das gewählte Format; bei XRechnung zeigt die App das Feld Leitweg-ID.
+In jeder Rechnung steht das Feld Format. Sie wählen ZUGFeRD 2.6 (EN 16931), XRechnung 3.0 (Behörden & B2B) oder XRechnung 3.0 (UBL). Die Prüfung der Pflichtangaben gilt für das gewählte Format; bei XRechnung zeigt die App das Feld Leitweg-ID.
 
 Bekommen Sie selbst eine Rechnung in einem der beiden Formate, öffnet die App sie: E-Rechnung öffnen und prüfen.
 
 ### Ist ZUGFeRD eine E-Rechnung?
 
-Ja. ZUGFeRD ab Version 2.0.1 erfüllt die Anforderungen an eine E-Rechnung, ausgenommen die Profile MINIMUM und BASIC-WL. Die App Nettum schreibt ZUGFeRD 2.2 im Profil EN 16931.
+Ja. ZUGFeRD ab Version 2.0.1 erfüllt die Anforderungen an eine E-Rechnung, ausgenommen die Profile MINIMUM und BASIC-WL. Die App Nettum schreibt ZUGFeRD 2.6 im Profil EN 16931.
 
 ### Kann mein Kunde ein ZUGFeRD-PDF ohne besonderes Programm lesen?
 
@@ -337,7 +340,7 @@ Ja. Ein ZUGFeRD-PDF öffnet sich in jedem PDF-Programm wie eine gewöhnliche Rec
 
 ### Was ist Factur-X?
 
-Factur-X ist der französische Name desselben Formats: ZUGFeRD 2.2 und Factur-X 1.0 sind technisch gleich.
+Factur-X ist der französische Name desselben Formats: ZUGFeRD 2.6 und Factur-X 1.10 sind technisch gleich.
 
 ### Was sind CII und UBL?
 

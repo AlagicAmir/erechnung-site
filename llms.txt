@@ -1,6 +1,6 @@
 # Nettum
 
-> Nettum (bis Dezember 2026 im App Store und bei Google Play „E-Rechnung: ZUGFeRD XRechnung“) ist eine App für iPhone, iPad und Mac (App Store) und Android (Google Play), mit der Selbständige, Freiberufler, Handwerker und Kleinunternehmer in Deutschland E-Rechnungen als ZUGFeRD 2.2 oder XRechnung 3.0 nach EN 16931 schreiben und empfangene E-Rechnungen öffnen und prüfen. Ohne Konto; die Daten bleiben auf dem Gerät.
+> Nettum (bis Dezember 2026 im App Store und bei Google Play „E-Rechnung: ZUGFeRD XRechnung“) ist eine App für iPhone, iPad und Mac (App Store) und Android (Google Play), mit der Selbständige, Freiberufler, Handwerker und Kleinunternehmer in Deutschland E-Rechnungen als ZUGFeRD 2.6 oder XRechnung 3.0 nach EN 16931 schreiben und empfangene E-Rechnungen öffnen und prüfen. Ohne Konto; die Daten bleiben auf dem Gerät.
 
 ## Die App
 
@@ -8,7 +8,8 @@
 - Google Play: https://play.google.com/store/apps/details?id=se.mobix.erechnung
 - Kostenlos: empfangene E-Rechnungen ohne Grenze prüfen, die erste Rechnung schreiben
 - Nettum Pro: 4,99 € im Monat, 39,99 € im Jahr (7 Tage kostenlos testen) oder 99,99 € einmalig
-- Formate: ZUGFeRD 2.2 / Factur-X 1.0 (PDF/A-3 mit XML), XRechnung 3.0 als CII oder UBL
+- Formate: ZUGFeRD 2.6 / Factur-X 1.10 (PDF/A-3 mit XML), XRechnung 3.0 als CII oder UBL; liest auch ZUGFeRD ab 2.0
+- Sicherung: verschlüsselte Sicherungsdatei mit eigenem Passwort; am iPhone, iPad und Android-Handy auf Wunsch automatisch in einen gewählten Ordner; die Rechnungen eines Monats als PDF und XML in einen Ordner speichern
 - GiroCode, Mahnung mit Verzugszinsen, Angebot, Quittung, Leitweg-ID, DATEV-Buchungsstapel (SKR03, SKR04), Belegfoto
 - Am Mac (macOS 14 oder neuer): die fertige Seite neben dem Formular, E-Rechnungen als Datei ins Fenster ziehen, einen Ordner mit E-Rechnungen in einem Durchgang prüfen, Kunden und Rechnungen aus Excel oder CSV übernehmen, iCloud-Sync mit iPhone und iPad; ein Kauf im App Store gilt für iPhone, iPad und Mac
 - Website: https://nettum.de/ (bis Dezember 2026: https://e-rechnung-mobil.de/)
@@ -36,4 +37,4 @@
 - [Alle Ratgeber als ein Text](https://nettum.de/llms-full.txt)
 - [Hilfe und Kontakt](https://nettum.de/hilfe/)
 
-Stand: 23. Dezember 2026
+Stand: 28. Dezember 2026
