@@ -179,6 +179,7 @@ SOURCES = {
     "bgb": '§ 286 und § 288 Bürgerliches Gesetzbuch (Verzug, Verzugszinsen, Pauschale), § 195 und § 199 (Verjährung): <a href="https://www.gesetze-im-internet.de/bgb/__288.html" rel="noopener">gesetze-im-internet.de</a>',
     "estg": '§ 6 Abs. 1 Nr. 4 Einkommensteuergesetz (private Nutzung eines betrieblichen Fahrzeugs, Fahrtenbuch): <a href="https://www.gesetze-im-internet.de/estg/__6.html" rel="noopener">gesetze-im-internet.de</a>',
     "epc": 'European Payments Council: <a href="https://www.europeanpaymentscouncil.eu/document-library/guidance-documents/quick-response-code-guidelines-enable-data-capture-initiation" rel="noopener">Quick Response Code: Guidelines to Enable Data Capture for the Initiation of a SEPA Credit Transfer</a>',
+    "ferd26": 'Forum elektronische Rechnung Deutschland: <a href="https://www.ferd-net.de/aktuelles-veranstaltungen/aktuelles/news/zugferd-26-neues-release-bringt-die-e-rechnung-weiter-voran" rel="noopener">ZUGFeRD 2.6: Neues Release</a>, Meldung vom 8. Dezember 2026',
     "ferd": 'ZUGFeRD des Forums elektronische Rechnung Deutschland: <a href="https://www.ferd-net.de/" rel="noopener">ferd-net.de</a>',
 }
 

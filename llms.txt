@@ -31,6 +31,8 @@
 - [GiroCode auf der Rechnung](https://nettum.de/girocode-rechnung/): Ein GiroCode ist ein QR-Code mit Empfänger, IBAN, Betrag und Verwendungszweck. Ihr Kunde scannt ihn in der Banking-App. So kommt er auf Ihre Rechnung.
 - [Mahnung schreiben](https://nettum.de/mahnung-schreiben/): Wann ist ein Kunde in Verzug? Zahlungserinnerung und Mahnung richtig schreiben, mit Verzugszinsen nach § 288 BGB und der Pauschale von 40 € bei Geschäftskunden.
 - [Fahrtkosten und Fahrtenbuch für Selbständige](https://nettum.de/fahrtkosten-rechnung-fahrtenbuch/): Anfahrt und Kilometer auf die Rechnung setzen, 0,30 € je Kilometer als Betriebsausgabe absetzen und das Fahrtenbuch mit Körlogg Fahrtenbuch automatisch führen.
+- [E-Rechnung lässt sich nicht öffnen](https://nettum.de/e-rechnung-laesst-sich-nicht-oeffnen/): Sie haben eine E-Rechnung bekommen und sehen nur Code? Eine XRechnung ist eine XML-Datei. So lesen Sie sie in einer Minute, im Browser oder am Handy.
+- [ZUGFeRD 2.6: Was sich am 4. Januar 2027 ändert](https://nettum.de/zugferd-2-6/): ZUGFeRD 2.6 (Factur-X 1.10) gilt ab dem 4. Januar 2027: aktuelle Codelisten, neue Funktionen im Profil EXTENDED. Ältere Rechnungen bleiben gültig.
 
 ## Mehr
 
