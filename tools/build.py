@@ -5,7 +5,7 @@ Pages come from src/pages/*.html (a head of "key: value" lines, a line "---", th
 The start page is written here. Output goes to the repo root, which is what GitHub Pages serves.
 Facts shared by all pages are in tools/config.py; tools/check.py reads the result.
 """
-import hashlib, html, json, re, shutil, sys
+import hashlib, html, json, re, shutil, sys, urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -182,6 +182,14 @@ SOURCES = {
     "ferd26": 'Forum elektronische Rechnung Deutschland: <a href="https://www.ferd-net.de/aktuelles-veranstaltungen/aktuelles/news/zugferd-26-neues-release-bringt-die-e-rechnung-weiter-voran" rel="noopener">ZUGFeRD 2.6: Neues Release</a>, Meldung vom 8. Dezember 2026',
     "ferd": 'ZUGFeRD des Forums elektronische Rechnung Deutschland: <a href="https://www.ferd-net.de/" rel="noopener">ferd-net.de</a>',
 }
+
+
+def feedback(page):
+    """The box under a guide and on the help page: what is missing, by e-mail. The subject names the page."""
+    subject = urllib.parse.quote(f"Nettum: Rückmeldung zu „{page}“")
+    return (f'<aside class="feedback"><strong>Fehlt Ihnen etwas?</strong>'
+            f'<p>Eine Frage, die diese Seite offen lässt, oder eine Funktion, die Sie sich in der App wünschen: Schreiben Sie uns zwei Zeilen. Wir lesen jede Nachricht.</p>'
+            f'<p><a class="feedback-link" href="mailto:{C.SUPPORT}?subject={subject}">Rückmeldung per E-Mail senden</a></p></aside>')
 
 
 def fill(text, slug):
@@ -512,6 +520,7 @@ def build_pages():
 {f'<h2>Häufige Fragen</h2>{faq_block(faq)}' if faq else ''}
 {cta(slug + "_end", "E-Rechnung: die App für Ihre Rechnungen", "ZUGFeRD und XRechnung schreiben, empfangene E-Rechnungen prüfen, GiroCode, Mahnung und DATEV-Export. Ohne Konto, ohne Anmeldung.")}
 {f'<div class="sources"><strong>Quellen</strong><ul>{sources}</ul></div>' if sources else ''}
+{feedback(html.unescape(p["short"]))}
 <h2>Weiterlesen</h2>
 <ul class="related">{related}</ul>
 </div></article>"""
@@ -548,6 +557,7 @@ def build_legal():
 <span class="rule"></span>
 {body}
 {faq_block(p["faq"]) if p["faq"] else ''}
+{feedback("Hilfe") if slug == "hilfe" else ''}
 </div></article>"""
         ld = [faq_jsonld(p["faq"])] if p["faq"] else []
         write(f"/{slug}/", layout(f"/{slug}/", p["title"], p["desc"], main, jsonld=ld), p["title"], p["desc"])

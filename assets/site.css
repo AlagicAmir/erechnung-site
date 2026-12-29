@@ -240,6 +240,9 @@ tr:last-child td{border-bottom:0}
 .updated{font-size:14px;color:var(--muted);margin:0 0 6px}
 .sources{font-size:14.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:36px;padding-top:18px}
 .sources ul{margin:.4em 0 0;padding-left:1.15em}
+.feedback{background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:18px 22px;margin:32px 0 8px;box-shadow:var(--shadow-s)}
+.feedback p{margin:.4em 0 0}
+.feedback-link{font-weight:600}
 .related{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
 @media (min-width:700px){.related{grid-template-columns:repeat(2,1fr)}}
 .related a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:16px 18px;text-decoration:none;font-weight:600;transition:border-color .15s,transform .15s}
@@ -259,6 +262,7 @@ tr:last-child td{border-bottom:0}
 .site-footer li{margin:.5em 0}
 .site-footer a{text-decoration:none;color:var(--text)}
 .site-footer a:hover{color:var(--link);text-decoration:underline}
+.site-footer a.store-btn,.site-footer a.store-btn:hover{color:#fff;text-decoration:none}
 .foot-brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:19px;color:var(--ink);margin-bottom:10px}
 @media (prefers-color-scheme:dark){.foot-brand{color:#fff}}
 .foot-brand img{border-radius:9px}
@@ -316,6 +320,6 @@ tr:last-child td{border-bottom:0}
 .vw-actions{margin:14px 0 0}
 @media (max-width:560px){.vw-paper{padding:18px 14px}.vw-lines th:nth-child(1),.vw-lines td:nth-child(1),.vw-lines th:nth-child(5),.vw-lines td:nth-child(5){display:none}}
 @media print{
-  .site-header,.site-footer,.crumbs,.updated,.rule,.answer,.cta,.sources,.related,.faq,.vw-verdict,.vw-issues,.vw-rules,.vw-actions,.vw-sample,.article h1,.article h2,.article>.wrap>p,.article>.wrap>ul,.article>.wrap>details,.vw-result>.small{display:none!important}
+  .site-header,.site-footer,.crumbs,.updated,.rule,.answer,.cta,.sources,.feedback,.related,.faq,.vw-verdict,.vw-issues,.vw-rules,.vw-actions,.vw-sample,.article h1,.article h2,.article>.wrap>p,.article>.wrap>ul,.article>.wrap>details,.vw-result>.small{display:none!important}
   body{background:#fff}.vw-paper{border:0;box-shadow:none;padding:0;margin:0}
 }
